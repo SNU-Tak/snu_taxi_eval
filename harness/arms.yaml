@@ -1,0 +1,30 @@
+# Per-arm launch arguments (planner choice and checkpoint only; PROTOCOL section 2).
+# checkpoint_path: relative to the workspace root (term_project), checked before a run
+arms:
+  # A0 (legacy C++ planner snu_taxi_baseline_planner) removed 2026-11-22; its results stay in
+  # results/general. Last args: {planner: baseline, v_nom: 5.56, v_max: 8.33, control_hz_override: 5.0,
+  # vehicle_a_max_override: 8.0, route_boundary_obstacles_override: "true",
+  # control_timer_sim_time_override: "true", object_box_shrink_override: 0.0}
+  A1:
+    checkpoint: runs/sim_v3/bc/last.pt
+    checkpoint_path: src/SNU_Tak/runs/sim_v3/bc/last.pt
+    args: {planner: rl, rl_checkpoint: runs/sim_v3/bc/last.pt}
+  A2:
+    checkpoint: runs/sim_v3/rl8/rl_00700.pt
+    checkpoint_path: src/SNU_Tak/runs/sim_v3/rl8/rl_00700.pt
+    args: {planner: rl, rl_checkpoint: runs/sim_v3/rl8/rl_00700.pt}
+  # 2026-11-18 (user): newer PlanT-Flow RL checkpoints from plant2_sim_v4_ckpt.tar (sha256 546ff32a13f20477...)
+  A3:
+    checkpoint: runs/sim_v3/rl12/rl_00600.pt
+    checkpoint_path: src/SNU_Tak/runs/sim_v3/rl12/rl_00600.pt
+    args: {planner: rl, rl_checkpoint: runs/sim_v3/rl12/rl_00600.pt}
+  A4:
+    checkpoint: runs/sim_v4/rl/rl_00450.pt
+    checkpoint_path: src/SNU_Tak/runs/sim_v4/rl/rl_00450.pt
+    args: {planner: rl, rl_checkpoint: runs/sim_v4/rl/rl_00450.pt}
+  A1v4:                              # BC of the sim_v4 pair (A4 = RL trained from it)
+    checkpoint: runs/sim_v4/bc/last.pt
+    checkpoint_path: src/SNU_Tak/runs/sim_v4/bc/last.pt
+    args: {planner: rl, rl_checkpoint: runs/sim_v4/bc/last.pt}
+  A0v2:                              # sampling planner rewrite (notes/sampling_planner_design.md, 2026-11-20)
+    args: {planner: sampling, v_nom: 5.56, v_max: 8.33}

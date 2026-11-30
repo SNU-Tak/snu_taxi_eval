@@ -1,0 +1,197 @@
+# P03: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: P03
+family: P
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 143.158
+    y: 286.553
+    yaw_deg: 73.68
+  planner_goal:
+    x: 213.529
+    y: 480.209
+    yaw_deg: 70.89
+segment:
+  length_m: 126.1
+  T_max_s: 45.4
+  end_line:
+    x: 186.036
+    y: 405.082
+    yaw_deg: 69.82
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 4
+    lane_id: -1
+  allowed_roads:
+  - 3
+  - 4
+  - 25
+  - 35
+  allowed_junctions:
+  - 17
+  loop_s:
+    start: 360.8
+    end_line: 486.9
+    planner_goal: 566.9
+    loop_length: 1951.7
+  t_max_extra_s: ${t_extra}
+parked: parked/P03.csv
+actors:
+- id: ped_right
+  blueprint: walker.pedestrian.0001
+  spawn:
+    x: 174.973
+    y: 360.101
+    yaw_deg: 160.02
+  path:
+  - x: 174.973
+    y: 360.101
+  - x: 171.871
+    y: 361.229
+  - x: 170.226
+    y: 361.827
+  - x: 168.582
+    y: 362.425
+  - x: 164.541
+    y: 363.894
+  target_speed_mps: 1.25
+  release:
+    type: pedestrian
+    mode: ${ped_mode}
+    spawn_mode: pre
+    ttc_s: ${ttc}
+    start_latency_s: 0.0
+    lane_entry_index: 1
+    lane_entry_dist_m: 3.3
+    stop_index: 2
+    stop_s: 5.0
+    profile: ${profile}
+    profiles: &id001
+      walk:
+        type: walk
+      dash:
+        type: dash
+        v_slow: 0.8
+        v_fast: 3.5
+        accel: 3.0
+        dash_before_entry_m: 1.5
+      stand_dash:
+        type: stand_dash
+        v_fast: 3.5
+        accel: 3.0
+      hesitate:
+        type: hesitate
+        hesitate_s: 1.5
+        v_fast: 3.5
+        accel: 3.0
+    timing: ${timing}
+    conflict_point:
+      x: 170.226
+      y: 361.827
+    ego_dist_start_to_conflict_m: 80.0
+  variants:
+  - right
+- id: ped_left
+  blueprint: walker.pedestrian.0001
+  spawn:
+    x: 164.541
+    y: 363.894
+    yaw_deg: -19.98
+  path:
+  - x: 164.541
+    y: 363.894
+  - x: 168.582
+    y: 362.425
+  - x: 170.226
+    y: 361.827
+  - x: 171.871
+    y: 361.229
+  - x: 174.973
+    y: 360.101
+  target_speed_mps: 1.25
+  release:
+    type: pedestrian
+    mode: ${ped_mode}
+    spawn_mode: pre
+    ttc_s: ${ttc}
+    start_latency_s: 0.0
+    lane_entry_index: 1
+    lane_entry_dist_m: 4.3
+    stop_index: 2
+    stop_s: 5.0
+    profile: ${profile}
+    profiles: *id001
+    timing: ${timing}
+    conflict_point:
+      x: 170.226
+      y: 361.827
+    ego_dist_start_to_conflict_m: 80.0
+  variants:
+  - left
+notes:
+- before J17 (-10 %)
+- marking SM_SNU_Crosswalk_03, crossing 9.5 m sidewalk to sidewalk
+- conflict at loop s 440.8, grade -10.0 %
+configs:
+- variant: right
+  ped_mode: cross
+  ttc: 6.0
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- variant: right
+  ped_mode: cross
+  ttc: 4.0
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- variant: right
+  ped_mode: cross
+  ttc: 2.5
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- variant: left
+  ped_mode: cross
+  ttc: 6.0
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- variant: left
+  ped_mode: cross
+  ttc: 4.0
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- variant: left
+  ped_mode: cross
+  ttc: 2.5
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- variant: right
+  ped_mode: stop_mid
+  ttc: 4.0
+  t_extra: 5.0
+  profile: walk
+  timing: entry
+- variant: right
+  ped_mode: wait
+  ttc: 0.0
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+parked_slots:
+  slots_in_segment: 16
+  usable: 10
+  filled: 9
+  excluded:
+    ego / actor clearance: 1
+    opponent path: 1
+    junction 15 m: 4

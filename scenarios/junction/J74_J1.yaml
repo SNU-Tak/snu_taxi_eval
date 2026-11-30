@@ -1,0 +1,328 @@
+# J74_J1: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: J74_J1
+family: J
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 82.598
+    y: 579.876
+    yaw_deg: 153.94
+  planner_goal:
+    x: -45.351
+    y: 442.367
+    yaw_deg: -104.26
+segment:
+  length_m: 193.6
+  T_max_s: 69.7
+  end_line:
+    x: -47.434
+    y: 522.016
+    yaw_deg: -85.99
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 0
+    lane_id: -1
+  allowed_roads:
+  - 0
+  - 7
+  - 81
+  allowed_junctions:
+  - 74
+  loop_s:
+    start: 774.3
+    end_line: 967.9
+    planner_goal: 1047.9
+    loop_length: 1951.7
+parked: parked/J74_J1.csv
+actors:
+- id: cross1
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: -57.648
+    y: 604.024
+    yaw_deg: -75.69
+  path:
+  - x: -57.65
+    y: 604.02
+  - x: -57.15
+    y: 602.09
+  - x: -56.69
+    y: 600.25
+  - x: -56.08
+    y: 598.18
+  - x: -55.26
+    y: 596.15
+  - x: -54.24
+    y: 594.21
+  - x: -53.04
+    y: 592.38
+  - x: -51.67
+    y: 590.68
+  - x: -50.15
+    y: 589.12
+  - x: -48.43
+    y: 587.71
+  - x: -46.54
+    y: 586.52
+  - x: -44.52
+    y: 585.58
+  - x: -42.4
+    y: 584.89
+  - x: -40.22
+    y: 584.48
+  - x: -38.01
+    y: 584.34
+  - x: -35.65
+    y: 584.32
+  - x: -33.65
+    y: 584.31
+  - x: -31.65
+    y: 584.3
+  - x: -29.65
+    y: 584.29
+  - x: -27.65
+    y: 584.28
+  - x: -25.65
+    y: 584.27
+  - x: -23.65
+    y: 584.26
+  - x: -21.65
+    y: 584.25
+  - x: -19.65
+    y: 584.24
+  - x: -17.65
+    y: 584.23
+  - x: -15.65
+    y: 584.22
+  - x: -13.65
+    y: 584.21
+  - x: -11.65
+    y: 584.2
+  - x: -9.65
+    y: 584.19
+  - x: -7.65
+    y: 584.18
+  - x: -5.65
+    y: 584.17
+  - x: -3.65
+    y: 584.16
+  - x: -1.65
+    y: 584.15
+  - x: 0.35
+    y: 584.13
+  - x: 2.35
+    y: 584.12
+  - x: 2.85
+    y: 584.12
+  path_roads:
+  - 12
+  - 7
+  target_speed_mps: ${v_o}
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -44.233
+      y: 585.47
+    conflict_kind: crossing
+    trigger_ego_dist_m: 107
+    dt_s: ${dt}
+    opponent_dist_to_conflict_m: 24.09
+    ego_dist_start_to_conflict_m: 128.39
+    speed_mode: set_target_velocity once at release, then hold speed
+notes:
+- ego left through junction 74 (heading change +94 deg)
+- start moved 50.8 m back to 120.8 m before the junction so every J1 grid value has a release delay >= 0 (user 2026-11-17);
+  J0/J2 share it
+- 'opponent from road 12 to road 7 (turn +75 deg) - crossing: its connector cuts the ego''s path inside the junction'
+junction:
+  id: 74
+  ego_movement: left
+  loop_s_in: 895.1
+  loop_s_out: 927.9
+opponent_options:
+- from_road: 12
+  to_road: 7
+  to_lane: 1
+  turn_deg: 75.0
+  meets_ego: crossing
+- from_road: 12
+  to_road: 0
+  to_lane: -1
+  turn_deg: -10.0
+  meets_ego: merge
+timing_summary:
+  trigger_ego_dist_m: 107
+  ego_start_to_conflict_m: 128.4
+  infeasible: 0
+  of: 20
+  start_needed_for_all_m_before_conflict: 128.4
+  start_move_back_m: 0.0
+  move_back_possible: true
+  move_back_blocked_by_junction: null
+grid:
+  dt:
+  - -3.0
+  - -1.5
+  - 0.0
+  - 1.5
+  - 3.0
+  v_o:
+  - 3.0
+  - 6.0
+repeats:
+- where:
+    dt: 0
+  n: 3
+timing:
+- v_e: 5.56
+  v_o: 3.0
+  dt: -3.0
+  release_delay_s: 8.22
+  trigger_needed_m: 61.3
+  start_needed_before_conflict_m: 71.6
+  feasible: true
+- v_e: 5.56
+  v_o: 3.0
+  dt: -1.5
+  release_delay_s: 9.72
+  trigger_needed_m: 53.0
+  start_needed_before_conflict_m: 63.3
+  feasible: true
+- v_e: 5.56
+  v_o: 3.0
+  dt: 0.0
+  release_delay_s: 11.22
+  trigger_needed_m: 44.6
+  start_needed_before_conflict_m: 54.9
+  feasible: true
+- v_e: 5.56
+  v_o: 3.0
+  dt: 1.5
+  release_delay_s: 12.72
+  trigger_needed_m: 36.3
+  start_needed_before_conflict_m: 46.6
+  feasible: true
+- v_e: 5.56
+  v_o: 3.0
+  dt: 3.0
+  release_delay_s: 14.22
+  trigger_needed_m: 28.0
+  start_needed_before_conflict_m: 38.3
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: -3.0
+  release_delay_s: 12.23
+  trigger_needed_m: 39.0
+  start_needed_before_conflict_m: 49.3
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: -1.5
+  release_delay_s: 13.73
+  trigger_needed_m: 30.7
+  start_needed_before_conflict_m: 41.0
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: 0.0
+  release_delay_s: 15.23
+  trigger_needed_m: 22.3
+  start_needed_before_conflict_m: 32.6
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: 1.5
+  release_delay_s: 16.73
+  trigger_needed_m: 14.0
+  start_needed_before_conflict_m: 24.3
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: 3.0
+  release_delay_s: 18.23
+  trigger_needed_m: 5.6
+  start_needed_before_conflict_m: 15.9
+  feasible: true
+- v_e: 9.7
+  v_o: 3.0
+  dt: -3.0
+  release_delay_s: 0.0
+  trigger_needed_m: 107.0
+  start_needed_before_conflict_m: 128.4
+  feasible: true
+- v_e: 9.7
+  v_o: 3.0
+  dt: -1.5
+  release_delay_s: 1.5
+  trigger_needed_m: 92.4
+  start_needed_before_conflict_m: 113.8
+  feasible: true
+- v_e: 9.7
+  v_o: 3.0
+  dt: 0.0
+  release_delay_s: 3.0
+  trigger_needed_m: 77.9
+  start_needed_before_conflict_m: 99.3
+  feasible: true
+- v_e: 9.7
+  v_o: 3.0
+  dt: 1.5
+  release_delay_s: 4.5
+  trigger_needed_m: 63.3
+  start_needed_before_conflict_m: 84.7
+  feasible: true
+- v_e: 9.7
+  v_o: 3.0
+  dt: 3.0
+  release_delay_s: 6.0
+  trigger_needed_m: 48.8
+  start_needed_before_conflict_m: 70.2
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: -3.0
+  release_delay_s: 4.02
+  trigger_needed_m: 68.0
+  start_needed_before_conflict_m: 89.4
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: -1.5
+  release_delay_s: 5.52
+  trigger_needed_m: 53.5
+  start_needed_before_conflict_m: 74.9
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: 0.0
+  release_delay_s: 7.02
+  trigger_needed_m: 38.9
+  start_needed_before_conflict_m: 60.3
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: 1.5
+  release_delay_s: 8.52
+  trigger_needed_m: 24.4
+  start_needed_before_conflict_m: 45.8
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: 3.0
+  release_delay_s: 10.02
+  trigger_needed_m: 9.8
+  start_needed_before_conflict_m: 31.2
+  feasible: true
+parked_slots:
+  slots_in_segment: 5
+  usable: 3
+  filled: 3
+  excluded:
+    junction 15 m: 2

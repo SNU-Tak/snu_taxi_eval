@@ -1,0 +1,41 @@
+config_id,set,order,scenario_id,family,params_json,scenario_sha256
+"J17_J1__dt=-1.5,v_o=6",jct_v33,0,J17_J1,J,"{""dt"": -1.5, ""v_o"": 6.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92
+"J54_J1__dt=-3,v_o=6",jct_v33,1,J54_J1,J,"{""dt"": -3.0, ""v_o"": 6.0}",d25ca017f2c2551d3e8225635308f48576d501b4456aeb555e06c8aecedb24ce
+"J67_J1__dt=-1.5,v_o=6",jct_v33,2,J67_J1,J,"{""dt"": -1.5, ""v_o"": 6.0}",ebfc63730e9b4f61f681b382feae0216145d0b8bc213309d7a5580a886a60b35
+"J17_J2__lead_mode=stopgo,stop_s=20",jct_v33,3,J17_J2,J,"{""lead_mode"": ""stopgo"", ""stop_s"": 20.0}",3f3d3cca837113de5d7e5784baeda45960bbe27013753c37b639cd788b0e975f
+"J54_J1__dt=0,v_o=6",jct_v33,4,J54_J1,J,"{""dt"": 0.0, ""v_o"": 6.0}",d25ca017f2c2551d3e8225635308f48576d501b4456aeb555e06c8aecedb24ce
+J17_J2__lead_mode=slow,jct_v33,5,J17_J2,J,"{""lead_mode"": ""slow""}",3f3d3cca837113de5d7e5784baeda45960bbe27013753c37b639cd788b0e975f
+"J74_J1__dt=-3,v_o=3",jct_v33,6,J74_J1,J,"{""dt"": -3.0, ""v_o"": 3.0}",bd2dcf480ecc70b9cd8f6b0661697e31ded174505a1c40a5e2a1b7f5f697dbf1
+"J74_J1__dt=0,v_o=3",jct_v33,7,J74_J1,J,"{""dt"": 0.0, ""v_o"": 3.0}",bd2dcf480ecc70b9cd8f6b0661697e31ded174505a1c40a5e2a1b7f5f697dbf1
+"J17_J1__dt=-3,v_o=3",jct_v33,8,J17_J1,J,"{""dt"": -3.0, ""v_o"": 3.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92
+"J54_J1__dt=-1.5,v_o=6",jct_v33,9,J54_J1,J,"{""dt"": -1.5, ""v_o"": 6.0}",d25ca017f2c2551d3e8225635308f48576d501b4456aeb555e06c8aecedb24ce
+"J54_J1__dt=-1.5,v_o=3",jct_v33,10,J54_J1,J,"{""dt"": -1.5, ""v_o"": 3.0}",d25ca017f2c2551d3e8225635308f48576d501b4456aeb555e06c8aecedb24ce
+"J74_J1__dt=-1.5,v_o=3",jct_v33,11,J74_J1,J,"{""dt"": -1.5, ""v_o"": 3.0}",bd2dcf480ecc70b9cd8f6b0661697e31ded174505a1c40a5e2a1b7f5f697dbf1
+J74_J0,jct_v33,12,J74_J0,J,{},cfb54304c5356f20c32b146aa86656f8716c90cc7852da2c36b99c38e4df241f
+J67_J2__lead_mode=slow,jct_v33,13,J67_J2,J,"{""lead_mode"": ""slow""}",68b67f0a30939391e9d36cf29f3935799d968c24cc289ac9eda4d038085f022c
+"J67_J1__dt=0,v_o=6",jct_v33,14,J67_J1,J,"{""dt"": 0.0, ""v_o"": 6.0}",ebfc63730e9b4f61f681b382feae0216145d0b8bc213309d7a5580a886a60b35
+"J54_J1__dt=1.5,v_o=6",jct_v33,15,J54_J1,J,"{""dt"": 1.5, ""v_o"": 6.0}",d25ca017f2c2551d3e8225635308f48576d501b4456aeb555e06c8aecedb24ce
+"J67_J2__lead_mode=stopgo,stop_s=20",jct_v33,16,J67_J2,J,"{""lead_mode"": ""stopgo"", ""stop_s"": 20.0}",68b67f0a30939391e9d36cf29f3935799d968c24cc289ac9eda4d038085f022c
+"J54_J1__dt=0,v_o=3",jct_v33,17,J54_J1,J,"{""dt"": 0.0, ""v_o"": 3.0}",d25ca017f2c2551d3e8225635308f48576d501b4456aeb555e06c8aecedb24ce
+"J17_J1__dt=-3,v_o=6",jct_v33,18,J17_J1,J,"{""dt"": -3.0, ""v_o"": 6.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92
+"J74_J2__lead_mode=stopgo,stop_s=20",jct_v33,19,J74_J2,J,"{""lead_mode"": ""stopgo"", ""stop_s"": 20.0}",599ef0b82cc0908c1df56d409694fe91e21f1ce7470fcd9a96773784e8bb6fb0
+J54_J0,jct_v33,20,J54_J0,J,{},e3cb30792aa5df9388cd448da1001d3a14281098ec65ef56c9c79d1da3fcb98e
+"J67_J1__dt=-3,v_o=6",jct_v33,21,J67_J1,J,"{""dt"": -3.0, ""v_o"": 6.0}",ebfc63730e9b4f61f681b382feae0216145d0b8bc213309d7a5580a886a60b35
+"J74_J1__dt=-3,v_o=6",jct_v33,22,J74_J1,J,"{""dt"": -3.0, ""v_o"": 6.0}",bd2dcf480ecc70b9cd8f6b0661697e31ded174505a1c40a5e2a1b7f5f697dbf1
+"J17_J1__dt=1.5,v_o=6",jct_v33,23,J17_J1,J,"{""dt"": 1.5, ""v_o"": 6.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92
+J54_J2__lead_mode=slow,jct_v33,24,J54_J2,J,"{""lead_mode"": ""slow""}",83ab2b1ec0f66bf46903871af592a5b447b59dc90aed7d562e7f1e57c1abfb5d
+J67_J0,jct_v33,25,J67_J0,J,{},9260fe7b13d827a5e3c25e63ca45e65ab6f269089a263243f38804212f8ed194
+J74_J2__lead_mode=stopgo,jct_v33,26,J74_J2,J,"{""lead_mode"": ""stopgo""}",599ef0b82cc0908c1df56d409694fe91e21f1ce7470fcd9a96773784e8bb6fb0
+"J17_J1__dt=0,v_o=6",jct_v33,27,J17_J1,J,"{""dt"": 0.0, ""v_o"": 6.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92
+"J74_J1__dt=0,v_o=6",jct_v33,28,J74_J1,J,"{""dt"": 0.0, ""v_o"": 6.0}",bd2dcf480ecc70b9cd8f6b0661697e31ded174505a1c40a5e2a1b7f5f697dbf1
+J17_J0,jct_v33,29,J17_J0,J,{},a8af34091b3be9f1aa8adab34f2b4751c35ae57fb5ea2630d7e48da2db24b4f3
+J67_J2__lead_mode=stopgo,jct_v33,30,J67_J2,J,"{""lead_mode"": ""stopgo""}",68b67f0a30939391e9d36cf29f3935799d968c24cc289ac9eda4d038085f022c
+"J74_J1__dt=-1.5,v_o=6",jct_v33,31,J74_J1,J,"{""dt"": -1.5, ""v_o"": 6.0}",bd2dcf480ecc70b9cd8f6b0661697e31ded174505a1c40a5e2a1b7f5f697dbf1
+J17_J2__lead_mode=stopgo,jct_v33,32,J17_J2,J,"{""lead_mode"": ""stopgo""}",3f3d3cca837113de5d7e5784baeda45960bbe27013753c37b639cd788b0e975f
+"J17_J1__dt=0,v_o=3",jct_v33,33,J17_J1,J,"{""dt"": 0.0, ""v_o"": 3.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92
+"J54_J1__dt=3,v_o=6",jct_v33,34,J54_J1,J,"{""dt"": 3.0, ""v_o"": 6.0}",d25ca017f2c2551d3e8225635308f48576d501b4456aeb555e06c8aecedb24ce
+"J54_J2__lead_mode=stopgo,stop_s=20",jct_v33,35,J54_J2,J,"{""lead_mode"": ""stopgo"", ""stop_s"": 20.0}",83ab2b1ec0f66bf46903871af592a5b447b59dc90aed7d562e7f1e57c1abfb5d
+J54_J2__lead_mode=stopgo,jct_v33,36,J54_J2,J,"{""lead_mode"": ""stopgo""}",83ab2b1ec0f66bf46903871af592a5b447b59dc90aed7d562e7f1e57c1abfb5d
+"J17_J1__dt=-1.5,v_o=3",jct_v33,37,J17_J1,J,"{""dt"": -1.5, ""v_o"": 3.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92
+J74_J2__lead_mode=slow,jct_v33,38,J74_J2,J,"{""lead_mode"": ""slow""}",599ef0b82cc0908c1df56d409694fe91e21f1ce7470fcd9a96773784e8bb6fb0
+"J17_J1__dt=3,v_o=6",jct_v33,39,J17_J1,J,"{""dt"": 3.0, ""v_o"": 6.0}",2287850b4dfc6fb8271bb64fedcdd539b85bda792a9e88af15ed39f70ce65b92

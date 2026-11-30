@@ -1,0 +1,11 @@
+# Bicee parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+-119.439,-140.077,-41.59,road1_sec0_lane-3,vehicle.tesla.model3
+-113.13,-144.229,-28.69,road1_sec0_lane-3,vehicle.tesla.model3
+-107.411,-147.341,-28.48,road1_sec0_lane-3,vehicle.tesla.model3
+-101.231,-150.564,-22.78,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+-94.543,-152.689,-16.48,road1_sec0_lane-3,vehicle.tesla.model3
+-88.063,-154.506,-13.66,road1_sec0_lane-3,vehicle.tesla.model3
+-81.733,-156.039,-13.54,road1_sec0_lane-3,vehicle.toyota.prius
+-75.418,-157.57,-13.62,road1_sec0_lane-3,vehicle.tesla.model3
+-69.103,-159.1,-13.65,road1_sec0_lane-3,vehicle.toyota.prius

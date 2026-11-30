@@ -1,0 +1,61 @@
+# J17_J0: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: J17_J0
+family: J
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 151.452
+    y: 310.196
+    yaw_deg: 70.02
+  planner_goal:
+    x: 221.722
+    y: 503.828
+    yaw_deg: 70.89
+segment:
+  length_m: 126.0
+  T_max_s: 45.4
+  end_line:
+    x: 194.656
+    y: 428.549
+    yaw_deg: 69.82
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 4
+    lane_id: -1
+  allowed_roads:
+  - 3
+  - 4
+  - 25
+  - 35
+  allowed_junctions:
+  - 17
+  loop_s:
+    start: 385.9
+    end_line: 511.9
+    planner_goal: 591.9
+    loop_length: 1951.7
+parked: parked/J17_J0.csv
+actors: []
+notes:
+- ego straight through junction 17 (heading change -0 deg)
+junction:
+  id: 17
+  ego_movement: straight
+  loop_s_in: 455.9
+  loop_s_out: 471.9
+repeats:
+- where: {}
+  n: 3
+parked_slots:
+  slots_in_segment: 15
+  usable: 10
+  filled: 9
+  excluded:
+    ego / actor clearance: 1
+    junction 15 m: 4

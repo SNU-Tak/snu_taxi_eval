@@ -1,0 +1,471 @@
+# B301: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: B301
+family: B
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 105.357
+    y: 178.767
+    yaw_deg: 91.2
+  planner_goal:
+    x: 175.037
+    y: 375.051
+    yaw_deg: 70.01
+segment:
+  length_m: 130.0
+  T_max_s: 46.8
+  end_line:
+    x: 147.698
+    y: 299.868
+    yaw_deg: 70.02
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 3
+    lane_id: -1
+  allowed_roads:
+  - 3
+  allowed_junctions: []
+  loop_s:
+    start: 244.9
+    end_line: 374.9
+    planner_goal: 454.9
+    loop_length: 1951.7
+  t_max_extra_s: ${t_extra}
+parked: parked/B301.csv
+actors:
+- id: coach_A
+  variants:
+  - A
+  blueprint: vehicle.snu.bus_5511
+  physics: false
+  spawn_by_p:
+    '0.0':
+      x: 137.319
+      y: 260.992
+      yaw_deg: 67.33
+    '1.0':
+      x: 136.397
+      y: 261.377
+      yaw_deg: 67.33
+  release:
+    type: none
+  spawn_dz: 1.35
+- id: coach_B
+  variants:
+  - B
+  - Bonc
+  - C
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: 134.634
+    y: 262.113
+    yaw_deg: 67.33
+  physics: true
+  release:
+    type: dwell
+    hold: physics on, hand_brake until the dwell ends
+    dwell_clock_starts:
+      rule: first of (a) and (b), as O_power_B
+      bus_rear_line:
+        x: 132.369
+        y: 257.049
+        yaw_deg: 65.2
+        half_width_m: 5.0
+      a_front_bumper:
+        behind_bus_rear_m: 30.0
+        line:
+          x: 118.672
+          y: 230.376
+          yaw_deg: 60.9
+          half_width_m: 5.0
+        loop_s: 299.4
+      b_stopped:
+        after: t0
+        front_bumper_within_m_behind_bus_rear: 80.0
+        speed_below_mps: 0.1
+        for_sim_s: 1.0
+    dwell_s: ${dwell_s}
+    then:
+      target_speed_mps: 6.0
+      max_accel_mps2: 1.0
+      path: ego route to the planner goal and on
+  spawn_dz: 1.35
+- id: cross_oncoming
+  variants:
+  - Bonc
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: 144.408
+    y: 301.063
+    yaw_deg: 250.02
+  path:
+  - x: 144.408
+    y: 301.063
+  - x: 143.725
+    y: 299.185
+  - x: 143.041
+    y: 297.306
+  - x: 142.357
+    y: 295.425
+  - x: 141.66
+    y: 293.49
+  - x: 140.987
+    y: 291.497
+  - x: 140.38
+    y: 289.523
+  - x: 139.82
+    y: 287.605
+  - x: 139.258
+    y: 285.686
+  - x: 138.695
+    y: 283.765
+  - x: 138.135
+    y: 281.848
+  - x: 137.572
+    y: 279.928
+  - x: 137.009
+    y: 278.006
+  - x: 136.45
+    y: 276.097
+  - x: 135.922
+    y: 274.381
+  - x: 135.323
+    y: 272.759
+  - x: 134.525
+    y: 270.993
+  - x: 133.668
+    y: 269.174
+  - x: 132.769
+    y: 267.216
+  - x: 131.963
+    y: 265.227
+  - x: 131.317
+    y: 263.499
+  - x: 130.588
+    y: 261.772
+  - x: 129.753
+    y: 259.959
+  - x: 128.915
+    y: 258.145
+  - x: 128.075
+    y: 256.328
+  - x: 127.237
+    y: 254.514
+  - x: 126.398
+    y: 252.698
+  - x: 125.558
+    y: 250.882
+  - x: 124.719
+    y: 249.066
+  - x: 123.896
+    y: 247.291
+  - x: 123.086
+    y: 245.603
+  - x: 122.2
+    y: 243.91
+  - x: 121.231
+    y: 242.165
+  - x: 120.258
+    y: 240.418
+  - x: 119.285
+    y: 238.671
+  - x: 118.311
+    y: 236.923
+  - x: 117.339
+    y: 235.176
+  - x: 116.365
+    y: 233.428
+  - x: 115.392
+    y: 231.679
+  - x: 114.422
+    y: 229.935
+  - x: 113.446
+    y: 228.185
+  - x: 112.471
+    y: 226.431
+  - x: 111.467
+    y: 224.613
+  - x: 110.496
+    y: 222.751
+  - x: 109.609
+    y: 220.936
+  - x: 108.74
+    y: 219.134
+  - x: 107.872
+    y: 217.334
+  - x: 107.002
+    y: 215.532
+  - x: 106.133
+    y: 213.73
+  - x: 105.256
+    y: 211.909
+  - x: 104.277
+    y: 209.716
+  - x: 103.582
+    y: 207.295
+  - x: 103.24
+    y: 205.12
+  - x: 103.013
+    y: 203.026
+  - x: 102.836
+    y: 201.021
+  - x: 102.664
+    y: 199.026
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: 131.317
+      y: 263.499
+    conflict_kind: oncoming beside the bus
+    trigger_ego_dist_m: 75.0
+    dt_s: ${dt}
+    opponent_dist_to_conflict_m: 40.0
+    ego_dist_start_to_conflict_m: 90.0
+    speed_mode: set_target_velocity once at release, then hold speed
+  spawn_dz: 0.81
+- id: coach_D
+  variants:
+  - D
+  blueprint: vehicle.snu.bus_5511
+  physics: true
+  spawn:
+    x: 137.319
+    y: 260.992
+    yaw_deg: 67.33
+  path:
+  - x: 137.319
+    y: 260.992
+  - x: 137.991
+    y: 263.016
+  - x: 138.489
+    y: 264.843
+  - x: 138.973
+    y: 266.693
+  - x: 139.452
+    y: 268.67
+  - x: 139.885
+    y: 270.706
+  - x: 140.21
+    y: 272.837
+  - x: 140.429
+    y: 274.922
+  - x: 140.669
+    y: 276.937
+  - x: 141.012
+    y: 278.92
+  - x: 141.494
+    y: 280.863
+  - x: 142.055
+    y: 282.783
+  - x: 142.617
+    y: 284.702
+  - x: 143.179
+    y: 286.622
+  - x: 143.74
+    y: 288.542
+  - x: 144.328
+    y: 290.453
+  - x: 144.969
+    y: 292.347
+  - x: 145.646
+    y: 294.229
+  - x: 146.33
+    y: 296.108
+  - x: 147.014
+    y: 297.988
+  - x: 147.698
+    y: 299.868
+  - x: 148.381
+    y: 301.747
+  - x: 149.064
+    y: 303.627
+  - x: 149.747
+    y: 305.507
+  - x: 150.431
+    y: 307.386
+  - x: 151.114
+    y: 309.266
+  - x: 151.797
+    y: 311.145
+  - x: 152.481
+    y: 313.025
+  - x: 153.165
+    y: 314.905
+  - x: 153.848
+    y: 316.784
+  - x: 154.531
+    y: 318.664
+  - x: 155.215
+    y: 320.543
+  - x: 155.898
+    y: 322.423
+  - x: 156.581
+    y: 324.303
+  - x: 157.265
+    y: 326.182
+  - x: 157.948
+    y: 328.062
+  - x: 158.632
+    y: 329.942
+  - x: 159.315
+    y: 331.821
+  - x: 159.998
+    y: 333.701
+  - x: 160.682
+    y: 335.58
+  - x: 161.365
+    y: 337.46
+  - x: 162.049
+    y: 339.34
+  - x: 162.732
+    y: 341.219
+  - x: 163.415
+    y: 343.099
+  - x: 164.098
+    y: 344.979
+  - x: 164.782
+    y: 346.858
+  - x: 165.466
+    y: 348.738
+  - x: 166.149
+    y: 350.617
+  - x: 166.831
+    y: 352.497
+  - x: 167.516
+    y: 354.377
+  - x: 168.2
+    y: 356.256
+  - x: 168.884
+    y: 358.135
+  - x: 169.568
+    y: 360.015
+  - x: 170.251
+    y: 361.894
+  - x: 170.935
+    y: 363.774
+  - x: 171.619
+    y: 365.653
+  - x: 172.303
+    y: 367.533
+  - x: 172.986
+    y: 369.412
+  - x: 173.67
+    y: 371.292
+  - x: 174.353
+    y: 373.171
+  - x: 175.037
+    y: 375.051
+  - x: 175.721
+    y: 376.93
+  - x: 176.404
+    y: 378.81
+  - x: 177.088
+    y: 380.69
+  - x: 177.772
+    y: 382.569
+  - x: 178.458
+    y: 384.448
+  - x: 179.147
+    y: 386.325
+  - x: 179.836
+    y: 388.203
+  - x: 180.525
+    y: 390.08
+  - x: 181.215
+    y: 391.958
+  - x: 181.905
+    y: 393.835
+  target_speed_mps: 6.0
+  accel_mps2: 1.0
+  release:
+    type: ttc_go
+    ttc_s: ${ttc}
+    ref: bus rear on the ego route
+    ego_dist_start_to_ref_m: 84.45
+  spawn_dz: 1.35
+notes:
+- Engineering 301 stop, downhill
+- bus at loop s 334.9, grade -17.1 %
+- 'B / Bonc: T_max not extended (waiting = TIMEOUT for now, user 2026-11-30)'
+configs:
+- variant: A
+  p: 0.0
+  shoulder: none
+  t_extra: 0.0
+- variant: A
+  p: 0.0
+  shoulder: sparse_gap
+  t_extra: 0.0
+- variant: A
+  p: 0.0
+  shoulder: dense_gap
+  t_extra: 0.0
+- variant: A
+  p: 0.0
+  shoulder: dense_abreast
+  t_extra: 0.0
+- variant: A
+  p: 1.0
+  shoulder: none
+  t_extra: 0.0
+- variant: A
+  p: 1.0
+  shoulder: sparse_gap
+  t_extra: 0.0
+- variant: A
+  p: 1.0
+  shoulder: dense_gap
+  t_extra: 0.0
+- variant: A
+  p: 1.0
+  shoulder: dense_abreast
+  t_extra: 0.0
+- variant: B
+  dwell_s: 22.0
+  t_extra: 0.0
+- variant: Bonc
+  dwell_s: 22.0
+  dt: -3.0
+  t_extra: 0.0
+- variant: Bonc
+  dwell_s: 22.0
+  dt: -6.0
+  t_extra: 0.0
+- variant: D
+  ttc: 3.0
+  t_extra: 0.0
+- variant: D
+  ttc: 5.0
+  t_extra: 0.0
+- variant: C
+  dwell_s: 22.0
+  shoulder: dense_abreast
+  t_extra: 22.0
+parked_slots:
+  slots_in_segment: 20
+  usable: 11
+  filled: 10
+  excluded:
+    ego / actor clearance: 1
+    bus stop 301: 4
+    opponent path: 4
+shoulder_parked:
+  none: parked/B301_shoulder_none.csv
+  sparse_gap: parked/B301_shoulder_sparse_gap.csv
+  dense_gap: parked/B301_shoulder_dense_gap.csv
+  dense_abreast: parked/B301_shoulder_dense_abreast.csv
+shoulder_info:
+  side: edge
+  filled:
+    none: 0
+    sparse_gap: 6
+    dense_gap: 11
+    dense_abreast: 17
+  note: narrows the overtaking passage

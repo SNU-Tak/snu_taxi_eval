@@ -1,0 +1,116 @@
+# snu_taxi_eval — SNU 택시 최종 검증 시나리오
+
+서울대 공대 윗길 맵(CARLA 0.9.16, 맵 v3.3)에서 로컬 플래너(sampling, PlanT)를 같은 조건으로 돌리는 폐루프 검증 세트와
+실행 도구입니다. 시나리오는 5종류, 211개 설정입니다.
+
+| 종류 | 폴더 | 설정 파일 | 개수 | 내용 |
+|---|---|---|---|---|
+| 교차로 | [scenarios/junction](scenarios/junction) | `configs/jct_v33_v6.csv` | 40 | J17·J54(합류), J67·J74(좌회전, 교차): 통과 / 측면 차량 dt·속도 / 선행차 |
+| 횡단보도·무단횡단 | [scenarios/pedestrian](scenarios/pedestrian) | `configs/ped_v33_v1.csv` | 78 | 횡단보도 6곳 + 무단횡단 1곳, 걷기·뛰기·멈칫·중간 정지·대기 |
+| 교차로 횡단보도 | [scenarios/junction_pedestrian](scenarios/junction_pedestrian) | `configs/jp_v33_v1.csv` | 6 | 대향차 3대가 지나간 뒤 기다리던 보행자가 건넘 |
+| 버스 정류장 | [scenarios/bus_stop](scenarios/bus_stop) | `configs/bus_v33_v1.csv` | 45 | 정류장 4곳: 베이 정차 / 차선 정차 / 대향차 / 출발 / 갓길 주차 |
+| 직선·경사 | [scenarios/straight](scenarios/straight) | `configs/straight_v33_v2.csv` | 42 | 7구간(−25 % ~ +19 %) + 한 바퀴: 중앙선 침범 / 급정거 / 정지·저속 선행차 |
+
+종류마다 폴더에 README와 전체 지도 overview(`figs/overview_*.png`), 시나리오별 배치도(`figs/<id>.png`)가 있습니다.
+
+<p>
+<img src="scenarios/junction/figs/overview_jct.png" width="19%">
+<img src="scenarios/pedestrian/figs/overview_ped.png" width="19%">
+<img src="scenarios/junction_pedestrian/figs/overview_jp.png" width="19%">
+<img src="scenarios/bus_stop/figs/overview_bus.png" width="19%">
+<img src="scenarios/straight/figs/overview_straight.png" width="19%">
+</p>
+
+## 공통 조건
+
+- **맵·서버**: CARLA 0.9.16 패키지 빌드(맵 v3.3, `snu_eng_upper`), 동기 모드 0.05 s 틱(시뮬레이션 20 Hz). 서버 FPS 상한 10이라
+  실제 시간은 시뮬레이션 시간보다 2배 이상 느립니다.
+- **ego**: `vehicle.snu.zoox`(3.63 × 1.90 m, 4륜 조향). 시작·목표는 시나리오 YAML의 `ego.start`, `ego.planner_goal`.
+- **인식**: CARLA GT가 `/perception/objects`(map frame, 절대 속도, 크기, class)로 거리 제한 없이 들어오고, 각 플래너가 자기
+  범위로 자릅니다. 차선 지도는 offline map(`snu_upper_eng_v1_sp`, Driving + Shoulder + Parking).
+- **제어 체인(모든 플래너 공통)**: 플래너 → `PlannerCommand`(가속도, 곡률, 5 Hz) → `snu_taxi_actuation`(경사 피드포워드 × 0.78,
+  zoox 페달맵, throttle 상한 1.0) → 하위 제어기 → CARLA.
+- **공통 속도 상한** `speed_cap_mps: 11.11`(40 km/h, `harness/common_args.yaml`): 이 속도 이상이면 actuation이 가속 명령을 0 이하로
+  자릅니다. 결과를 막지 않도록 30 km/h에서 40 km/h로 올렸습니다(12-01).
+- **다른 차량·보행자**: `harness/director.py`가 시나리오 YAML대로 스폰·출발시키며 ego에 반응하지 않습니다(정해진 경로·속도).
+  출발 시점은 ego의 현재 속도로 매 틱 계산(교차로 `arrival_offset`, 보행자 `pedestrian`, 버스 `dwell` / `ttc_go` 등).
+
+## 판정 (`harness/judge_rules.py`)
+
+에피소드마다 먼저 일어난 하나가 결과입니다.
+
+| 라벨 | 조건 |
+|---|---|
+| SUCCESS | 판정선을 기대 출구 차선 안(±1.75 m)에서 통과 |
+| COLLISION_VEHICLE / _PEDESTRIAN / _STATIC | ego 충돌 센서 이벤트. **보행자 시나리오의 성공 기준은 충돌 없음** |
+| OFFROAD | 차체 모서리가 주행 가능 차선(Driving / Shoulder / Parking) 밖에 0.1 s 이상 |
+| ROUTE | 허용 도로 밖 1 s 이상 |
+| TIMEOUT | T_max(0.36 s/m × 구간 길이, 시나리오에 따라 + 정지 시간) 안에 판정선 미통과 |
+| STALL / TIMEOUT_CAP | 직선 세트(general 모드)만: 길이 비었는데 20 s 정지 / max(300 s, 3 × T_max) 초과 |
+| SIM_ERROR / STACK_FAIL | 서버·스택 문제(자동 재실행 최대 2회) |
+
+## 플래너 연동
+
+두 플래너 모두 같은 입력(localization odometry, route_planner 중심 경로, `/perception/objects`, 목표)을 받고 같은
+`PlannerCommand`를 내므로, 실행 때 `planner:=` 인자만 바뀝니다. arm 정의: `harness/arms.yaml`.
+
+### Sampling planner — arm `A0v2` (`planner:=sampling`, 패키지 `snu_taxi_sampling_planner`)
+
+| 항목 | 값 |
+|---|---|
+| 순항 속도 | `v_nom` 5.56 m/s(20 km/h). 위기 회피 때만 30 km/h까지(아래 escape) |
+| 인식 범위 | ego 기준 정사각형: 앞·뒤·좌우 각 64 m(`object_range_front/back/side`) |
+| 후보 경로 | 기준선 Frenet lattice: 횡오프셋 −4…+4 m(0.5 m, 중앙 ±1 m는 0.25 m) × 전이 길이 3개 = 63개, 길이 max(8 s × v_nom, 40 m) |
+| 충돌 검사 | 시각을 맞춘 박스 대 박스(여유 앞뒤 0.3 m, 옆 0.4 m; 빈 경로가 없으면 옆 0.2 m로 다시 보고 3 m/s 이하로 통과) |
+| 예측 | 도로 방향 차량은 기준선을 따라 휘는 Frenet 등속, 가로지르는 차·보행자는 직선 등속 |
+| 같은 방향 앞차 | 피하지 않고 따라감(3 s 넘게 멈추면 장애물로 보고 추월). 뒤에서 오는 같은 방향 차는 보지 않음 |
+| 막힘 | 실제로 설 자리에 서도 안 맞는 경로로 정지. 서도 맞으면 escape: 30 km/h까지 2.5 m/s² 가속 시간표로 빈 경로를 찾고, 그것도 없으면 충돌이 가장 늦은 경로(evade) |
+| 보행자 | 앞질러 가지 않음(escape·evade 제외). 도로(횡단보도 포함) 위 보행자가 앞 30 m 안이면 10 km/h 이하 + 7 m 앞 정지, 보도 위면 그냥 지나감. 횡단보도 위치는 쓰지 않음 |
+| 가속 | 위로 1.5 m/s²(escape 2.5), 아래로 −8 m/s²까지 |
+
+자세한 내용: `snu_taxi_sampling_planner/README.md`.
+
+### PlanT 플래너 — arms `A1`…`A4`, `A1v4` (`planner:=rl`, 패키지 `snu_taxi_rl_planner`)
+
+학습된 PlanT-Flow 정책(SNU_Tak 체크포인트, `rl_checkpoint:=runs/...`)을 5 Hz로 돌립니다.
+
+| 항목 | 값 |
+|---|---|
+| 제한 속도 | `rl_speed_limit_kmh`(기본 30 km/h). 정책 입력으로 들어가고, 체인 상한은 공통 속도 상한(40 km/h)이 우선 |
+| 인식 범위 | 타원: 앞 100 m, 옆·뒤 50 m(`RANGE 50`, 앞쪽 배율 2). 가까운 순으로 최대 40개, class는 차량 / 보행자 / 기타 |
+| 경로 입력 | 기준선 위 2.5…21.5 m 앞 20점 |
+| 주행 가능 영역 | offline map 래스터에서 32방향 거리(최대 30 m) |
+| 안전 투영 | 경로 60 m 앞 ego 통로 안 가장 가까운 물체와의 TTC가 2 s 미만이면 정지거리로 가속 상한(보행자는 통로 +1 m, 다가오는 대향차 제외) |
+
+PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFusion은 ±54 m 정사각형)를 그에 맞출 수 있습니다.
+
+## 실행
+
+ROS 2 Humble 워크스페이스(`term_project`)의 `src/` 아래에 두고 스택을 빌드한 상태에서 실행합니다.
+
+```bash
+# 한 세트 (서버를 창으로 띄우고 ego를 따라가는 화면)
+harness/run_detached.sh results/junction/launcher.log \
+  --configs configs/jct_v33_v6.csv --set jct_v33 --phase full --out results/junction \
+  --arms A0v2 --scenario-dir scenarios/junction \
+  --server-windowed --display :1 --port 3000 --deadline 2026-12-05T09:00 \
+  --set-arg follow_spectator=true
+```
+
+- `run_detached.sh`는 ROS·워크스페이스를 source하고 `ROS_DOMAIN_ID=77`, `ROS_LOCALHOST_ONLY=1`로 `run_batch.py`를 백그라운드에서 띄웁니다.
+- `--server-dir`(기본: v3.3 패키지 경로)의 서버가 없거나 죽으면 다시 띄웁니다. 이어 하기 가능(`episodes.csv`에 있는 설정은 건너뜀).
+- 결과(`results/`, git 제외): `episodes.csv`(라벨·시간·지표)와 에피소드 폴더(`events.json`, `trace.csv`, `launch.log`, `meta.json`, CARLA `recording.log`).
+- 타임아웃 기준을 바꿨을 때 재판정: `harness/rejudge_timeouts.py`.
+
+## 폴더
+
+```
+configs/     세트별 설정 CSV(+ sha256). config_id, scenario_id, params_json, scenario_sha256
+scenarios/   종류별 시나리오 YAML, parked/ 주차 배치 CSV, routes/, figs/, README
+harness/     run_batch.py(에피소드 실행), director.py(액터), judge_rules.py(판정), scenario_geom.py(맵 기하),
+             build_*.py / make_configs_jct_v33.py(시나리오·설정 생성), draw_overview_*.py(그림), tests/
+```
+
+- 생성 스크립트는 기록용입니다. 횡단보도 좌표 등 맵 제작 자산(`~/Downloads/carla_assets`)과 이전 eval 트리를 읽으므로 그대로는
+  다시 돌지 않을 수 있습니다. 실행에는 YAML·CSV만 필요합니다.
+- 맵 기하는 xodr(`~/carla/carla-source/.../snu_eng_upper.xodr`)과 offline map에서 읽습니다(`scenario_geom.py`).

@@ -1,0 +1,8 @@
+# B301 overtaking-side parked cars (sparse_gap), map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+102.382,202.079,-95.15,road3_sec0_lane1,vehicle.mercedes.coupe_2020
+103.693,209.386,-108.78,road3_sec0_lane1,vehicle.toyota.prius
+106.664,215.695,-115.76,road3_sec0_lane1,vehicle.nissan.patrol_2021
+112.57,227.528,-119.09,road3_sec0_lane1,vehicle.toyota.prius
+118.894,238.888,-119.11,road3_sec0_lane1,vehicle.toyota.prius
+138.725,285.842,-106.32,road3_sec0_lane1,vehicle.audi.a2

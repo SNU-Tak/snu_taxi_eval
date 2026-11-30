@@ -1,0 +1,14 @@
+# P09 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+-101.81,-150.311,-24.47,road1_sec0_lane-3,vehicle.tesla.model3
+-95.02,-152.548,-16.56,road1_sec0_lane-3,vehicle.tesla.model3
+-88.567,-154.382,-13.95,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+-82.226,-155.92,-13.69,road1_sec0_lane-3,vehicle.tesla.model3
+-75.906,-157.451,-13.63,road1_sec0_lane-3,vehicle.tesla.model3
+-69.587,-158.983,-13.63,road1_sec0_lane-3,vehicle.toyota.prius
+-63.268,-160.514,-13.61,road1_sec0_lane-3,vehicle.tesla.model3
+-56.965,-162.042,-13.75,road1_sec0_lane-3,vehicle.toyota.prius
+-50.691,-163.611,-14.15,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+-44.389,-165.202,-14.16,road1_sec0_lane-3,vehicle.tesla.model3
+-25.46,-169.978,-13.93,road1_sec0_lane-3,vehicle.toyota.prius
+-12.374,-172.877,-8.93,road1_sec0_lane-3,vehicle.tesla.model3

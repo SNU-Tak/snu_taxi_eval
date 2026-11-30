@@ -1,0 +1,491 @@
+# JP74: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: JP74
+family: JP
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 85.629
+    y: 578.368
+    yaw_deg: 153.15
+  planner_goal:
+    x: -43.606
+    y: 467.15
+    yaw_deg: -86.01
+segment:
+  length_m: 172.0
+  T_max_s: 61.9
+  end_line:
+    x: -49.174
+    y: 546.956
+    yaw_deg: -86.01
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 0
+    lane_id: -1
+  allowed_roads:
+  - 0
+  - 7
+  - 11
+  - 79
+  - 81
+  allowed_junctions:
+  - 74
+  loop_s:
+    start: 770.9
+    end_line: 942.9
+    planner_goal: 1022.9
+    loop_length: 1951.7
+parked: parked/JP74.csv
+actors:
+- id: cross_onc0
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: -46.779
+    y: 564.023
+    yaw_deg: 92.0
+  path:
+  - x: -46.779
+    y: 564.023
+  - x: -46.783
+    y: 565.905
+  - x: -46.724
+    y: 567.785
+  - x: -46.604
+    y: 569.664
+  - x: -46.423
+    y: 571.536
+  - x: -46.18
+    y: 573.402
+  - x: -45.876
+    y: 575.259
+  - x: -45.514
+    y: 577.113
+  - x: -45.058
+    y: 578.713
+  - x: -44.52
+    y: 579.906
+  - x: -43.819
+    y: 581.001
+  - x: -42.964
+    y: 581.986
+  - x: -41.97
+    y: 582.839
+  - x: -40.204
+    y: 583.777
+  - x: -38.938
+    y: 584.117
+  - x: -37.641
+    y: 584.269
+  - x: -35.991
+    y: 584.326
+  - x: -33.99
+    y: 584.316
+  - x: -31.99
+    y: 584.306
+  - x: -29.991
+    y: 584.295
+  - x: -27.991
+    y: 584.284
+  - x: -25.99
+    y: 584.274
+  - x: -23.991
+    y: 584.263
+  - x: -21.991
+    y: 584.252
+  - x: -19.99
+    y: 584.242
+  - x: -17.99
+    y: 584.232
+  - x: -15.992
+    y: 584.221
+  - x: -13.99
+    y: 584.211
+  - x: -11.992
+    y: 584.2
+  - x: -9.992
+    y: 584.189
+  - x: -7.99
+    y: 584.179
+  - x: -5.992
+    y: 584.168
+  - x: -3.992
+    y: 584.157
+  - x: -1.99
+    y: 584.147
+  - x: 0.01
+    y: 584.137
+  - x: 2.008
+    y: 584.126
+  - x: 4.01
+    y: 584.116
+  - x: 6.008
+    y: 584.105
+  - x: 8.017
+    y: 584.098
+  - x: 10.034
+    y: 584.099
+  - x: 12.05
+    y: 584.11
+  - x: 14.048
+    y: 584.122
+  - x: 16.05
+    y: 584.135
+  - x: 18.05
+    y: 584.148
+  - x: 20.048
+    y: 584.16
+  - x: 22.048
+    y: 584.172
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -37.641
+      y: 584.269
+    conflict_kind: oncoming car 1 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: ${dt_0}
+    opponent_dist_to_conflict_m: 30.0
+    ego_dist_start_to_conflict_m: 125.0
+    speed_mode: set_target_velocity once at release, then hold speed
+- id: cross_onc1
+  blueprint: vehicle.toyota.prius
+  spawn:
+    x: -46.237
+    y: 555.163
+    yaw_deg: 94.01
+  path:
+  - x: -46.237
+    y: 555.163
+  - x: -46.377
+    y: 557.156
+  - x: -46.516
+    y: 559.151
+  - x: -46.652
+    y: 561.117
+  - x: -46.744
+    y: 563.023
+  - x: -46.781
+    y: 564.905
+  - x: -46.757
+    y: 566.786
+  - x: -46.67
+    y: 568.666
+  - x: -46.523
+    y: 570.541
+  - x: -46.314
+    y: 572.411
+  - x: -46.043
+    y: 574.273
+  - x: -45.712
+    y: 576.132
+  - x: -45.348
+    y: 577.757
+  - x: -44.991
+    y: 579.023
+  - x: -44.049
+    y: 580.788
+  - x: -43.184
+    y: 581.773
+  - x: -42.19
+    y: 582.619
+  - x: -41.087
+    y: 583.308
+  - x: -39.896
+    y: 583.83
+  - x: -38.637
+    y: 584.175
+  - x: -36.991
+    y: 584.331
+  - x: -34.99
+    y: 584.321
+  - x: -32.99
+    y: 584.311
+  - x: -30.991
+    y: 584.3
+  - x: -28.991
+    y: 584.289
+  - x: -26.99
+    y: 584.279
+  - x: -24.991
+    y: 584.268
+  - x: -22.991
+    y: 584.257
+  - x: -20.99
+    y: 584.247
+  - x: -18.99
+    y: 584.237
+  - x: -16.992
+    y: 584.226
+  - x: -14.99
+    y: 584.216
+  - x: -12.992
+    y: 584.205
+  - x: -10.992
+    y: 584.194
+  - x: -8.99
+    y: 584.184
+  - x: -6.992
+    y: 584.173
+  - x: -4.992
+    y: 584.162
+  - x: -2.99
+    y: 584.152
+  - x: -0.99
+    y: 584.142
+  - x: 1.008
+    y: 584.131
+  - x: 3.01
+    y: 584.121
+  - x: 5.008
+    y: 584.11
+  - x: 7.017
+    y: 584.101
+  - x: 9.034
+    y: 584.097
+  - x: 11.05
+    y: 584.103
+  - x: 13.048
+    y: 584.116
+  - x: 15.05
+    y: 584.128
+  - x: 17.05
+    y: 584.141
+  - x: 19.048
+    y: 584.154
+  - x: 21.048
+    y: 584.166
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -37.641
+      y: 584.269
+    conflict_kind: oncoming car 2 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: ${dt_1}
+    opponent_dist_to_conflict_m: 39.0
+    ego_dist_start_to_conflict_m: 125.0
+    speed_mode: set_target_velocity once at release, then hold speed
+- id: cross_onc2
+  blueprint: vehicle.audi.a2
+  spawn:
+    x: -45.611
+    y: 546.185
+    yaw_deg: 94.01
+  path:
+  - x: -45.611
+    y: 546.185
+  - x: -45.751
+    y: 548.178
+  - x: -45.89
+    y: 550.173
+  - x: -46.029
+    y: 552.168
+  - x: -46.168
+    y: 554.164
+  - x: -46.307
+    y: 556.16
+  - x: -46.447
+    y: 558.154
+  - x: -46.586
+    y: 560.149
+  - x: -46.713
+    y: 562.115
+  - x: -46.779
+    y: 564.023
+  - x: -46.783
+    y: 565.905
+  - x: -46.724
+    y: 567.785
+  - x: -46.604
+    y: 569.664
+  - x: -46.423
+    y: 571.536
+  - x: -46.18
+    y: 573.402
+  - x: -45.876
+    y: 575.259
+  - x: -45.514
+    y: 577.113
+  - x: -45.058
+    y: 578.713
+  - x: -44.52
+    y: 579.906
+  - x: -43.819
+    y: 581.001
+  - x: -42.964
+    y: 581.986
+  - x: -41.97
+    y: 582.839
+  - x: -40.204
+    y: 583.777
+  - x: -38.938
+    y: 584.117
+  - x: -37.641
+    y: 584.269
+  - x: -35.991
+    y: 584.326
+  - x: -33.99
+    y: 584.316
+  - x: -31.99
+    y: 584.306
+  - x: -29.991
+    y: 584.295
+  - x: -27.991
+    y: 584.284
+  - x: -25.99
+    y: 584.274
+  - x: -23.991
+    y: 584.263
+  - x: -21.991
+    y: 584.252
+  - x: -19.99
+    y: 584.242
+  - x: -17.99
+    y: 584.232
+  - x: -15.992
+    y: 584.221
+  - x: -13.99
+    y: 584.211
+  - x: -11.992
+    y: 584.2
+  - x: -9.992
+    y: 584.189
+  - x: -7.99
+    y: 584.179
+  - x: -5.992
+    y: 584.168
+  - x: -3.992
+    y: 584.157
+  - x: -1.99
+    y: 584.147
+  - x: 0.01
+    y: 584.137
+  - x: 2.008
+    y: 584.126
+  - x: 4.01
+    y: 584.116
+  - x: 6.008
+    y: 584.105
+  - x: 8.017
+    y: 584.098
+  - x: 10.034
+    y: 584.099
+  - x: 12.05
+    y: 584.11
+  - x: 14.048
+    y: 584.122
+  - x: 16.05
+    y: 584.135
+  - x: 18.05
+    y: 584.148
+  - x: 20.048
+    y: 584.16
+  - x: 22.048
+    y: 584.172
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -37.641
+      y: 584.269
+    conflict_kind: oncoming car 3 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: ${dt_2}
+    opponent_dist_to_conflict_m: 48.0
+    ego_dist_start_to_conflict_m: 125.0
+    speed_mode: set_target_velocity once at release, then hold speed
+- id: ped_left
+  blueprint: walker.pedestrian.0001
+  spawn:
+    x: -38.083
+    y: 581.722
+    yaw_deg: 88.88
+  path:
+  - x: -38.083
+    y: 581.722
+  - x: -38.0
+    y: 585.982
+  - x: -37.966
+    y: 587.731
+  - x: -37.932
+    y: 589.481
+  - x: -37.915
+    y: 590.387
+  target_speed_mps: 1.4
+  release:
+    type: pedestrian
+    mode: cross
+    spawn_mode: pre
+    ttc_s: 0.0
+    start_latency_s: 0.0
+    lane_entry_index: 1
+    lane_entry_dist_m: 4.26
+    stop_index: 2
+    stop_s: 5.0
+    profile: ${profile}
+    profiles:
+      walk:
+        type: walk
+      dash:
+        type: dash
+        v_slow: 0.8
+        v_fast: 3.5
+        accel: 3.0
+        dash_before_entry_m: 1.5
+      stand_dash:
+        type: stand_dash
+        v_fast: 3.5
+        accel: 3.0
+      hesitate:
+        type: hesitate
+        hesitate_s: 1.5
+        v_fast: 3.5
+        accel: 3.0
+    timing: ${timing}
+    conflict_point:
+      x: -37.966
+      y: 587.731
+    ego_dist_start_to_conflict_m: 125.0
+    after_actor: cross_onc2
+    after_point:
+      x: -38.034
+      y: 584.232
+    after_clear_m: 4.5
+notes:
+- crosswalk 07 at the J74 entry, ego turns left right after it
+- crosswalk at loop s 895.9, grade -0.4 %
+- 3 oncoming cars 2 s apart at 6 m/s, the last one passes the crosswalk gap_s before the ego would; the pedestrian
+  goes once it has passed
+configs:
+- gap_s: 10.5
+  profile: walk
+  timing: entry
+  dt_0: -14.5
+  dt_1: -12.5
+  dt_2: -10.5
+- gap_s: 9.0
+  profile: walk
+  timing: entry
+  dt_0: -13.0
+  dt_1: -11.0
+  dt_2: -9.0
+- gap_s: 7.5
+  profile: walk
+  timing: entry
+  dt_0: -11.5
+  dt_1: -9.5
+  dt_2: -7.5
+parked_slots:
+  slots_in_segment: 2
+  usable: 0
+  filled: 0
+  excluded:
+    junction 15 m: 2

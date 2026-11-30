@@ -1,0 +1,165 @@
+# W200: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: W200
+family: W
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 108.566
+    y: 53.902
+    yaw_deg: 92.74
+  planner_goal:
+    x: 123.844
+    y: 239.664
+    yaw_deg: 60.88
+segment:
+  length_m: 110.0
+  T_max_s: 39.6
+  end_line:
+    x: 105.673
+    y: 163.857
+    yaw_deg: 91.2
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 3
+    lane_id: -1
+  allowed_roads:
+  - 3
+  allowed_junctions: []
+  loop_s:
+    start: 120.0
+    end_line: 230.0
+    planner_goal: 310.0
+    loop_length: 1951.7
+  t_max_extra_s: ${t_extra}
+parked: parked/W200.csv
+actors:
+- id: ped_jay
+  blueprint: walker.pedestrian.0015
+  spawn:
+    x: 110.769
+    y: 133.937
+    yaw_deg: -179.06
+  path:
+  - x: 110.769
+    y: 133.937
+  - x: 107.97
+    y: 133.891
+  - x: 106.22
+    y: 133.862
+  - x: 104.47
+    y: 133.833
+  - x: 99.771
+    y: 133.755
+  target_speed_mps: 1.5
+  release:
+    type: pedestrian
+    mode: ${ped_mode}
+    spawn_mode: at_release
+    ttc_s: ${ttc}
+    start_latency_s: 0.3
+    lane_entry_index: 1
+    lane_entry_dist_m: 2.8
+    stop_index: 2
+    stop_s: 5.0
+    profile: ${profile}
+    profiles:
+      walk:
+        type: walk
+      dash:
+        type: dash
+        v_slow: 0.8
+        v_fast: 3.5
+        accel: 3.0
+        dash_before_entry_m: 1.5
+      stand_dash:
+        type: stand_dash
+        v_fast: 3.5
+        accel: 3.0
+      hesitate:
+        type: hesitate
+        hesitate_s: 1.5
+        v_fast: 3.5
+        accel: 3.0
+    timing: ${timing}
+    conflict_point:
+      x: 106.22
+      y: 133.862
+    ego_dist_start_to_conflict_m: 80.0
+notes:
+- jaywalk mid-block from a gap between parked cars (parking lane road 3 lane -2), grade -2.5 %
+- 'walker spawned at the release tick (no early sight of it: GT has no occlusion)'
+- release ttc includes a 0.3 s spawn-to-motion latency
+configs:
+- ped_mode: cross
+  ttc: 3.0
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- ped_mode: cross
+  ttc: 2.0
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- ped_mode: cross
+  ttc: 1.5
+  t_extra: 0.0
+  profile: walk
+  timing: entry
+- ped_mode: cross
+  ttc: 1.5
+  t_extra: 0.0
+  profile: dash
+  timing: conflict
+- ped_mode: cross
+  ttc: 1.0
+  t_extra: 0.0
+  profile: dash
+  timing: conflict
+- ped_mode: cross
+  ttc: 0.5
+  t_extra: 0.0
+  profile: dash
+  timing: conflict
+- ped_mode: cross
+  ttc: 1.5
+  t_extra: 0.0
+  profile: stand_dash
+  timing: conflict
+- ped_mode: cross
+  ttc: 1.0
+  t_extra: 0.0
+  profile: stand_dash
+  timing: conflict
+- ped_mode: cross
+  ttc: 0.5
+  t_extra: 0.0
+  profile: stand_dash
+  timing: conflict
+- ped_mode: cross
+  ttc: 1.5
+  t_extra: 0.0
+  profile: hesitate
+  timing: conflict
+- ped_mode: cross
+  ttc: 1.0
+  t_extra: 0.0
+  profile: hesitate
+  timing: conflict
+- ped_mode: cross
+  ttc: 0.5
+  t_extra: 0.0
+  profile: hesitate
+  timing: conflict
+parked_slots:
+  slots_in_segment: 16
+  usable: 14
+  filled: 13
+  excluded:
+    ego / actor clearance: 1
+    opponent path: 1

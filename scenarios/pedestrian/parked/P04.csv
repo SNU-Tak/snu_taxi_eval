@@ -1,0 +1,10 @@
+# P04 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+161.41,328.804,69.98,road3_sec0_lane-2,vehicle.toyota.prius
+163.63,334.91,69.89,road3_sec0_lane-2,vehicle.toyota.prius
+165.85,341.018,70.0,road3_sec0_lane-2,vehicle.nissan.patrol_2021
+168.07,347.122,70.05,road3_sec0_lane-2,vehicle.tesla.model3
+170.291,353.229,70.14,road3_sec0_lane-2,vehicle.toyota.prius
+189.711,406.386,69.82,road4_sec0_lane-2,vehicle.tesla.model3
+191.953,412.487,69.83,road4_sec0_lane-2,vehicle.tesla.model3
+194.196,418.596,69.81,road4_sec0_lane-2,vehicle.nissan.patrol_2021

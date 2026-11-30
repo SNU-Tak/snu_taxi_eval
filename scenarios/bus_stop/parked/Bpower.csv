@@ -1,0 +1,12 @@
+# Bpower parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+-89.088,147.704,-91.95,road8_sec0_lane-3,vehicle.audi.a2
+-89.531,134.772,-92.67,road8_sec0_lane-3,vehicle.tesla.model3
+-90.015,128.475,-94.91,road8_sec0_lane-3,vehicle.tesla.model3
+-90.572,121.999,-94.84,road8_sec0_lane-3,vehicle.toyota.prius
+-91.129,115.647,-96.33,road8_sec0_lane-3,vehicle.tesla.model3
+-92.175,109.602,-100.71,road8_sec0_lane-3,vehicle.toyota.prius
+-93.38,103.213,-100.71,road8_sec0_lane-3,vehicle.tesla.model3
+-94.585,96.824,-100.72,road8_sec0_lane-3,vehicle.toyota.prius
+-96.001,91.076,-107.63,road8_sec0_lane-3,vehicle.audi.a2
+-115.456,36.2,-110.76,road8_sec0_lane-3,vehicle.nissan.patrol_2021

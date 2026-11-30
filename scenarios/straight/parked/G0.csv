@@ -1,0 +1,16 @@
+# G0 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+111.883,41.421,91.33,road3_sec0_lane-2,vehicle.toyota.prius
+111.735,47.92,91.36,road3_sec0_lane-2,vehicle.tesla.model3
+111.541,54.532,92.71,road3_sec0_lane-2,vehicle.tesla.model3
+110.904,67.526,92.89,road3_sec0_lane-2,vehicle.toyota.prius
+110.588,73.991,92.53,road3_sec0_lane-2,vehicle.mercedes.coupe_2020
+110.386,80.413,91.56,road3_sec0_lane-2,vehicle.tesla.model3
+114.407,-47.956,91.07,road13_sec0_lane-2,vehicle.tesla.model3
+114.152,-34.957,90.98,road13_sec0_lane-2,vehicle.nissan.patrol_2021
+114.02,-28.458,91.25,road13_sec0_lane-2,vehicle.audi.a2
+113.889,-21.955,91.16,road13_sec0_lane-2,vehicle.toyota.prius
+113.757,-15.461,91.22,road13_sec0_lane-2,vehicle.tesla.model3
+112.606,17.132,92.52,road13_sec0_lane-2,vehicle.audi.a2
+112.32,23.626,92.54,road13_sec0_lane-2,vehicle.tesla.model3
+112.097,29.982,90.83,road13_sec0_lane-2,vehicle.mercedes.coupe_2020

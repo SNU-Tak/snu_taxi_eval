@@ -1,0 +1,16 @@
+# JP17 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+146.195,286.249,73.7,road3_sec0_lane-2,vehicle.tesla.model3
+148.082,292.145,69.95,road3_sec0_lane-2,vehicle.toyota.prius
+150.304,298.255,70.09,road3_sec0_lane-2,vehicle.tesla.model3
+154.745,310.474,69.97,road3_sec0_lane-2,vehicle.toyota.prius
+156.965,316.578,70.06,road3_sec0_lane-2,vehicle.tesla.model3
+159.188,322.691,70.13,road3_sec0_lane-2,vehicle.toyota.prius
+161.41,328.804,69.98,road3_sec0_lane-2,vehicle.audi.a2
+163.63,334.91,69.89,road3_sec0_lane-2,vehicle.nissan.patrol_2021
+165.85,341.018,70.0,road3_sec0_lane-2,vehicle.toyota.prius
+168.07,347.122,70.05,road3_sec0_lane-2,vehicle.tesla.model3
+170.291,353.229,70.14,road3_sec0_lane-2,vehicle.toyota.prius
+172.516,359.342,70.06,road3_sec0_lane-2,vehicle.tesla.model3
+189.711,406.386,69.82,road4_sec0_lane-2,vehicle.tesla.model3
+194.196,418.596,69.81,road4_sec0_lane-2,vehicle.toyota.prius

@@ -1,0 +1,338 @@
+# J54_J1: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: J54_J1
+family: J
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 186.661
+    y: 518.633
+    yaw_deg: -170.13
+  planner_goal:
+    x: -13.855
+    y: 587.71
+    yaw_deg: 179.71
+segment:
+  length_m: 144.3
+  T_max_s: 52.0
+  end_line:
+    x: 65.972
+    y: 585.166
+    yaw_deg: 169.45
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 7
+    lane_id: -1
+  allowed_roads:
+  - 6
+  - 7
+  - 59
+  - 64
+  allowed_junctions:
+  - 54
+  loop_s:
+    start: 647.5
+    end_line: 791.8
+    planner_goal: 871.8
+    loop_length: 1951.7
+parked: parked/J54_J1.csv
+actors:
+- id: cross1
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: 117.919
+    y: 527.5
+    yaw_deg: -264.52
+  path:
+  - x: 117.92
+    y: 527.5
+  - x: 117.73
+    y: 529.49
+  - x: 117.55
+    y: 531.38
+  - x: 117.32
+    y: 533.43
+  - x: 117.0
+    y: 535.45
+  - x: 116.75
+    y: 537.35
+  - x: 116.57
+    y: 539.3
+  - x: 116.35
+    y: 541.37
+  - x: 116.01
+    y: 543.43
+  - x: 115.58
+    y: 545.48
+  - x: 115.04
+    y: 547.5
+  - x: 114.39
+    y: 549.48
+  - x: 113.65
+    y: 551.44
+  - x: 112.81
+    y: 553.35
+  - x: 111.87
+    y: 555.21
+  - x: 110.83
+    y: 557.03
+  - x: 109.71
+    y: 558.79
+  - x: 108.49
+    y: 560.49
+  - x: 107.19
+    y: 562.12
+  - x: 105.81
+    y: 563.69
+  - x: 104.35
+    y: 565.18
+  - x: 102.81
+    y: 566.6
+  - x: 101.17
+    y: 567.92
+  - x: 99.47
+    y: 569.23
+  - x: 97.89
+    y: 570.46
+  - x: 96.31
+    y: 571.69
+  - x: 94.73
+    y: 572.91
+  - x: 93.15
+    y: 574.14
+  - x: 91.36
+    y: 575.39
+  - x: 89.48
+    y: 576.42
+  - x: 87.69
+    y: 577.33
+  - x: 85.91
+    y: 578.23
+  - x: 84.12
+    y: 579.13
+  - x: 82.26
+    y: 580.04
+  - x: 80.31
+    y: 580.85
+  - x: 78.41
+    y: 581.55
+  - x: 76.53
+    y: 582.23
+  - x: 74.65
+    y: 582.92
+  - x: 72.75
+    y: 583.61
+  - x: 70.69
+    y: 584.23
+  - x: 68.62
+    y: 584.67
+  - x: 66.66
+    y: 585.04
+  - x: 64.69
+    y: 585.4
+  - x: 64.69
+    y: 585.4
+  path_roads:
+  - 5
+  - 7
+  target_speed_mps: ${v_o}
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: 111.1
+      y: 556.58
+    conflict_kind: merge
+    trigger_ego_dist_m: 68
+    dt_s: ${dt}
+    opponent_dist_to_conflict_m: 30.26
+    ego_dist_start_to_conflict_m: 89.55
+    speed_mode: set_target_velocity once at release, then hold speed
+notes:
+- ego straight through junction 54 (heading change +11 deg)
+- 'opponent from road 5 to road 7 (turn +47 deg) - merge: it turns into the ego''s exit lane, the conflict is where
+  it joins'
+junction:
+  id: 54
+  ego_movement: straight
+  loop_s_in: 717.5
+  loop_s_out: 751.8
+opponent_options:
+- from_road: 5
+  to_road: 7
+  to_lane: -1
+  turn_deg: 47.0
+  meets_ego: merge
+timing_summary:
+  trigger_ego_dist_m: 68
+  ego_start_to_conflict_m: 89.6
+  infeasible: 7
+  of: 20
+  start_needed_for_all_m_before_conflict: 148.3
+  start_move_back_m: 58.7
+  move_back_possible: false
+  move_back_blocked_by_junction: 67
+grid:
+  dt:
+  - -3.0
+  - -1.5
+  - 0.0
+  - 1.5
+  - 3.0
+  v_o:
+  - 3.0
+  - 6.0
+repeats:
+- where:
+    dt: 0
+  n: 3
+timing:
+- v_e: 5.56
+  v_o: 3.0
+  dt: -3.0
+  release_delay_s: -0.86
+  trigger_needed_m: 72.8
+  start_needed_before_conflict_m: 83.1
+  feasible: false
+- v_e: 5.56
+  v_o: 3.0
+  dt: -1.5
+  release_delay_s: 0.64
+  trigger_needed_m: 64.4
+  start_needed_before_conflict_m: 74.7
+  feasible: true
+- v_e: 5.56
+  v_o: 3.0
+  dt: 0.0
+  release_delay_s: 2.14
+  trigger_needed_m: 56.1
+  start_needed_before_conflict_m: 66.4
+  feasible: true
+- v_e: 5.56
+  v_o: 3.0
+  dt: 1.5
+  release_delay_s: 3.64
+  trigger_needed_m: 47.7
+  start_needed_before_conflict_m: 58.0
+  feasible: true
+- v_e: 5.56
+  v_o: 3.0
+  dt: 3.0
+  release_delay_s: 5.14
+  trigger_needed_m: 39.4
+  start_needed_before_conflict_m: 49.7
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: -3.0
+  release_delay_s: 4.19
+  trigger_needed_m: 44.7
+  start_needed_before_conflict_m: 55.0
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: -1.5
+  release_delay_s: 5.69
+  trigger_needed_m: 36.4
+  start_needed_before_conflict_m: 46.7
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: 0.0
+  release_delay_s: 7.19
+  trigger_needed_m: 28.0
+  start_needed_before_conflict_m: 38.3
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: 1.5
+  release_delay_s: 8.69
+  trigger_needed_m: 19.7
+  start_needed_before_conflict_m: 30.0
+  feasible: true
+- v_e: 5.56
+  v_o: 6.0
+  dt: 3.0
+  release_delay_s: 10.19
+  trigger_needed_m: 11.4
+  start_needed_before_conflict_m: 21.7
+  feasible: true
+- v_e: 9.7
+  v_o: 3.0
+  dt: -3.0
+  release_delay_s: -6.08
+  trigger_needed_m: 126.9
+  start_needed_before_conflict_m: 148.3
+  feasible: false
+- v_e: 9.7
+  v_o: 3.0
+  dt: -1.5
+  release_delay_s: -4.58
+  trigger_needed_m: 112.4
+  start_needed_before_conflict_m: 133.8
+  feasible: false
+- v_e: 9.7
+  v_o: 3.0
+  dt: 0.0
+  release_delay_s: -3.08
+  trigger_needed_m: 97.8
+  start_needed_before_conflict_m: 119.2
+  feasible: false
+- v_e: 9.7
+  v_o: 3.0
+  dt: 1.5
+  release_delay_s: -1.58
+  trigger_needed_m: 83.3
+  start_needed_before_conflict_m: 104.7
+  feasible: false
+- v_e: 9.7
+  v_o: 3.0
+  dt: 3.0
+  release_delay_s: -0.08
+  trigger_needed_m: 68.7
+  start_needed_before_conflict_m: 90.1
+  feasible: false
+- v_e: 9.7
+  v_o: 6.0
+  dt: -3.0
+  release_delay_s: -1.03
+  trigger_needed_m: 78.0
+  start_needed_before_conflict_m: 99.4
+  feasible: false
+- v_e: 9.7
+  v_o: 6.0
+  dt: -1.5
+  release_delay_s: 0.47
+  trigger_needed_m: 63.5
+  start_needed_before_conflict_m: 84.9
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: 0.0
+  release_delay_s: 1.97
+  trigger_needed_m: 48.9
+  start_needed_before_conflict_m: 70.3
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: 1.5
+  release_delay_s: 3.47
+  trigger_needed_m: 34.4
+  start_needed_before_conflict_m: 55.8
+  feasible: true
+- v_e: 9.7
+  v_o: 6.0
+  dt: 3.0
+  release_delay_s: 4.97
+  trigger_needed_m: 19.8
+  start_needed_before_conflict_m: 41.2
+  feasible: true
+parked_slots:
+  slots_in_segment: 0
+  usable: 0
+  filled: 0
+  excluded: {}

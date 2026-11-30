@@ -1,0 +1,14 @@
+# Bicee overtaking-side parked cars (dense_gap), map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+-114.859,-134.702,138.72,road1_sec0_lane-1,vehicle.audi.a2
+-110.26,-137.883,151.44,road1_sec0_lane-1,vehicle.toyota.prius
+-104.588,-141.058,151.45,road1_sec0_lane-1,vehicle.tesla.model3
+-98.866,-143.897,153.09,road1_sec0_lane-1,vehicle.audi.a2
+-93.437,-145.852,163.45,road1_sec0_lane-1,vehicle.tesla.model3
+-81.063,-149.127,166.37,road1_sec0_lane-1,vehicle.nissan.patrol_2021
+-74.748,-150.665,166.36,road1_sec0_lane-1,vehicle.tesla.model3
+-68.39,-152.025,166.38,road1_sec0_lane-1,vehicle.mercedes.coupe_2020
+-62.114,-153.726,166.37,road1_sec0_lane-1,vehicle.tesla.model3
+-24.205,-163.018,165.92,road1_sec0_lane-1,vehicle.audi.a2
+-17.978,-164.697,166.68,road1_sec0_lane-1,vehicle.nissan.patrol_2021
+-11.885,-165.823,171.04,road1_sec0_lane-1,vehicle.mercedes.coupe_2020

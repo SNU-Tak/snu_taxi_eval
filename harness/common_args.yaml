@@ -1,0 +1,20 @@
+# Launch arguments shared by every arm (SCRIPT_GUIDELINE 1.4). Per episode run_batch adds
+# spawn_x / spawn_y / spawn_yaw and goal_x / goal_y / goal_yaw_deg from the scenario.
+args:
+  carla_port: 3000
+  town: snu_eng_upper
+  rviz: "false"
+  follow_spectator: "false"
+  spawn_parked_vehicles: "false"     # the harness spawns the fixed parked list
+  spawn_traffic: "false"
+  spawn_rgb_camera: "false"          # no arm reads a camera (GT perception)
+  spawn_lidar: "false"               # nor a LiDAR (2026-11-24; the launch default is now false too)
+  spawn_chase_camera: "false"
+  pedal_map: pedal_map_zoox.yaml
+  actuation_speed_kp: "0.0"          # decision 2026-11-17: PI off
+  actuation_speed_ki: "0.0"
+  # objects: CARLA GT straight to the planners, the only path since 2026-11-24 (tracker:=gt from
+  # 2026-11-18; test / test_ext ran with the Fast-Poly tracker). Each planner crops its own range.
+  speed_cap_mps: 11.11               # 40 km/h (2026-11-30, was 8.33 = 30 km/h): every planner, accel cut to <= 0 at
+                                     # or above it; raised to observe overshoot / sampling escape (30 km/h) unclipped
+  map_dir: snu_upper_eng_v1_sp         # 2026-11-18: + Shoulder / Parking lanes as neighbours (routing stays on Driving)

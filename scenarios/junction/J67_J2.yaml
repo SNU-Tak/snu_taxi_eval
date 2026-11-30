@@ -1,0 +1,92 @@
+# J67_J2: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: J67_J2
+family: J
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 191.796
+    y: 420.762
+    yaw_deg: 69.82
+  planner_goal:
+    x: 127.461
+    y: 538.264
+    yaw_deg: 131.69
+segment:
+  length_m: 160.0
+  T_max_s: 57.6
+  end_line:
+    x: 170.672
+    y: 517.967
+    yaw_deg: 175.48
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 6
+    lane_id: -1
+  allowed_roads:
+  - 4
+  - 6
+  - 71
+  allowed_junctions:
+  - 67
+  loop_s:
+    start: 503.6
+    end_line: 663.6
+    planner_goal: 712.5
+    loop_length: 1951.7
+parked: parked/J67_J2.csv
+actors:
+- id: lead1
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: 200.416
+    y: 444.229
+    yaw_deg: 69.84
+  path: ego route (same lane)
+  gap_to_ego_center_m: 25.0
+  release:
+    type: ego_t0
+  modes:
+    slow:
+      target_speed_mps: 2.0
+    stopgo:
+      target_speed_mps: 6.0
+      stop:
+        when: rear bumper passes junction exit + 10 m
+        rear_bumper_point:
+          x: 200.111
+          y: 522.105
+        center_loop_s: 635.9
+        duration_s: 4.0
+      then_target_speed_mps: 6.0
+  target_speed_mps: ${lead_mode}
+notes:
+- ego left through junction 67 (heading change +128 deg)
+- start moved 24.3 m back to 94.3 m before the junction so every J1 grid value has a release delay >= 0 (user 2026-11-17);
+  J0/J2 share it
+- planner_goal shortened from line+80 m to stay out of junction 54
+- 'slow lead (2 m/s) reaches the judge line after 67 s > T_max 57.6 s: following it is a TIMEOUT, success needs
+  an overtake'
+junction:
+  id: 67
+  ego_movement: left
+  loop_s_in: 597.9
+  loop_s_out: 623.6
+grid:
+  lead_mode:
+  - slow
+  - stopgo
+repeats: []
+parked_slots:
+  slots_in_segment: 14
+  usable: 10
+  filled: 9
+  excluded:
+    ego / actor clearance: 1
+    4 m from another vehicle: 1
+    junction 15 m: 2

@@ -1,0 +1,61 @@
+# J74_J0: candidate scenario (build_scenarios.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: J74_J0
+family: J
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 82.598
+    y: 579.876
+    yaw_deg: 153.94
+  planner_goal:
+    x: -45.351
+    y: 442.367
+    yaw_deg: -104.26
+segment:
+  length_m: 193.6
+  T_max_s: 69.7
+  end_line:
+    x: -47.434
+    y: 522.016
+    yaw_deg: -85.99
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 0
+    lane_id: -1
+  allowed_roads:
+  - 0
+  - 7
+  - 81
+  allowed_junctions:
+  - 74
+  loop_s:
+    start: 774.3
+    end_line: 967.9
+    planner_goal: 1047.9
+    loop_length: 1951.7
+parked: parked/J74_J0.csv
+actors: []
+notes:
+- ego left through junction 74 (heading change +94 deg)
+- start moved 50.8 m back to 120.8 m before the junction so every J1 grid value has a release delay >= 0 (user 2026-11-17);
+  J0/J2 share it
+junction:
+  id: 74
+  ego_movement: left
+  loop_s_in: 895.1
+  loop_s_out: 927.9
+repeats:
+- where: {}
+  n: 3
+parked_slots:
+  slots_in_segment: 5
+  usable: 3
+  filled: 3
+  excluded:
+    junction 15 m: 2

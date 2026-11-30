@@ -1,0 +1,12 @@
+# J67_J0 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+197.986,428.914,69.83,road4_sec0_lane-2,vehicle.tesla.model3
+200.231,435.023,69.82,road4_sec0_lane-2,vehicle.toyota.prius
+202.469,441.116,69.8,road4_sec0_lane-2,vehicle.tesla.model3
+204.711,447.218,69.82,road4_sec0_lane-2,vehicle.toyota.prius
+206.952,453.319,69.81,road4_sec0_lane-2,vehicle.audi.a2
+209.193,459.421,69.94,road4_sec0_lane-2,vehicle.mercedes.coupe_2020
+211.434,465.522,69.82,road4_sec0_lane-2,vehicle.nissan.patrol_2021
+213.675,471.623,69.82,road4_sec0_lane-2,vehicle.tesla.model3
+215.88,477.83,70.87,road4_sec0_lane-2,vehicle.tesla.model3
+218.01,483.971,70.87,road4_sec0_lane-2,vehicle.tesla.model3

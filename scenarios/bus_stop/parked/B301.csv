@@ -1,0 +1,12 @@
+# B301 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+108.284,188.434,86.14,road3_sec0_lane-2,vehicle.tesla.model3
+108.827,194.824,85.06,road3_sec0_lane-2,vehicle.tesla.model3
+109.384,201.3,85.08,road3_sec0_lane-2,vehicle.tesla.model3
+110.114,206.775,73.39,road3_sec0_lane-2,vehicle.mercedes.coupe_2020
+112.51,211.99,64.17,road3_sec0_lane-2,vehicle.tesla.model3
+118.202,223.364,60.92,road3_sec0_lane-2,vehicle.toyota.prius
+121.361,229.037,60.79,road3_sec0_lane-2,vehicle.nissan.patrol_2021
+124.526,234.723,60.92,road3_sec0_lane-2,vehicle.tesla.model3
+127.688,240.402,60.74,road3_sec0_lane-2,vehicle.toyota.prius
+149.279,295.437,69.99,road3_sec0_lane-2,vehicle.tesla.model3

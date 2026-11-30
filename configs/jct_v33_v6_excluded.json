@@ -1,0 +1,114 @@
+[
+  {
+    "scenario_id": "J17_J1",
+    "dt": 1.5,
+    "v_o": 3.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J17_J1",
+    "dt": 1.5,
+    "v_o": 6.0,
+    "category": "held",
+    "reason": "opponent faster than the ego and arriving after it: it can only reach the ego from behind; neither planner handles traffic behind (sampling drops it, PlanT's projection looks ahead only)"
+  },
+  {
+    "scenario_id": "J17_J1",
+    "dt": 3.0,
+    "v_o": 3.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J17_J1",
+    "dt": 3.0,
+    "v_o": 6.0,
+    "category": "held",
+    "reason": "opponent faster than the ego and arriving after it: it can only reach the ego from behind; neither planner handles traffic behind (sampling drops it, PlanT's projection looks ahead only)"
+  },
+  {
+    "scenario_id": "J54_J1",
+    "dt": -3.0,
+    "v_o": 3.0,
+    "category": "excluded",
+    "reason": "infeasible in timing table (release before t0)"
+  },
+  {
+    "scenario_id": "J54_J1",
+    "dt": 0.0,
+    "v_o": 6.0,
+    "category": "held",
+    "reason": "side-by-side merge: the merging car projects just behind the ego and the sampling planner drops it as traffic behind (planner.py classify); kept for a later planner fix"
+  },
+  {
+    "scenario_id": "J54_J1",
+    "dt": 1.5,
+    "v_o": 3.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J54_J1",
+    "dt": 1.5,
+    "v_o": 6.0,
+    "category": "held",
+    "reason": "opponent faster than the ego and arriving after it: it can only reach the ego from behind; neither planner handles traffic behind (sampling drops it, PlanT's projection looks ahead only)"
+  },
+  {
+    "scenario_id": "J54_J1",
+    "dt": 3.0,
+    "v_o": 3.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J54_J1",
+    "dt": 3.0,
+    "v_o": 6.0,
+    "category": "held",
+    "reason": "opponent faster than the ego and arriving after it: it can only reach the ego from behind; neither planner handles traffic behind (sampling drops it, PlanT's projection looks ahead only)"
+  },
+  {
+    "scenario_id": "J67_J1",
+    "dt": 1.5,
+    "v_o": 6.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J67_J1",
+    "dt": 3.0,
+    "v_o": 6.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J74_J1",
+    "dt": 1.5,
+    "v_o": 3.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J74_J1",
+    "dt": 1.5,
+    "v_o": 6.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J74_J1",
+    "dt": 3.0,
+    "v_o": 3.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  },
+  {
+    "scenario_id": "J74_J1",
+    "dt": 3.0,
+    "v_o": 6.0,
+    "category": "excluded",
+    "reason": "opponent arriving after the ego (merge: slower than the ego; crossing: any speed): the ego has passed, no interaction"
+  }
+]

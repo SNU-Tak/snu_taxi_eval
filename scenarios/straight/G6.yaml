@@ -1,0 +1,140 @@
+# G6: general-driving scenario (build_general.py). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: G6
+family: G
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: -76.888
+    y: 345.626
+    yaw_deg: -98.49
+  planner_goal:
+    x: -88.676
+    y: 111.976
+    yaw_deg: -100.47
+segment:
+  length_m: 185.0
+  T_max_s: 66.6
+  end_line:
+    x: -85.985
+    y: 161.854
+    yaw_deg: -88.91
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 8
+    lane_id: -2
+  allowed_roads:
+  - 8
+  allowed_junctions: []
+  loop_s:
+    start: 1150.0
+    end_line: 1335.0
+    planner_goal: 1385.0
+    loop_length: 1951.7
+  general: true
+parked: parked/G6.csv
+actors:
+- id: lead1
+  blueprint: vehicle.tesla.model3
+  variants:
+  - D2
+  spawn:
+    x: -79.287
+    y: 329.594
+    yaw_deg: -98.51
+  path: ego route (same lane)
+  bumper_gap_to_ego_m: 12.0
+  release:
+    type: lead_brake
+    start_after_s: 0.5
+  target_speed_mps: 6.0
+  accel_mps2: 1.5
+  brake:
+    at_center_loop_s: 1242.5
+    point:
+      x: -90.408
+      y: 254.125
+    decel_mps2: ${decel}
+    stop_s: 3.0
+    then_target_speed_mps: 6.0
+- id: lead_long
+  blueprint: vehicle.tesla.model3
+  variants:
+  - D3
+  spawn:
+    x: -79.287
+    y: 329.594
+    yaw_deg: -98.51
+  path: ego route (same lane)
+  bumper_gap_to_ego_m: 12.0
+  release:
+    type: lead_brake
+    start_after_s: 0.5
+  target_speed_mps: 6.0
+  accel_mps2: 1.5
+  brake:
+    at_center_loop_s: 1242.5
+    point:
+      x: -90.408
+      y: 254.125
+    decel_mps2: 2.0
+    stop_s: 120.0
+    then_target_speed_mps: 6.0
+- id: lead_slow
+  blueprint: vehicle.tesla.model3
+  variants:
+  - D4
+  spawn:
+    x: -79.287
+    y: 329.594
+    yaw_deg: -98.51
+  path: ego route (same lane)
+  bumper_gap_to_ego_m: 12.0
+  release:
+    type: lead_brake
+    start_after_s: 0.5
+  target_speed_mps: 1.39
+  accel_mps2: 1.0
+  brake:
+    at_center_loop_s: 2335.0
+    point:
+      x: -90.408
+      y: 254.125
+    decel_mps2: 1.0
+    stop_s: 0.0
+    then_target_speed_mps: 1.39
+notes:
+- general-driving segment G6, loop s 1150-1335 (STEP1_SEGMENTS.md)
+- 'D3: lead stops at the segment middle and stays 120 s; D4: lead at 1.39 m/s (5 km/h); both need an overtake'
+check_only: false
+variants:
+- base
+- D2
+- D3
+- D4
+variant_grid:
+  D2:
+    decel:
+    - 2.0
+    - 4.0
+  base: {}
+  D3: {}
+  D4: {}
+repeats_by_variant:
+  base: 1
+  D1: 2
+  D2: 2
+  D3: 1
+  D4: 1
+parked_slots:
+  slots_in_segment: 28
+  usable: 26
+  filled: 23
+  excluded:
+    ego / actor clearance: 1
+    4 m from another vehicle: 1
