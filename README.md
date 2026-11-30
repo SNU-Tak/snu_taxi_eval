@@ -101,6 +101,8 @@ harness/run_detached.sh results/junction/launcher.log \
 - `--server-dir`(기본: v3.3 패키지 경로)의 서버가 없거나 죽으면 다시 띄웁니다. 이어 하기 가능(`episodes.csv`에 있는 설정은 건너뜀).
 - 결과(`results/`, git 제외): `episodes.csv`(라벨·시간·지표)와 에피소드 폴더(`events.json`, `trace.csv`, `launch.log`, `meta.json`, CARLA `recording.log`).
 - 타임아웃 기준을 바꿨을 때 재판정: `harness/rejudge_timeouts.py`.
+- 영상: `--record-video`를 붙이면 에피소드마다 `video.mp4`(1280×720, 20 fps, 시뮬레이션 시간 기준). ego 뒤 7.5 m, 위 5 m에
+  spring arm으로 붙인 카메라가 틱마다 찍어 실제 속도로 부드럽게 재생됩니다(`--video-size/-back/-up/-pitch`).
 
 ## 폴더
 
