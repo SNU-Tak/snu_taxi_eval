@@ -424,6 +424,7 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
     meta = {"episode_id": episode_id, "start": now().isoformat(), "launch_args": None}
     proc = director = judge = None
     client = None
+    video = None
     try:
         if not server.ensure():
             raise RuntimeError("CARLA server not available after restart")
@@ -460,6 +461,12 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
         if ego is None:
             return finish_sim_error(row, "no ego within 90 s of the launch", events, ep_dir, meta,
                                     t_wall, proc, director, client)
+        if args.record_video:
+            from episode_video import EpisodeVideo
+            w, h = (int(v) for v in args.video_size.lower().split("x"))
+            video = EpisodeVideo(carla, world, ego, ep_dir, size=(w, h), back=args.video_back,
+                                 up=args.video_up, pitch=args.video_pitch)
+            video.start()
         sync_ok = False
         for _ in range(60):
             s = world.get_settings()
@@ -510,6 +517,9 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
 
         verdict = judge.run(external, each_tick)
         wall_run = time.time() - wall0
+        if video is not None:
+            meta["video"] = video.stop()
+            video = None
         try:
             client.stop_recorder()
         except RuntimeError:
@@ -532,6 +542,11 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
         with open(os.path.join(ep_dir, "exception.txt"), "w") as handle:
             handle.write(traceback.format_exc())
     finally:
+        if video is not None:
+            try:
+                meta["video"] = video.stop()
+            except Exception as exc:                          # noqa: BLE001
+                meta["video"] = f"stop failed: {exc!r}"
         teardown(proc, director, client, events, meta, ep_dir, judge)
     row["notes"] = "; ".join(n for n in notes if n)[:400]
     row["wall_time_s"] = round(time.time() - t_wall, 1)
@@ -650,6 +665,13 @@ def main():
     p.add_argument("--drivable-types", default="Driving,Shoulder,Parking",
                    help="lane types the judge counts as drivable (OFFROAD = a corner on none of them; "
                         "Sidewalk is never in it). Overnight J / O / test_ext ran with Driving only")
+    p.add_argument("--record-video", action="store_true",
+                   help="video.mp4 per episode: 20 fps sim-time camera on a spring arm behind the ego")
+    p.add_argument("--video-size", default="1280x720")
+    p.add_argument("--video-back", type=float, default=7.5, help="camera behind the ego [m]")
+    p.add_argument("--video-up", type=float, default=5.0, help="camera above the ego [m]")
+    p.add_argument("--video-pitch", type=float, default=6.0,
+                   help="camera pitch [deg], added to the spring arm look at the ego (CARLA example: +8)")
     p.add_argument("--no-parked", action="store_true",
                    help="spawn no parked cars (the scenario's parked lists stay; events `scene` shows 0)")
     p.add_argument("--skip", action="append", default=[],
