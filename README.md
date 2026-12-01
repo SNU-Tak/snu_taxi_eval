@@ -59,7 +59,7 @@
 | 항목 | 값 |
 |---|---|
 | 순항 속도 | `v_nom` 5.56 m/s(20 km/h). 위기 회피 때만 30 km/h까지(아래 escape) |
-| 인식 범위 | ego 기준 정사각형: 앞·뒤·좌우 각 64 m(`object_range_front/back/side`) |
+| 인식 범위 | PlanT v9과 같음: PlanT 타원(옆·뒤 50 m, 앞쪽 배율 2) ∩ ego 중심 64 m 원 → 앞 64 m, 옆·뒤 50 m(`object_range`, `object_range_front_scale`, `object_range_max`) |
 | 후보 경로 | 기준선 Frenet lattice: 횡오프셋 −4…+4 m(0.5 m, 중앙 ±1 m는 0.25 m) × 전이 길이 3개 = 63개, 길이 max(8 s × v_nom, 40 m) |
 | 충돌 검사 | 시각을 맞춘 박스 대 박스(여유 앞뒤 0.3 m, 옆 0.4 m; 빈 경로가 없으면 옆 0.2 m로 다시 보고 3 m/s 이하로 통과) |
 | 예측 | 도로 방향 차량은 기준선을 따라 휘는 Frenet 등속, 가로지르는 차·보행자는 직선 등속 |
