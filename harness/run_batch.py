@@ -170,7 +170,35 @@ class Server:
             time.sleep(5)
         return False
 
+    def find_pid(self):
+        """The CarlaUE4-Linux-Shipping process on our port (also one an earlier batch started)."""
+        for line in subprocess.run(["ps", "-eo", "pid,args"], capture_output=True, text=True).stdout.splitlines():
+            if "CarlaUE4-Linux-Shipping" in line and f"-carla-rpc-port={self.args.port}" in line:
+                return int(line.split()[0])
+        return None
+
+    def rss_gb(self):
+        pid = self.find_pid()
+        if pid is None:
+            return None
+        try:
+            with open(f"/proc/{pid}/status") as handle:
+                for line in handle:
+                    if line.startswith("VmRSS:"):
+                        return int(line.split()[1]) / 1048576.0
+        except OSError:
+            return None
+        return None
+
     def ensure(self):
+        # 2026-12-01: the packaged server grew to 43 GB within 7 episodes of a full run (63 GB host)
+        # and earlier died with UE's out-of-memory print every 8-10 episodes; not reproduced in short
+        # runs. Restart it before an episode once it holds more than --server-rss-limit-gb.
+        rss = self.rss_gb()
+        if rss is not None and rss > self.args.server_rss_limit_gb:
+            log(f"server RSS {rss:.1f} GB > {self.args.server_rss_limit_gb:g} GB: restarting", self.logpath)
+            self.pid = self.pid or self.find_pid()
+            return self.restart()
         if self.port_open() and self.healthy():
             return True
         return self.restart()
@@ -428,6 +456,8 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
     try:
         if not server.ensure():
             raise RuntimeError("CARLA server not available after restart")
+        rss = server.rss_gb()
+        meta["server_rss_gb_start"] = round(rss, 2) if rss is not None else None
         client = server.client(20.0)
         world = client.get_world()
         found = cleanup_world(client, world, events)
@@ -554,6 +584,8 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
                 meta["video"] = {cam.view: cam.stop() for cam in video}
             except Exception as exc:                          # noqa: BLE001
                 meta["video"] = f"stop failed: {exc!r}"
+        rss = server.rss_gb()
+        meta["server_rss_gb_end"] = round(rss, 2) if rss is not None else None
         teardown(proc, director, client, events, meta, ep_dir, judge)
     row["notes"] = "; ".join(n for n in notes if n)[:400]
     row["wall_time_s"] = round(time.time() - t_wall, 1)
@@ -702,6 +734,8 @@ def main():
         "20261130-141519_v3.3/LinuxNoEditor"),
                    help="packaged CARLA v3.3 (folder with CarlaUE4.sh); default $SNU_TAXI_CARLA_DIR")
     p.add_argument("--server-pid", type=int, default=0)
+    p.add_argument("--server-rss-limit-gb", type=float, default=16.0,
+                   help="restart the CARLA server before an episode when it holds more memory than this")
     p.add_argument("--progress-dir", default=sg.RESULTS)
     p.add_argument("--hash-file", default="")
     p.add_argument("--redo", default="", help="comma list of config_ids whose repeat-0 rows are "
