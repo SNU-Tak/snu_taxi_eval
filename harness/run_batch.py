@@ -464,9 +464,12 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
         if args.record_video:
             from episode_video import EpisodeVideo
             w, h = (int(v) for v in args.video_size.lower().split("x"))
-            video = EpisodeVideo(carla, world, ego, ep_dir, size=(w, h), back=args.video_back,
-                                 up=args.video_up, pitch=args.video_pitch)
-            video.start()
+            video = []
+            for view in [v for v in args.video_views.split(",") if v]:
+                cam = EpisodeVideo(carla, world, ego, ep_dir, size=(w, h), back=args.video_back,
+                                   up=args.video_up, pitch=args.video_pitch, view=view)
+                cam.start()
+                video.append(cam)
         sync_ok = False
         for _ in range(60):
             s = world.get_settings()
@@ -518,7 +521,9 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
         verdict = judge.run(external, each_tick)
         wall_run = time.time() - wall0
         if video is not None:
-            meta["video"] = video.stop()
+            for cam in video:
+                cam.stop_camera()
+            meta["video"] = {cam.view: cam.stop() for cam in video}
             video = None
         try:
             client.stop_recorder()
@@ -544,7 +549,9 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
     finally:
         if video is not None:
             try:
-                meta["video"] = video.stop()
+                for cam in video:
+                    cam.stop_camera()
+                meta["video"] = {cam.view: cam.stop() for cam in video}
             except Exception as exc:                          # noqa: BLE001
                 meta["video"] = f"stop failed: {exc!r}"
         teardown(proc, director, client, events, meta, ep_dir, judge)
@@ -666,7 +673,10 @@ def main():
                    help="lane types the judge counts as drivable (OFFROAD = a corner on none of them; "
                         "Sidewalk is never in it). Overnight J / O / test_ext ran with Driving only")
     p.add_argument("--record-video", action="store_true",
-                   help="video.mp4 per episode: 20 fps sim-time camera on a spring arm behind the ego")
+                   help="videos per episode (--video-views): 20 fps sim-time cameras following the ego")
+    p.add_argument("--video-views", default="chase,top,top_far",
+                   help="comma list of camera views (episode_video.VIEWS: chase, top, top_far); "
+                        "chase -> video.mp4, others -> video_<view>.mp4")
     p.add_argument("--video-size", default="1280x720")
     p.add_argument("--video-back", type=float, default=7.5, help="camera behind the ego [m]")
     p.add_argument("--video-up", type=float, default=5.0, help="camera above the ego [m]")

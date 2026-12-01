@@ -128,8 +128,17 @@ harness/run_detached.sh results/junction/launcher.log \
   (에디터 파일과 바이트 단위 동일, sha256 `cac0dcc…`, 시나리오 YAML의 `xodr_sha256`과 같아야 함).
 - 결과(`results/`, git 제외): `episodes.csv`(라벨·시간·지표)와 에피소드 폴더(`events.json`, `trace.csv`, `launch.log`, `meta.json`, CARLA `recording.log`).
 - 타임아웃 기준을 바꿨을 때 재판정: `harness/rejudge_timeouts.py`.
-- 영상: `--record-video`를 붙이면 에피소드마다 `video.mp4`(1280×720, 20 fps, 시뮬레이션 시간 기준). ego 뒤 7.5 m, 위 5 m에
-  spring arm으로 붙인 카메라가 틱마다 찍어 실제 속도로 부드럽게 재생됩니다(`--video-size/-back/-up/-pitch`).
+- 영상: `--record-video`를 붙이면 에피소드마다 구도별 mp4(1280×720, 20 fps, 시뮬레이션 시간 기준)를 만듭니다. 카메라가 틱마다 찍어
+  실제 속도로 부드럽게 재생되고, 모든 구도가 같은 구간을 담습니다. 구도는 `--video-views`(기본 `chase,top,top_far`):
+
+  | 구도 | 파일 | 카메라 |
+  |---|---|---|
+  | `chase` | `video.mp4` | ego 뒤 7.5 m, 위 5 m, spring arm(`--video-back/-up/-pitch`) |
+  | `top` | `video_top.mp4` | 34 m 위에서 수직으로, 진행 방향이 화면 오른쪽(도로 약 48 m) |
+  | `top_far` | `video_top_far.mp4` | 60 m 위에서 수직으로(도로 약 84 m) |
+
+  에피소드당 약 200 MB(구도당 약 65 MB, 크기 `--video-size`). H.264라 VS Code에서는 재생되지 않고, Ubuntu 기본
+  플레이어는 `gstreamer1.0-libav`가 필요합니다(`ffplay`는 바로 됨).
 
 ## 폴더
 
