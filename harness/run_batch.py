@@ -687,9 +687,10 @@ def main():
                    help="RL arms: save every decision to <episode>/rl_decisions.npy (rl_record:=)")
     p.add_argument("--scenario-dir", default=SCEN_DIR,
                    help="scenario YAMLs (eval/scenarios; the general set: scenarios/general_legacy)")
-    p.add_argument("--server-dir", default=os.path.expanduser(
+    p.add_argument("--server-dir", default=os.environ.get("SNU_TAXI_CARLA_DIR") or os.path.expanduser(
         "~/carla/carla-source/Dist/CARLA_Shipping_294096e-dirty_maps-snu_eng_upper_stock-none_fps-10_"
-        "20261130-141519_v3.3/LinuxNoEditor"))
+        "20261130-141519_v3.3/LinuxNoEditor"),
+                   help="packaged CARLA v3.3 (folder with CarlaUE4.sh); default $SNU_TAXI_CARLA_DIR")
     p.add_argument("--server-pid", type=int, default=0)
     p.add_argument("--progress-dir", default=sg.RESULTS)
     p.add_argument("--hash-file", default="")
@@ -742,9 +743,19 @@ def main():
             "snu_taxi_perception/perception/detection/**/*.cpp",
             "snu_taxi_perception/perception/detection/**/*.hpp"]),
         "harness": tree_hash(HERE, ["*.py", "*.yaml"]),
-        "xodr": sg.sha256(sg.XODR), "graph": sg.sha256(sg.GRAPH)}
-    geo = sg.Geo()
+    }
     server = Server(args, logpath)
+    xodr = sg.find_xodr()
+    if xodr is None:                  # no editor tree (e.g. a teammate's machine): ask the server
+        if not os.path.isfile(os.path.join(args.server_dir, "CarlaUE4.sh")) and not server.port_open():
+            raise SystemExit(f"no CARLA server on port {args.port} and no CarlaUE4.sh in {args.server_dir}"
+                             " (set --server-dir or SNU_TAXI_CARLA_DIR)")
+        if not server.ensure():
+            raise SystemExit("CARLA server did not come up; cannot fetch the map OpenDRIVE")
+        xodr = sg.fetch_xodr(server.client(60.0))
+        log(f"map OpenDRIVE fetched from the server -> {xodr}", logpath)
+    versions["xodr"], versions["graph"] = sg.sha256(xodr), sg.sha256(sg.GRAPH)
+    geo = sg.Geo(xodr)
     recent, walls = [], []
     excluded = set()
     # plan: (label, phase, repeat, arms) in order

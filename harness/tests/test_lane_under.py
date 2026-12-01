@@ -9,7 +9,7 @@ carla = pytest.importorskip("carla")
 import scenario_geom as sg                      # noqa: E402
 from scenario_client import lane_under          # noqa: E402
 
-pytestmark = pytest.mark.skipif(not os.path.exists(sg.XODR), reason="no xodr")
+pytestmark = pytest.mark.skipif(sg.find_xodr() is None, reason="no xodr")
 EXTRA = {(8, -1): "Shoulder"}
 
 

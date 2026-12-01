@@ -90,7 +90,7 @@ class Builder:
         self.spans = self.g.junction_spans()
         self.parking = self._parking_samples()
         self.junction_edges = self._junction_edges()
-        self.hashes = {"xodr_sha256": sg.sha256(sg.XODR), "graph_sha256": sg.sha256(sg.GRAPH)}
+        self.hashes = {"xodr_sha256": sg.sha256(sg.find_xodr() or sg.XODR), "graph_sha256": sg.sha256(sg.GRAPH)}
         self.summary = []
 
     # ── map facts ─────────────────────────────────────────────────────────────

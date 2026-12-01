@@ -222,7 +222,7 @@ def main():
     parser.add_argument("--write", default=None)
     args = parser.parse_args()
     geo = Geo()
-    hashes = {"xodr": sg.sha256(sg.XODR), "graph": sg.sha256(sg.GRAPH)}
+    hashes = {"xodr": sg.sha256(sg.find_xodr() or sg.XODR), "graph": sg.sha256(sg.GRAPH)}
     out, failed = [], 0
     for path in sorted(glob.glob(os.path.join(args.dir, "*.yaml"))):
         sc, res = check(geo, path, hashes)

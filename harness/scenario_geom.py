@@ -24,9 +24,36 @@ TERM = os.path.normpath(os.path.join(REPO, "..", ".."))   # workspace root (src/
 SCEN = os.path.join(REPO, "scenarios")
 CONFIGS = os.path.join(REPO, "configs")
 RESULTS = os.path.join(REPO, "results")                   # git-ignored
-XODR = os.path.expanduser(
+# The map's OpenDRIVE. The packaged server does not ship it as a file, so it is found in this order:
+# $SNU_TAXI_XODR, the CARLA editor source tree, the repo cache (.cache/, git-ignored) - or fetched
+# from a running server (fetch_xodr: world.get_map().to_opendrive() is byte-identical to the editor
+# file, sha256 cac0dcc..., 2026-12-01) and kept in the cache.
+XODR_EDITOR = os.path.expanduser(
     "~/carla/carla-source/Unreal/CarlaUE4/Content/snu_eng_upper/Maps/snu_eng_upper/"
     "OpenDrive/snu_eng_upper.xodr")
+XODR_CACHE = os.path.join(REPO, ".cache", "snu_eng_upper.xodr")
+
+
+def find_xodr():
+    """The first OpenDRIVE file that exists ($SNU_TAXI_XODR, editor tree, cache), else None."""
+    for path in (os.environ.get("SNU_TAXI_XODR", ""), XODR_EDITOR, XODR_CACHE):
+        if path and os.path.isfile(path):
+            return path
+    return None
+
+
+def fetch_xodr(client):
+    """Save the OpenDRIVE of the map a CARLA server has loaded to the cache; return its path."""
+    text = client.get_world().get_map().to_opendrive()
+    os.makedirs(os.path.dirname(XODR_CACHE), exist_ok=True)
+    tmp = XODR_CACHE + ".tmp"
+    with open(tmp, "w") as handle:
+        handle.write(text)
+    os.replace(tmp, XODR_CACHE)
+    return XODR_CACHE
+
+
+XODR = find_xodr() or XODR_EDITOR     # module default; tools that need the file call find_xodr()
 GRAPH = os.path.join(TERM, "src/snu_taxi_offline_route/snu_taxi_offline_map/assets/snu_upper_eng_v1/"
                      "lanes/graph.yaml")
 SCENE_PARAMS = os.path.join(TERM, "src/carla_snu_taxi_project/src/snu_taxi_bringup/config/"
@@ -135,8 +162,13 @@ def seg_intersection(p1, p2, q1, q2):
 
 
 class Geo:
-    def __init__(self):
-        with open(XODR) as handle:
+    def __init__(self, xodr=None):
+        xodr = xodr or find_xodr()
+        if xodr is None:
+            raise FileNotFoundError(
+                "snu_eng_upper.xodr not found: set SNU_TAXI_XODR, or run run_batch.py once "
+                f"(it fetches the map from the server into {XODR_CACHE})")
+        with open(xodr) as handle:
             self.xodr_text = handle.read()
         self.map = carla.Map("snu_eng_upper", self.xodr_text)
         with open(GRAPH) as handle:

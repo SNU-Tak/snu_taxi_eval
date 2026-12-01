@@ -89,6 +89,23 @@
 
 PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFusion은 ±54 m 정사각형)를 그에 맞출 수 있습니다.
 
+## 준비
+
+이 레포 외에 필요한 것은 CARLA v3.3 서버 패키지 하나입니다. 하네스가 쓰는 `carla` 파이썬 패키지도 그 안에 들어 있습니다.
+
+1. 워크스페이스: `term_project/src/` 아래에 이 레포와 스택 레포들을 두고 빌드합니다(ROS 2 Humble, Python 3.10).
+2. 서버: `snu_upper_eng_v3.3.tar.gz`를 풀고, `CarlaUE4.sh`가 있는 `LinuxNoEditor` 폴더를 지정합니다.
+   ```bash
+   export SNU_TAXI_CARLA_DIR=/path/to/LinuxNoEditor      # 또는 실행 때 --server-dir
+   ```
+3. 파이썬 패키지: 서버와 같은 빌드의 `carla` wheel과 하네스 의존성을 설치합니다.
+   ```bash
+   pip install --user "$SNU_TAXI_CARLA_DIR"/PythonAPI/carla/dist/carla-0.9.16-cp310-cp310-linux_x86_64.whl
+   pip install --user networkx numpy pyyaml pillow
+   sudo apt install ffmpeg                                # --record-video를 쓸 때만
+   ```
+4. 맵 OpenDRIVE는 따로 받을 필요가 없습니다. 첫 실행 때 `run_batch.py`가 서버에서 받아 `.cache/`에 둡니다(아래 실행 참고).
+
 ## 실행
 
 ROS 2 Humble 워크스페이스(`term_project`)의 `src/` 아래에 두고 스택을 빌드한 상태에서 실행합니다.
@@ -103,7 +120,12 @@ harness/run_detached.sh results/junction/launcher.log \
 ```
 
 - `run_detached.sh`는 ROS·워크스페이스를 source하고 `ROS_DOMAIN_ID=77`, `ROS_LOCALHOST_ONLY=1`로 `run_batch.py`를 백그라운드에서 띄웁니다.
-- `--server-dir`(기본: v3.3 패키지 경로)의 서버가 없거나 죽으면 다시 띄웁니다. 이어 하기 가능(`episodes.csv`에 있는 설정은 건너뜀).
+  `/tmp`에서 실행하므로 로그 파일과 상대 경로 인자는 스크립트가 절대 경로로 바꿉니다(레포 폴더에서 위처럼 실행).
+- CARLA 서버: 패키지 v3.3(`CarlaUE4.sh`가 있는 `LinuxNoEditor` 폴더)을 `--server-dir` 또는 환경 변수
+  `SNU_TAXI_CARLA_DIR`로 지정합니다. 서버가 없거나 죽으면 다시 띄웁니다. 이어 하기 가능(`episodes.csv`에 있는 설정은 건너뜀).
+- 맵 OpenDRIVE: 패키지에는 xodr 파일이 따로 없습니다. `run_batch.py`는 `SNU_TAXI_XODR` → CARLA 에디터 소스 트리 →
+  레포 캐시(`.cache/snu_eng_upper.xodr`, git 제외) 순으로 찾고, 없으면 서버에서 `to_opendrive()`로 받아 캐시에 둡니다
+  (에디터 파일과 바이트 단위 동일, sha256 `cac0dcc…`, 시나리오 YAML의 `xodr_sha256`과 같아야 함).
 - 결과(`results/`, git 제외): `episodes.csv`(라벨·시간·지표)와 에피소드 폴더(`events.json`, `trace.csv`, `launch.log`, `meta.json`, CARLA `recording.log`).
 - 타임아웃 기준을 바꿨을 때 재판정: `harness/rejudge_timeouts.py`.
 - 영상: `--record-video`를 붙이면 에피소드마다 `video.mp4`(1280×720, 20 fps, 시뮬레이션 시간 기준). ego 뒤 7.5 m, 위 5 m에
@@ -120,4 +142,5 @@ harness/     run_batch.py(에피소드 실행), director.py(액터), judge_rules
 
 - 생성 스크립트는 기록용입니다. 횡단보도 좌표 등 맵 제작 자산(`~/Downloads/carla_assets`)과 이전 eval 트리를 읽으므로 그대로는
   다시 돌지 않을 수 있습니다. 실행에는 YAML·CSV만 필요합니다.
-- 맵 기하는 xodr(`~/carla/carla-source/.../snu_eng_upper.xodr`)과 offline map에서 읽습니다(`scenario_geom.py`).
+- 맵 기하는 xodr(위 "맵 OpenDRIVE" 순서로 찾음)과 offline map에서 읽습니다(`scenario_geom.py`).
+  `check_scenarios.py`는 서버에 접속하지 않으므로, 에디터 트리가 없으면 `run_batch.py`를 한 번 돌려 캐시를 만든 뒤 씁니다.
