@@ -1,13 +1,15 @@
-# 직선·경사 주행 (straight) — 42개
+# 직선·경사 주행 (straight) — 29개
 
-설정: `configs/straight_v33_v2.csv` · 그림: `figs/overview_straight.png`, 구간별 `figs/<id>.png`
+설정: `configs/straight_v33_v3.csv`(12-02: G2 7개와 D4 6개 제외, LOOP는 301 구간 주차 없음. v2는 기록용) · 그림: `figs/overview_straight.png`, 구간별 `figs/<id>.png`
 생성: `harness/build_general_v33.py` · overview: `harness/draw_overview_straight.py`
 
 ![overview](figs/overview_straight.png)
 
 ## 구간
 
-G0(302 −25 % 내리막), G2(301 내리막), G4(J54 곡선), G5, G6, G7, G8(ICEE +19 % 오르막), 그리고 LOOP(한 바퀴 1.95 km).
+G0(302 −25 % 내리막), G4(J54 곡선), G5, G6, G7, G8(ICEE +19 % 오르막), 그리고 LOOP(한 바퀴 1.95 km).
+G2(301 내리막)는 12-02 공식 세트에서 제외(301 앞 노면 상태). LOOP는 그대로 두되 301 구간(loop s 195–375)에는
+주차 차량을 두지 않아 아무 상황 없이 지나간다(`parked/LOOP_no301.csv`).
 모든 구간 왼쪽에 추월할 차선(반대 방향 주행 차선 또는 실제로는 반대 방향 차선인 Shoulder)이 있다.
 
 ## 변형
@@ -15,10 +17,10 @@ G0(302 −25 % 내리막), G2(301 내리막), G4(J54 곡선), G5, G6, G7, G8(ICE
 | variant | 내용 | 대상 |
 |---|---|---|
 | base | 주차 차량만 | 전 구간 + LOOP |
-| D1 | 대향차가 중앙선을 0.3 / 0.5 m 넘어서 옴(6 m/s, 경로만 따라감) | 양방향 구간 G0, G2, G4 |
+| D1 | 대향차가 중앙선을 0.3 / 0.5 m 넘어서 옴(6 m/s, 경로만 따라감) | 양방향 구간 G0, G4 |
 | D2 | 선행차가 2 / 4 m/s²로 급정거 → 3 s 정지 → 재출발 | G0–G8 |
 | D3 | 선행차가 2 m/s²로 서서 120 s 정지(추월해야 함) | G0–G8 |
-| D4 | 선행차가 5 km/h로 계속 감(추월해야 함) | G0–G8 |
+| ~~D4~~ | 선행차가 5 km/h로 계속 감 — **12-02 제외** | (v2: G0–G8) |
 
 ## 판정 (general 모드)
 

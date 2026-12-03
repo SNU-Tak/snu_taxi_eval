@@ -1,0 +1,297 @@
+# Biceed: departure from the bay (build_extra_v33.py, 2026-12-02). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: Biceed
+family: B
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: -42.895
+    y: -165.579
+    yaw_deg: -14.18
+  planner_goal:
+    x: 106.814
+    y: -104.149
+    yaw_deg: 69.68
+  launch_args:
+    snap_spawn_to_map: 'false'
+segment:
+  length_m: 100.0
+  T_max_s: 36.0
+  end_line:
+    x: 55.527
+    y: -163.384
+    yaw_deg: 28.13
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 1
+    lane_id: -2
+  allowed_roads:
+  - 1
+  allowed_junctions: []
+  loop_s:
+    start: 1733.1
+    end_line: 1833.1
+    planner_goal: 1913.1
+    loop_length: 1951.7
+    route_from: 1558.8
+  extra_drivable_lanes:
+  - road_id: 1
+    lane_id: -1
+    lane_type: Shoulder
+  t_max_extra_s: ${t_extra}
+parked: parked/Biceed.csv
+actors:
+- id: flow1_gap5
+  variants:
+  - gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -57.238
+    y: -158.889
+    yaw_deg: -13.66
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 15.5 m behind the ego centre along the route
+- id: flow2_gap5
+  variants:
+  - gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -75.791
+    y: -154.393
+    yaw_deg: -13.64
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 34.6 m behind the ego centre along the route
+- id: flow3_gap5
+  variants:
+  - gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -118.079
+    y: -137.272
+    yaw_deg: -41.28
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 80.7 m behind the ego centre along the route
+- id: flow4_gap5
+  variants:
+  - gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -130.979
+    y: -123.361
+    yaw_deg: -55.99
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 99.8 m behind the ego centre along the route
+- id: flow1_gap8
+  variants:
+  - gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -57.238
+    y: -158.889
+    yaw_deg: -13.66
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 15.5 m behind the ego centre along the route
+- id: flow2_gap8
+  variants:
+  - gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -75.791
+    y: -154.393
+    yaw_deg: -13.64
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 34.6 m behind the ego centre along the route
+- id: flow3_gap8
+  variants:
+  - gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -132.047
+    y: -121.777
+    yaw_deg: -56.01
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 101.7 m behind the ego centre along the route
+- id: flow4_gap8
+  variants:
+  - gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -140.844
+    y: -104.941
+    yaw_deg: -68.54
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 120.8 m behind the ego centre along the route
+- id: flow1_gap12
+  variants:
+  - gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -57.238
+    y: -158.889
+    yaw_deg: -13.66
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 15.5 m behind the ego centre along the route
+- id: flow2_gap12
+  variants:
+  - gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -75.791
+    y: -154.393
+    yaw_deg: -13.64
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 34.6 m behind the ego centre along the route
+- id: flow3_gap12
+  variants:
+  - gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -143.822
+    y: -96.552
+    yaw_deg: -74.95
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 129.7 m behind the ego centre along the route
+- id: flow4_gap12
+  variants:
+  - gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -146.633
+    y: -77.785
+    yaw_deg: -90.8
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 148.8 m behind the ego centre along the route
+notes:
+- ICEE stop, steep uphill, crosswalk 09 right after the bus
+- ego departs from the bay at loop s 1733.1, grade +19.6 %
+- 'parked cars right before and after the ego: merge into the lane on the left, where four buses come from behind
+  in two pairs (gap_s between the pairs)'
+configs:
+- variant: gap5
+  gap_s: 5.0
+  lead_mode: go
+  t_extra: 15.0
+- variant: gap8
+  gap_s: 8.0
+  lead_mode: go
+  t_extra: 15.0
+- variant: gap12
+  gap_s: 12.0
+  lead_mode: go
+  t_extra: 15.0
+parked_slots:
+  filled: 16
+  note: 2 in the bay around the ego + fill

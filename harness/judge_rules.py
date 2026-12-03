@@ -48,6 +48,14 @@ class Limits:
     max_missing_frames: int = 10      # more than this in one episode -> SIM_ERROR
     t0_deadline_s: float = 30.0       # sim time from the first observed tick
     offroad_s: float = 0.1            # sim time with a corner off Driving lanes (2 ticks)
+    # box contact (user 2026-12-01): the ego collision sensor missed a walker running into the ego
+    # (P06 dash) and an oncoming car hitting it (Bpower Bonc -3) in the 12-01 full run, but a box gap
+    # of 0 is not always a hit (G4 D1 0.5: a Tesla box includes its mirrors, no contact in the video).
+    # So a gap <= contact_gap_m for contact_s only FLAGS the episode (Judge.contact, the notes);
+    # the label stays, and flagged episodes are checked in the video before the statistics. One tick
+    # is not flagged: a just-spawned actor showed a single 0.0 gap twice (JP74).
+    contact_gap_m: float = 0.01
+    contact_s: float = 0.1
     route_s: float = 1.0              # sim time on a road outside allowed_roads
     exit_lateral_tol_m: float = 1.75  # to the expected exit lane centre, at the judge line
     t_max_s_per_m: float = 0.36
@@ -136,6 +144,9 @@ class TickObs:
     # general mode: True unless a moving vehicle (> 0.5 m/s) is ahead of the ego within 15 m
     # with a gap that is not growing (waiting behind a lead / yielding is not a stall)
     front_clear: bool = True
+    # type_id of the nearest vehicle / walker when its bounding box touches the ego's
+    # (gap <= Limits.contact_gap_m), else None
+    contact: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -204,6 +215,9 @@ class Judge:
         self._prev_frame: Optional[int] = None
         self._prev_xy: Optional[tuple] = None
         self._offroad = HeldFor()
+        self._contact = HeldFor()
+        self.contact = None                  # (elapsed s, type) of the first box contact >= contact_s
+        self.contact_s = 0.0                 # sim time in box contact after that (flag only)
         self._route = HeldFor()
         self._stall = HeldFor()
         self.cap_s = max(limits.cap_min_s, limits.cap_factor * self.t_max_s)
@@ -262,6 +276,11 @@ class Judge:
 
             for other in obs.collisions:
                 found.append((classify_collision(other), f"collision with {other}"))
+            if self._contact.reached(obs.contact is not None, obs.sim_t, obs.delta_s,
+                                     self.limits.contact_s) and not obs.collisions:
+                if self.contact is None:
+                    self.contact = (round(elapsed, 2), obs.contact)
+                self.contact_s += obs.delta_s
 
             off = sum(1 for on_lane in obs.corners_on_driving if not on_lane)
             general = self.segment.general
@@ -352,7 +371,7 @@ class Comfort:
 TRACE_COLUMNS = (
     "frame", "sim_t", "x", "y", "yaw", "v", "a_long", "a_lat", "throttle", "brake", "steer",
     "road_id", "lane_id", "is_junction", "lat_offset_route", "in_opposite_lane",
-    "speed_over_limit", "nearest_actor_id", "nearest_dist", "min_ttc_cv", "front_clear",
+    "speed_over_limit", "nearest_actor_id", "nearest_type", "nearest_dist", "min_ttc_cv", "front_clear",
     "oncoming_gap", "lead_gap", "lead_ttc")
 
 

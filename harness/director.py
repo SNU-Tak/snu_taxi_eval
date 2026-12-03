@@ -147,7 +147,8 @@ class Director:
         self.actors = []          # everything this director spawned
         self.behaviours = []
         seg = sc["segment"]["loop_s"]
-        self.route = Route(geo, seg["start"] - 20.0, seg["planner_goal"] + 200.0)
+        # route_from (12-02, departure scenarios): actors spawned far behind the ego start
+        self.route = Route(geo, seg.get("route_from", seg["start"]) - 20.0, seg["planner_goal"] + 200.0)
         self.dt_actual = ""
         self._t_first = None      # sim time of the first step() (= first judged tick)
         self.parked_failed = 0
@@ -396,7 +397,14 @@ class Director:
     def _step_ego_t0(self, b, st, t, dt, s_ego, ev, exy, fxy, t0, frame):
         if b["state"] == "waiting" and t0 is not None:
             b["actor"].apply_control(self.carla.VehicleControl(hand_brake=False))
-            b["follower"] = Follower(self.carla, b["actor"], b["path"], accel_limit=1.5)
+            if b["cfg"].get("initial_speed"):
+                # departure scenarios (12-02): the buses are already at speed when the ego starts
+                v0 = float(b["cfg"]["target_speed_mps"])
+                fwd = st.get_transform().get_forward_vector()
+                b["actor"].set_target_velocity(self.carla.Vector3D(fwd.x * v0, fwd.y * v0, 0.0))
+                b["follower"] = Follower(self.carla, b["actor"], b["path"])
+            else:
+                b["follower"] = Follower(self.carla, b["actor"], b["path"], accel_limit=1.5)
             b["state"] = "released"
             b["phase"] = "go"
             self.events.append({"event": "release", "actor": b["spec"]["id"], "mode": b["mode"],

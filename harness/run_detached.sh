@@ -11,7 +11,7 @@ for a in "$@"; do ARGS+=("$(abspath "$a")"); done
 HERE=$(cd "$(dirname "$0")" && pwd)
 source /opt/ros/humble/setup.bash
 source "$HERE/../../../install/setup.bash"     # workspace install (repo is src/snu_taxi_eval)
-export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=77
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=${SNU_TAXI_EVAL_DOMAIN:-77}   # override when another stack uses 77
 cd /tmp
 setsid nohup python3 -u "$HERE/run_batch.py" "${ARGS[@]}" >"$LOG" 2>&1 < /dev/null &
 echo $!

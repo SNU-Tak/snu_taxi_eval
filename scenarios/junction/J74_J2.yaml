@@ -31,6 +31,7 @@ segment:
   allowed_roads:
   - 0
   - 7
+  - 11
   - 81
   allowed_junctions:
   - 74
@@ -66,6 +67,7 @@ actors:
       then_target_speed_mps: 6.0
   target_speed_mps: ${lead_mode}
 notes:
+- "12-02: road 11 (between road 7 and junction 74) added to allowed_roads: the route crosses it; stopping there for 1 s was judged ROUTE (J74_J1 smoke)"
 - ego left through junction 74 (heading change +94 deg)
 - start moved 50.8 m back to 120.8 m before the junction so every J1 grid value has a release delay >= 0 (user 2026-11-17);
   J0/J2 share it

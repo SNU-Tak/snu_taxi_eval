@@ -38,6 +38,7 @@ segment:
   - 7
   - 8
   - 10
+  - 11
   - 13
   - 25
   - 35
@@ -59,9 +60,10 @@ segment:
     planner_goal: 2043.8
     loop_length: 1951.7
   general: true
-parked: parked/LOOP.csv
+parked: parked/LOOP_no301.csv
 actors: []
 notes:
+- "12-02: road 11 (between road 7 and junction 74) added to allowed_roads: the route crosses it; stopping there for 1 s was judged ROUTE (J74_J1 smoke)"
 - one CCW lap from the default spawn (E1 start), parked cars only; judge line 5 m behind the start; driven through
   waypoints (lap_route)
 variants:

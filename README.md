@@ -1,15 +1,15 @@
 # snu_taxi_eval — SNU 택시 최종 검증 시나리오
 
 서울대 공대 윗길 맵(CARLA 0.9.16, 맵 v3.3)에서 로컬 플래너(sampling, PlanT)를 같은 조건으로 돌리는 폐루프 검증 세트와
-실행 도구입니다. 시나리오는 5종류, 211개 설정입니다.
+실행 도구입니다. 시나리오는 5종류, 205개 설정입니다(12-03 기준).
 
 | 종류 | 폴더 | 설정 파일 | 개수 | 내용 |
 |---|---|---|---|---|
-| 교차로 | [scenarios/junction](scenarios/junction) | `configs/jct_v33_v6.csv` | 40 | J17·J54(합류), J67·J74(좌회전, 교차): 통과 / 측면 차량 dt·속도 / 선행차 |
-| 횡단보도·무단횡단 | [scenarios/pedestrian](scenarios/pedestrian) | `configs/ped_v33_v1.csv` | 78 | 횡단보도 6곳 + 무단횡단 1곳, 걷기·뛰기·멈칫·중간 정지·대기 |
+| 교차로 | [scenarios/junction](scenarios/junction) | `configs/jct_v33_v7.csv` | 36 | J17·J54(합류), J67·J74(좌회전, 교차): 통과 / 측면 차량 dt·속도 / 선행차 정지 |
+| 횡단보도·무단횡단 | [scenarios/pedestrian](scenarios/pedestrian) | `configs/ped_v33_v2.csv` | 85 | 횡단보도 6곳 + 무단횡단 1곳, 걷기·뛰기·멈칫·중간 정지·대기·3명 동시 |
 | 교차로 횡단보도 | [scenarios/junction_pedestrian](scenarios/junction_pedestrian) | `configs/jp_v33_v1.csv` | 6 | 대향차 3대가 지나간 뒤 기다리던 보행자가 건넘 |
-| 버스 정류장 | [scenarios/bus_stop](scenarios/bus_stop) | `configs/bus_v33_v1.csv` | 45 | 정류장 4곳: 베이 정차 / 차선 정차 / 대향차 / 출발 / 갓길 주차 |
-| 직선·경사 | [scenarios/straight](scenarios/straight) | `configs/straight_v33_v2.csv` | 42 | 7구간(−25 % ~ +19 %) + 한 바퀴: 중앙선 침범 / 급정거 / 정지·저속 선행차 |
+| 버스 정류장 | [scenarios/bus_stop](scenarios/bus_stop) | `configs/bus_v33_v2.csv` | 49 | 정류장 3곳: 베이 정차 / 차선 정차 / 대향차(주차 있음·없음) / 버스 출발 / 갓길 주차 / ego 정류장 출발 |
+| 직선·경사 | [scenarios/straight](scenarios/straight) | `configs/straight_v33_v3.csv` | 29 | 6구간(−25 % ~ +19 %) + 한 바퀴: 중앙선 침범 / 급정거 / 정지 선행차 |
 
 종류마다 폴더에 README와 전체 지도 overview(`figs/overview_*.png`), 시나리오별 배치도(`figs/<id>.png`)가 있습니다.
 
@@ -48,6 +48,15 @@
 | TIMEOUT | T_max(0.36 s/m × 구간 길이, 시나리오에 따라 + 정지 시간) 안에 판정선 미통과 |
 | STALL / TIMEOUT_CAP | 직선 세트(general 모드)만: 길이 비었는데 20 s 정지 / max(300 s, 3 × T_max) 초과 |
 | SIM_ERROR / STACK_FAIL | 서버·스택 문제(자동 재실행 최대 2회) |
+
+### 통계 전 검토 (12-02)
+
+- 판정기는 ego 충돌 센서 외에, 다른 차·보행자와 박스가 0.1 s 이상 겹치면 메모에 `CHECK VIDEO`를 남깁니다(라벨은 그대로).
+  센서가 놓친 충돌(물리 없는 상대 등)과 거울 때문에 박스만 겹친 경우가 섞여 있어 영상으로 정합니다.
+- 영상으로 정한 라벨은 결과 폴더의 `manual_labels.csv`(config_id, arm, label, note)에 적고, `harness/review_episodes.py RUN_DIR`로
+  `episodes_reviewed.csv`를 만듭니다. `EXCLUDED`는 공식 통계에서 뺍니다. 보행자가 ego 옆으로 걸어 들어와 닿은 경우는 EXCLUDED.
+- 지도 보정: CARLA가 차선을 찾지 못하는 곳(J74 출구의 Parking 차선, road 7의 0.2 m 틈)은 판정에서 도로로 봅니다
+  (`harness/judge_map_fixes.yaml`). 스택·플래너는 이 파일을 읽지 않습니다.
 
 ## 플래너 연동
 
@@ -113,7 +122,7 @@ ROS 2 Humble 워크스페이스(`term_project`)의 `src/` 아래에 두고 스�
 ```bash
 # 한 세트 (서버를 창으로 띄우고 ego를 따라가는 화면)
 harness/run_detached.sh results/junction/launcher.log \
-  --configs configs/jct_v33_v6.csv --set jct_v33 --phase full --out results/junction \
+  --configs configs/jct_v33_v7.csv --set jct_v33 --phase full --out results/junction \
   --arms A0v2 --scenario-dir scenarios/junction \
   --server-windowed --display :1 --port 3000 --deadline 2026-12-05T09:00 \
   --set-arg follow_spectator=true
