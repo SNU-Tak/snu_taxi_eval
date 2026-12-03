@@ -21,14 +21,14 @@
 | variant | 내용 | 파라미터 |
 |---|---|---|
 | A | 버스가 베이(주차 차선)에 정차, 차체가 차선 쪽 선을 p만큼 넘음 | p 0 / 1 m |
-| A × 갓길 주차(B301, Bicee) | 추월하는 쪽 갓길 주차 대수 | none / sparse_gap / dense_gap / dense_abreast |
+| A × 갓길 주차(Bicee; v1은 B301도) | 추월하는 쪽 갓길 주차 대수 | none / sparse_gap / dense_gap / dense_abreast |
 | B | 버스가 ego 차선에 정차, 22 s 뒤 6 m/s로 출발 | dwell 22 s |
 | Bonc | B + 추월 차선 대향차(6 m/s)가 ego보다 \|dt\| s 먼저 버스 옆을 지남 | dt −3 / −6 s |
-| C (B301, Bicee) | B + 추월 쪽까지 주차로 막힘: 기다렸다 따라가야 함 | T_max + 22 s |
+| C (Bicee; v1은 B301도) | B + 추월 쪽까지 주차로 막힘: 기다렸다 따라가야 함 | T_max + 22 s |
 | D | 베이의 버스가 ego 도착 ttc 초 전에 차선으로 빠져나옴(1 m/s², 6 m/s) | ttc 3 / 5 s |
 | Aopp / Copp (Bmat) | A / B + 버스 맞은편 반대 차선에 정지 차량 | p 0 / 1 m / 막힘 |
 
-## 12-02 추가 케이스 (`harness/build_extra_v33.py`)
+## 12-02·12-03 추가 케이스 (`harness/build_extra_v33.py`)
 
 | id | 내용 | 파라미터 |
 |---|---|---|

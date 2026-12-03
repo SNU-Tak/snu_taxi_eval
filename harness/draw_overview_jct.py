@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Overview of the junction scenario version (no CARLA server, 2026-11-30).
 
-  python3 draw_overview_jct.py [--configs configs/jct_v33_v6.csv]
+  python3 draw_overview_jct.py [--configs configs/jct_v33_v7.csv]
                                [--held configs/jct_v33_v6_held.csv]
                                [--out scenarios/junction/figs/overview_jct.png]
 
@@ -70,7 +70,7 @@ def describe(rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--configs", default=os.path.join(CFG, "jct_v33_v6.csv"))
+    ap.add_argument("--configs", default=os.path.join(CFG, "jct_v33_v7.csv"))
     ap.add_argument("--held", default=os.path.join(CFG, "jct_v33_v6_held.csv"),
                     help="pairs to mark: in v6 they are in the test list too (rear / side merge)")
     ap.add_argument("--out", default=os.path.join(SCEN, "figs", "overview_jct.png"))

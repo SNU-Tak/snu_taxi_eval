@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Overview of the pedestrian scenario version (no CARLA server, 2026-11-30).
 
-  python3 draw_overview_ped.py [--configs configs/ped_v33_v1.csv]
+  python3 draw_overview_ped.py [--configs configs/ped_v33_v2.csv]
                                [--out scenarios/pedestrian/figs/overview_ped.png]
 
 Map, counter-clockwise main loop, the crosswalk markings of map v3.3, and per pedestrian scenario
@@ -48,6 +48,10 @@ def lines_for(rows):
     extra = []
     for r in rows:
         p = json.loads(r["params_json"])
+        if p.get("variant") == "group":           # <id>g (12-02): three walkers at once
+            extra.append("3 walkers at once (" + ("all from the gap" if r["scenario_id"].startswith("W")
+                                                  else "2 right + 1 left") + "), ttc 2/2.4/2.2 s")
+            continue
         if p["ped_mode"] == "cross" and p.get("profile", "walk") != "walk":
             run.setdefault(p["profile"], set()).add(p["ttc"])
         elif p["ped_mode"] == "cross":
@@ -64,12 +68,12 @@ def lines_for(rows):
         leads = sorted(set().union(*run.values()), reverse=True)
         out.append(f"run x{len(run)} (dash, stand-dash, hesitate): "
                    + "/".join(f"{t:g}" for t in leads) + " s before the ego")
-    return out + sorted(extra, key=lambda x: not x.startswith("stop"))
+    return out + sorted(extra, key=lambda x: (not x.startswith("stop"), x.startswith("3 walkers")))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--configs", default=os.path.join(CFG, "ped_v33_v1.csv"))
+    ap.add_argument("--configs", default=os.path.join(CFG, "ped_v33_v2.csv"))
     ap.add_argument("--out", default=os.path.join(SCEN, "figs", "overview_ped.png"))
     a = ap.parse_args()
     cfg = list(csv.DictReader(open(a.configs)))
@@ -124,7 +128,7 @@ def main():
         ax.plot(*pts[0], "o", ms=7, mfc="white", mec=color, mew=2, zorder=9)
         cp = sc["actors"][0]["release"]["conflict_point"]
         ax.plot(cp["x"], cp["y"], "x", color="red", ms=10, mew=2.5, zorder=10)
-        rows = [r for r in cfg if r["scenario_id"] == sid]
+        rows = [r for r in cfg if r["scenario_id"] in (sid, sid + "g")]
         grade = next((n.split("grade ")[-1] for n in sc["notes"] if "grade " in n), "")
         kind = "jaywalk, walker spawned at release, 1.5 m/s" if sc["family"] == "W" \
             else "crosswalk, walker waits on the sidewalk, 1.25 m/s"
