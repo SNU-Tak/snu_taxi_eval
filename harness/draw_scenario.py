@@ -80,6 +80,9 @@ def draw(builder, sc, parked_rows, path, extra=None):
         if isinstance(a.get("path"), list):
             xs += [p["x"] for p in a["path"]]
             ys += [p["y"] for p in a["path"]]
+        elif a["id"].startswith("flow"):            # buses from behind (departure, 12-02)
+            xs.append(a["spawn"]["x"])
+            ys.append(a["spawn"]["y"])
     pad = 15.0
     xmin, xmax, ymin, ymax = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
     span = max(xmax - xmin, ymax - ymin)
@@ -198,6 +201,15 @@ def draw(builder, sc, parked_rows, path, extra=None):
             stop = a["modes"]["stopgo"]["stop"]["rear_bumper_point"]
             ax.plot(stop["x"], stop["y"], "|", color="#2ca02c", ms=18, mew=3, zorder=8,
                     label="stop-go: stop when rear bumper passes (exit + 10 m)")
+        elif a["id"].startswith("flow"):           # departure scenarios (12-02): buses from behind
+            colors = {"gap5": "#d62728", "gap8": "#ff7f0e", "gap12": "#1f77b4"}
+            gap = a["variants"][0]
+            sp = a["spawn"]
+            _vehicle(ax, sp["x"], sp["y"], math.radians(sp["yaw_deg"]), a["blueprint"],
+                     body=True, fc="none", ec=colors.get(gap, "k"), lw=1.6, zorder=6)
+            if a["id"].startswith("flow1"):
+                ax.plot([], [], "s", mfc="none", mec=colors.get(gap, "k"),
+                        label=f"buses from behind, {gap[3:]} s between the pairs (start at ego t0)")
         elif a["id"].startswith("bus") and "spawn_by_p" in a:
             colors = ["#9467bd", "#8c564b", "#e377c2", "#17becf"]
             for (p, v), c in zip(a["spawn_by_p"].items(), colors):

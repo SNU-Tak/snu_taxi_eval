@@ -469,3 +469,12 @@ def test_general_left_the_road_ends_it():
                   corners_on_driving=(False,) * 4) for f in range(1, 400)]
     _, verdict = run_general(ticks)
     assert verdict.label == R.OFFROAD and "left the road" in verdict.reason
+
+
+def test_box_contact_for_0_1_s_is_only_flagged():
+    judge = started()
+    assert judge.step(tick(1, contact="walker.pedestrian.0001")) is None      # one tick: not yet
+    assert judge.step(tick(2)) is None and judge.contact is None               # gone: streak resets
+    assert judge.step(tick(3, contact="vehicle.tesla.model3")) is None
+    assert judge.step(tick(4, contact="vehicle.tesla.model3")) is None         # flagged, no verdict
+    assert judge.contact[1] == "vehicle.tesla.model3" and judge.contact_s > 0.0

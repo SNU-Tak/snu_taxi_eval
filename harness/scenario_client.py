@@ -56,7 +56,37 @@ def wait_for_ego(world, role_name, timeout_s):
 BOUNDARY_TOL_M = 0.06
 
 
-def lane_under(carla, carla_map, location, extra_lanes=None, extra_types=(), tol=True):
+_FIXES = None
+
+
+def map_fixes():
+    """judge_map_fixes.yaml: (seam_tol_m, [polygons in the map frame])."""
+    global _FIXES
+    if _FIXES is None:
+        import yaml
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "judge_map_fixes.yaml")
+        data = yaml.safe_load(open(path)) if os.path.exists(path) else {}
+        _FIXES = (float(data.get("seam_tol_m", 0.0)),
+                  [[tuple(p) for p in patch["polygon"]] for patch in data.get("patches", [])])
+    return _FIXES
+
+
+def _in_polygon(x, y, poly):
+    inside = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            inside = not inside
+    return inside
+
+
+class PatchLane:
+    """Stands in for a waypoint where judge_map_fixes.yaml says the ground is drivable."""
+    road_id = None
+    lane_id = None
+    is_junction = False
+
+
+def lane_under(carla, carla_map, location, extra_lanes=None, extra_types=(), tol=True, fixes=True):
     """The drivable waypoint under a point, or None.
 
     Driving lanes always count. extra_types: lane type names that count everywhere (judge
@@ -74,6 +104,19 @@ def lane_under(carla, carla_map, location, extra_lanes=None, extra_types=(), tol
         w = _lane_at(carla, carla_map, p, extra_lanes, extra_types)
         if w is not None:
             return w
+    if not fixes:
+        return None
+    seam, patches = map_fixes()
+    if any(_in_polygon(location.x, -location.y, poly) for poly in patches):
+        return PatchLane()
+    if seam > 0.0:              # a thin no-lane strip with drivable ground on both sides
+        for dx, dy in ((seam, 0.0), (0.0, seam)):
+            a = _lane_at(carla, carla_map, carla.Location(x=location.x + dx, y=location.y + dy,
+                                                          z=location.z), extra_lanes, extra_types)
+            b = _lane_at(carla, carla_map, carla.Location(x=location.x - dx, y=location.y - dy,
+                                                          z=location.z), extra_lanes, extra_types)
+            if a is not None and b is not None:
+                return a
     return None
 
 
@@ -273,6 +316,8 @@ class JudgeClient:
         ego_box = [map_xy(c) for c in corners]
         near_id, near_dist, min_ttc, front_clear = self._nearest_actor(
             snapshot, ego_box, x, y, vel, yaw, sim_t)
+        contact = (self._near_type if near_dist != "" and near_dist <= self.judge.limits.contact_gap_m
+                   else None)
 
         with self._lock:
             now = [c for c in self._collisions if c[0] <= frame]
@@ -296,7 +341,7 @@ class JudgeClient:
             exit_lateral_m=R.polyline_distance(x, y, self.exit_line),
             collisions=tuple(c[1] for c in now),
             stack_failure=failures[0], sim_failure=failures[1], delta_s=delta_s,
-            speed=speed, front_clear=front_clear))
+            speed=speed, front_clear=front_clear, contact=contact))
         if not had_t0 and self.judge.t0 is not None:
             self.events.append({"event": "t0", "frame": frame, "sim_t": sim_t})
 
@@ -312,6 +357,7 @@ class JudgeClient:
             "in_opposite_lane": opposite,
             "speed_over_limit": speed > self.comfort.speed_limit_mps,
             "nearest_actor_id": near_id,
+            "nearest_type": self._near_type if near_id != "" else "",
             "nearest_dist": round(near_dist, 3) if near_dist != "" else "",
             "min_ttc_cv": round(min_ttc, 3) if min_ttc != "" else "",
             "front_clear": front_clear,
@@ -345,6 +391,7 @@ class JudgeClient:
                 a for a in self.world.get_actors()
                 if a.id != self.ego.id and a.type_id.split(".")[0] in ("vehicle", "walker")]
         near_id, near_dist, min_ttc = "", "", ""
+        self._near_type = ""
         front_clear = True
         self.scene_gaps = {}          # G set: box gap to the oncoming car / the lead, lead TTC
         cy, sy = math.cos(yaw), math.sin(yaw)
@@ -356,7 +403,7 @@ class JudgeClient:
             corners = [map_xy(c) for c in self._box_corners(tf, actor.bounding_box)]
             gap = R.box_gap(ego_box, corners)
             if near_dist == "" or gap < near_dist:
-                near_id, near_dist = actor.id, gap
+                near_id, near_dist, self._near_type = actor.id, gap, actor.type_id
             ox, oy = map_xy(tf.location)
             vel = state.get_velocity()
             ttc = R.ttc_constant_velocity(

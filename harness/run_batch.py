@@ -213,6 +213,8 @@ def launch_args(common, arm, sc, spawn_z, scenario_dir=SCEN_DIR):
     # spawn_z: the launch keeps max(snapped road z, spawn_z), so a low road needs its own z
     args.update(spawn_x=st["x"], spawn_y=st["y"], spawn_yaw=round(math.radians(st["yaw_deg"]), 6),
                 spawn_z=round(spawn_z, 3))
+    # per-scenario launch arguments (12-02: departure from a bus bay needs snap_spawn_to_map:=false)
+    args.update(sc["ego"].get("launch_args", {}))
     if sc["ego"].get("lap_route"):
         # a lap: drive_waypoints sends the goals one by one (no single startup goal)
         args["lap_route"] = os.path.join(scenario_dir, sc["ego"]["lap_route"])
@@ -570,6 +572,11 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
         meta["cruise_speed_mps"] = round(statistics.median(speeds), 2) if speeds else ""
         meta["verdict_reason"] = verdict.reason
         notes.append(verdict.reason)
+        if judge.judge.contact is not None:          # flag only, checked in the video (user 12-01)
+            at, other = judge.judge.contact
+            meta["box_contact"] = {"at_s": at, "type": other, "held_s": round(judge.judge.contact_s, 2)}
+            notes.append(f"CHECK VIDEO: box contact with {other} at {at:.1f} s "
+                         f"({judge.judge.contact_s:.2f} s, no collision-sensor event)")
     except Exception as exc:                                  # noqa: BLE001
         notes.append(f"harness exception: {exc!r}")
         log(traceback.format_exc(), logpath)
