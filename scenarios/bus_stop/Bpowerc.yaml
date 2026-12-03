@@ -1,0 +1,416 @@
+# Bpowerc: Bonc without parked cars (build_extra_v33.py, 2026-12-02). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: Bpowerc
+family: B
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: -85.898
+    y: 157.388
+    yaw_deg: -88.88
+  planner_goal:
+    x: -141.463
+    y: -43.527
+    yaw_deg: -108.45
+segment:
+  length_m: 130.0
+  T_max_s: 46.8
+  end_line:
+    x: -113.991
+    y: 31.596
+    yaw_deg: -110.74
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 8
+    lane_id: -2
+  allowed_roads:
+  - 8
+  allowed_junctions: []
+  loop_s:
+    start: 1339.5
+    end_line: 1469.5
+    planner_goal: 1549.5
+    loop_length: 1951.7
+  extra_drivable_lanes:
+  - road_id: 8
+    lane_id: -1
+    lane_type: Shoulder
+  t_max_extra_s: ${t_extra}
+parked: parked/Bpowerc.csv
+actors:
+- id: coach_A
+  variants:
+  - A
+  blueprint: vehicle.snu.bus_5511
+  physics: false
+  spawn_by_p:
+    '0.0':
+      x: -102.724
+      y: 70.008
+      yaw_deg: -109.1
+    '1.0':
+      x: -101.779
+      y: 69.681
+      yaw_deg: -109.1
+  release:
+    type: none
+  spawn_dz: 0.74
+- id: coach_B
+  variants:
+  - B
+  - Bonc
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -99.974
+    y: 69.056
+    yaw_deg: -109.1
+  physics: true
+  release:
+    type: dwell
+    hold: physics on, hand_brake until the dwell ends
+    dwell_clock_starts:
+      rule: first of (a) and (b), as O_power_B
+      bus_rear_line:
+        x: -98.284
+        y: 74.334
+        yaw_deg: -107.67
+        half_width_m: 5.0
+      a_front_bumper:
+        behind_bus_rear_m: 30.0
+        line:
+          x: -90.328
+          y: 103.209
+          yaw_deg: -100.66
+          half_width_m: 5.0
+        loop_s: 1393.9
+      b_stopped:
+        after: t0
+        front_bumper_within_m_behind_bus_rear: 80.0
+        speed_below_mps: 0.1
+        for_sim_s: 1.0
+    dwell_s: ${dwell_s}
+    then:
+      target_speed_mps: 6.0
+      max_accel_mps2: 1.0
+      path: ego route to the planner goal and on
+  spawn_dz: 0.74
+- id: cross_oncoming
+  variants:
+  - Bonc
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: -110.718
+    y: 30.356
+    yaw_deg: 69.26
+  path:
+  - x: -110.718
+    y: 30.356
+  - x: -110.01
+    y: 32.227
+  - x: -109.302
+    y: 34.097
+  - x: -108.594
+    y: 35.969
+  - x: -107.886
+    y: 37.838
+  - x: -107.178
+    y: 39.709
+  - x: -106.469
+    y: 41.578
+  - x: -105.761
+    y: 43.451
+  - x: -105.053
+    y: 45.321
+  - x: -104.345
+    y: 47.19
+  - x: -103.637
+    y: 49.061
+  - x: -102.929
+    y: 50.931
+  - x: -102.221
+    y: 52.802
+  - x: -101.513
+    y: 54.673
+  - x: -100.805
+    y: 56.544
+  - x: -100.097
+    y: 58.413
+  - x: -99.389
+    y: 60.284
+  - x: -98.681
+    y: 62.155
+  - x: -97.973
+    y: 64.025
+  - x: -97.266
+    y: 65.912
+  - x: -96.577
+    y: 67.879
+  - x: -95.936
+    y: 69.86
+  - x: -95.327
+    y: 71.772
+  - x: -94.72
+    y: 73.677
+  - x: -94.113
+    y: 75.583
+  - x: -93.507
+    y: 77.489
+  - x: -92.9
+    y: 79.394
+  - x: -92.293
+    y: 81.299
+  - x: -91.686
+    y: 83.206
+  - x: -91.079
+    y: 85.111
+  - x: -90.472
+    y: 87.018
+  - x: -89.865
+    y: 88.923
+  - x: -89.262
+    y: 90.851
+  - x: -88.714
+    y: 92.978
+  - x: -88.288
+    y: 95.145
+  - x: -87.916
+    y: 97.111
+  - x: -87.546
+    y: 99.076
+  - x: -87.174
+    y: 101.043
+  - x: -86.805
+    y: 103.006
+  - x: -86.433
+    y: 104.972
+  - x: -86.063
+    y: 106.938
+  - x: -85.692
+    y: 108.903
+  - x: -85.319
+    y: 110.881
+  - x: -84.933
+    y: 113.007
+  - x: -84.649
+    y: 115.146
+  - x: -84.465
+    y: 117.158
+  - x: -84.294
+    y: 119.15
+  - x: -84.122
+    y: 121.144
+  - x: -83.951
+    y: 123.135
+  - x: -83.779
+    y: 125.127
+  - x: -83.607
+    y: 127.122
+  - x: -83.436
+    y: 129.115
+  - x: -83.264
+    y: 131.132
+  - x: -83.108
+    y: 133.217
+  - x: -83.004
+    y: 135.277
+  - x: -82.935
+    y: 137.28
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -96.577
+      y: 67.879
+    conflict_kind: oncoming beside the bus
+    trigger_ego_dist_m: 75.0
+    dt_s: ${dt}
+    opponent_dist_to_conflict_m: 40.0
+    ego_dist_start_to_conflict_m: 90.0
+    speed_mode: set_target_velocity once at release, then hold speed
+  spawn_dz: 0.55
+- id: coach_D
+  variants:
+  - D
+  blueprint: vehicle.snu.bus_5511
+  physics: true
+  spawn:
+    x: -102.724
+    y: 70.008
+    yaw_deg: -109.1
+  path:
+  - x: -102.724
+    y: 70.008
+  - x: -103.281
+    y: 68.16
+  - x: -103.764
+    y: 66.217
+  - x: -104.158
+    y: 64.227
+  - x: -104.483
+    y: 62.213
+  - x: -104.775
+    y: 60.185
+  - x: -105.068
+    y: 58.157
+  - x: -105.393
+    y: 56.141
+  - x: -105.786
+    y: 54.152
+  - x: -106.281
+    y: 52.2
+  - x: -106.91
+    y: 50.3
+  - x: -107.619
+    y: 48.43
+  - x: -108.327
+    y: 46.559
+  - x: -109.035
+    y: 44.689
+  - x: -109.742
+    y: 42.818
+  - x: -110.451
+    y: 40.948
+  - x: -111.159
+    y: 39.078
+  - x: -111.867
+    y: 37.207
+  - x: -112.575
+    y: 35.337
+  - x: -113.283
+    y: 33.466
+  - x: -113.991
+    y: 31.596
+  - x: -114.699
+    y: 29.725
+  - x: -115.407
+    y: 27.855
+  - x: -116.115
+    y: 25.984
+  - x: -116.824
+    y: 24.114
+  - x: -117.531
+    y: 22.243
+  - x: -118.24
+    y: 20.373
+  - x: -118.947
+    y: 18.502
+  - x: -119.656
+    y: 16.632
+  - x: -120.364
+    y: 14.762
+  - x: -121.072
+    y: 12.891
+  - x: -121.78
+    y: 11.021
+  - x: -122.488
+    y: 9.15
+  - x: -123.196
+    y: 7.279
+  - x: -123.904
+    y: 5.409
+  - x: -124.612
+    y: 3.539
+  - x: -125.32
+    y: 1.668
+  - x: -126.028
+    y: -0.202
+  - x: -126.737
+    y: -2.073
+  - x: -127.444
+    y: -3.943
+  - x: -128.153
+    y: -5.814
+  - x: -128.861
+    y: -7.684
+  - x: -129.569
+    y: -9.555
+  - x: -130.277
+    y: -11.425
+  - x: -130.985
+    y: -13.295
+  - x: -131.693
+    y: -15.166
+  - x: -132.401
+    y: -17.036
+  - x: -133.109
+    y: -18.907
+  - x: -133.812
+    y: -20.779
+  - x: -134.488
+    y: -22.661
+  - x: -135.13
+    y: -24.556
+  - x: -135.762
+    y: -26.453
+  - x: -136.396
+    y: -28.35
+  - x: -137.03
+    y: -30.247
+  - x: -137.662
+    y: -32.144
+  - x: -138.296
+    y: -34.041
+  - x: -138.929
+    y: -35.938
+  - x: -139.563
+    y: -37.835
+  - x: -140.196
+    y: -39.733
+  - x: -140.829
+    y: -41.63
+  - x: -141.463
+    y: -43.527
+  - x: -142.096
+    y: -45.424
+  - x: -142.729
+    y: -47.321
+  - x: -143.34
+    y: -49.225
+  - x: -143.847
+    y: -51.158
+  - x: -144.227
+    y: -53.121
+  - x: -144.547
+    y: -55.095
+  - x: -144.863
+    y: -57.07
+  - x: -145.179
+    y: -59.045
+  - x: -145.495
+    y: -61.02
+  - x: -145.811
+    y: -62.995
+  target_speed_mps: 6.0
+  accel_mps2: 1.0
+  release:
+    type: ttc_go
+    ttc_s: ${ttc}
+    ref: bus rear on the ego route
+    ego_dist_start_to_ref_m: 84.45
+  spawn_dz: 0.74
+notes:
+- 2nd power plant stop (11-17 O_power), uphill
+- bus at loop s 1429.5, grade +6.2 %
+- 'B / Bonc: T_max not extended (waiting = TIMEOUT for now, user 2026-11-30)'
+- '12-02: Bonc with no parked cars (user: an oncoming car while the street is empty)'
+configs:
+- variant: Bonc
+  dwell_s: 22.0
+  dt: -3.0
+  t_extra: 0.0
+- variant: Bonc
+  dwell_s: 22.0
+  dt: -4.5
+  t_extra: 0.0
+- variant: Bonc
+  dwell_s: 22.0
+  dt: -6.0
+  t_extra: 0.0
+parked_slots:
+  filled: 0
+  note: no parked cars

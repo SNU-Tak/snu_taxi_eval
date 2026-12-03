@@ -1,0 +1,14 @@
+# Bmatd parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+-50.923,528.921,-86.01,road0_sec0_lane-2,vehicle.tesla.model3
+-52.309,548.795,-86.01,road0_sec0_lane-2,vehicle.tesla.model3
+-50.174,518.192,-85.9,road0_sec0_lane-2,vehicle.toyota.prius
+-49.721,511.701,-86.11,road0_sec0_lane-2,vehicle.tesla.model3
+-48.817,498.732,-86.07,road0_sec0_lane-2,vehicle.tesla.model3
+-48.364,492.255,-85.98,road0_sec0_lane-2,vehicle.tesla.model3
+-47.912,485.767,-85.98,road0_sec0_lane-2,vehicle.nissan.patrol_2021
+-47.46,479.283,-85.95,road0_sec0_lane-2,vehicle.toyota.prius
+-47.007,472.799,-86.11,road0_sec0_lane-2,vehicle.tesla.model3
+-46.422,464.401,-85.96,road8_sec0_lane-3,vehicle.toyota.prius
+-46.166,458.447,-92.43,road8_sec0_lane-3,vehicle.toyota.prius
+-46.585,452.078,-93.83,road8_sec0_lane-3,vehicle.tesla.model3

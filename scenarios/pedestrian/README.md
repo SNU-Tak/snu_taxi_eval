@@ -1,6 +1,6 @@
-# 횡단보도·무단횡단 (pedestrian) — 78개
+# 횡단보도·무단횡단 (pedestrian) — 85개
 
-설정: `configs/ped_v33_v1.csv` · 그림: `figs/overview_ped.png`, 시나리오별 `figs/<id>.png`
+설정: `configs/ped_v33_v2.csv`(12-02: 보행자 3명 케이스 7개 추가. v1은 기록용) · 그림: `figs/overview_ped.png`, 시나리오별 `figs/<id>.png`
 생성: `harness/build_ped_scenarios.py` (횡단보도 좌표: 맵 제작 자산 `~/Downloads/carla_assets`, 저장소에 없음)
 · overview: `harness/draw_overview_ped.py`
 
@@ -26,6 +26,8 @@
   - 연석에서 대기만 하고 건너지 않음
 - **뛰는 보행자(P302, P06, W200 각 9개)**: dash(걷다 차선 1.5 m 앞에서 3.5 m/s로 가속) / stand_dash(서 있다 바로 뜀) /
   hesitate(차선 가장자리에서 1.5 s 멈칫 후 뜀) × 보행자가 충돌점(ego 차선 한가운데)에 ego보다 1.5 / 1.0 / 0.5 s 먼저 도착.
+- **보행자 3명 동시(`<id>g`, 7개, 12-02 `harness/build_extra_v33.py`)**: 오른쪽에서 2명(도로 방향 0.8 m 간격), 왼쪽에서 1명,
+  1.25 m/s, 차선 진입 ttc 2.0 / 2.4 / 2.2 s. P03 P04 P06 P07 P09 P302 + W200(무단횡단 지점이 한쪽뿐이라 3명 모두 같은 쪽).
 - **W200 걷는 무단횡단(3개)**: 1.5 m/s, ttc 3 / 2 / 1.5 s. 출발 순간 주차 차량 사이에 스폰(GT 인식이라 미리 세워 두면 처음부터 보임).
 
 ttc = 보행자가 ego 차선 가장자리에 닿는 순간 ego가 충돌점까지 걸리는 시간(경로 거리 / 속도). 출발 시점은 director가

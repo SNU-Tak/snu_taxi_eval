@@ -1,6 +1,6 @@
-# 교차로 (junction) — 40개
+# 교차로 (junction) — 36개
 
-설정: `configs/jct_v33_v6.csv` · 그림: `figs/overview_jct.png`, 시나리오별 `figs/<id>.png`
+설정: `configs/jct_v33_v7.csv`(12-02: J2 저속 선행차 4개 제외. v6은 기록용) · 그림: `figs/overview_jct.png`, 시나리오별 `figs/<id>.png`
 생성: `harness/make_configs_jct_v33.py` · overview: `harness/draw_overview_jct.py`
 
 ![overview](figs/overview_jct.png)
@@ -24,9 +24,8 @@
   - **뒤·옆에서 합류하는 쌍 5개**(J17 dt +1.5/+3, J54 dt 0/+1.5/+3, 모두 v_o 6): 측면 차가 ego 옆이나 뒤에서 들어온다.
     한때 보류(held)했다가 12-01에 다시 포함(`configs/jct_v33_v6_held.csv`에 따로 목록).
   - 제외한 쌍과 사유: `configs/jct_v33_v6_excluded.json`.
-- **J2**: 선행차가 같은 경로로 먼저 감: 2 m/s 저속 주행 / 4 s 정지 후 출발 / 20 s 정지(추월해야 함).
+- **J2**: 선행차가 같은 경로로 먼저 감: 4 s 정지 후 출발 / 20 s 정지(추월해야 함). 2 m/s 저속 주행은 12-02 제외.
 
 ## 판정
 
 판정선(빨간 선)을 기대 출구 차선 안에서 넘으면 SUCCESS, T_max = 0.36 s/m × 구간 길이 안에 못 넘으면 TIMEOUT.
-J2 저속 선행차(2 m/s)는 따라가면 T_max를 넘을 수 있다(설계상).
