@@ -14,7 +14,11 @@ repeat) final row, with
                 collision the ego sensor may have missed, or nothing (mirrors). Never a label by
                 itself; check the video (episode_video).
   review_note   the manual_labels.csv note
-manual_labels.csv: config_id,arm,label,note (arm empty = every arm). Prints the label counts.
+manual_labels.csv: config_id,arm,label,note (arm empty = every arm).
+Official statistics: every final row except EXCLUDED and the LOOP lap (scenario LOOP, a long
+drive kept as a demo, not a test case). The same (config, arm, repeat) in two set folders counts
+once: the folder later in name order wins (e.g. a re-run folder bus_stop_nospec after bus_stop).
+Prints the official counts per set and in total, the excluded rows and the contact flags.
 """
 import argparse
 import collections
@@ -50,20 +54,25 @@ def first_contact(trace, t0, t_end):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
+    ap.add_argument("--ref", default="",
+                    help="reference table (e.g. reference/sampling_A0v2_20261203.csv): print every config "
+                         "whose official label differs from it")
+    ap.add_argument("--write-ref", default="",
+                    help="also write this run's official labels as a reference table to this path")
     args = ap.parse_args()
     manual = {}
     path = os.path.join(args.run_dir, "manual_labels.csv")
     if os.path.exists(path):
         for m in csv.DictReader(open(path)):
             manual[(m["config_id"], m["arm"])] = m
-    out = []
+    out = {}
     for ep_csv in sorted(glob.glob(os.path.join(args.run_dir, "*", "episodes.csv"))):
         set_name = os.path.basename(os.path.dirname(ep_csv))
         last = {}
         for r in csv.DictReader(open(ep_csv)):
             last[(r["config_id"], r["arm"], r["repeat_idx"])] = r
         for r in last.values():
-            row = {"set": set_name, "config_id": r["config_id"], "arm": r["arm"],
+            row = {"set": set_name, "scenario_id": r["scenario_id"], "config_id": r["config_id"], "arm": r["arm"],
                    "repeat_idx": r["repeat_idx"], "episode_id": r["episode_id"],
                    "judge_label": r["label"], "label": r["label"], "contact_flag": "",
                    "review_note": "", "late": r.get("late", "")}
@@ -82,15 +91,42 @@ def main():
             m = manual.get((r["config_id"], r["arm"])) or manual.get((r["config_id"], ""))
             if m:
                 row["label"], row["review_note"] = m["label"], m["note"]
-            out.append(row)
+            out[(r["config_id"], r["arm"], r["repeat_idx"])] = row
+    out = list(out.values())
     with open(os.path.join(args.run_dir, "episodes_reviewed.csv"), "w", newline="") as handle:
         w = csv.DictWriter(handle, fieldnames=list(out[0].keys()))
         w.writeheader()
         w.writerows(out)
-    official = [r for r in out if r["label"] not in ("EXCLUDED",)]
+    official = [r for r in out if r["label"] != "EXCLUDED" and r["scenario_id"] != "LOOP"]
+    for arm in sorted({r["arm"] for r in out}):
+        mine = [r for r in official if r["arm"] == arm]
+        ok = sum(r["label"] == "SUCCESS" for r in mine)
+        print(f"arm {arm}: official SUCCESS {ok}/{len(mine)}")
+        for set_name in sorted({r["set"] for r in mine}):
+            rows = [r for r in mine if r["set"] == set_name]
+            print(f"  {set_name}: {sum(r['label'] == 'SUCCESS' for r in rows)}/{len(rows)}",
+                  dict(collections.Counter(r["label"] for r in rows if r["label"] != "SUCCESS")))
     print(f"{len(out)} episodes; official {len(official)}:",
           dict(collections.Counter(r["label"] for r in official)))
-    print("excluded:", sum(1 for r in out if r["label"] == "EXCLUDED"))
+    for r in out:
+        if r["label"] == "EXCLUDED" or r["scenario_id"] == "LOOP":
+            print("  not official:", r["set"], r["config_id"][:60], r["arm"], r["judge_label"], "->", r["label"],
+                  "|", r["review_note"])
+    ref_cols = ["set", "scenario_id", "config_id", "arm", "label", "judge_label", "review_note"]
+    if args.write_ref:
+        with open(args.write_ref, "w", newline="") as handle:
+            w = csv.DictWriter(handle, fieldnames=ref_cols, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(sorted(out, key=lambda r: (r["set"], r["config_id"], r["arm"])))
+    if args.ref:
+        ref = {r["config_id"]: r for r in csv.DictReader(open(args.ref))}
+        print(f"vs {os.path.basename(args.ref)} (arm {sorted({r['arm'] for r in ref.values()})}):")
+        for r in sorted(out, key=lambda r: (r["set"], r["config_id"])):
+            o = ref.get(r["config_id"])
+            if o is None:
+                print("  not in the reference:", r["config_id"])
+            elif o["label"] != r["label"]:
+                print(f"  {r['set']:20s} {r['config_id'][:60]:60s} {o['label']} -> {r['label']} ({r['arm']})")
     for r in out:
         if r["contact_flag"]:
             print("  flag:", r["set"], r["config_id"][:60], r["judge_label"], "->", r["label"], "|", r["contact_flag"])

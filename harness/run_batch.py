@@ -29,6 +29,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import signal
 import socket
 import statistics
@@ -448,7 +449,7 @@ def run_episode(args, server, cfg, arm_name, arm, common, repeat, rerun, version
     row = {c: "" for c in COLUMNS}
     row.update(run_id=args.run_id, episode_id=episode_id, config_id=cfg["config_id"],
                scenario_id=cfg["scenario_id"], family=cfg["family"], arm=arm_name,
-               checkpoint=arm.get("checkpoint", ""), repeat_idx=repeat, params_json=cfg["params_json"],
+               checkpoint=arm.get("checkpoint") or arm.get("args", {}).get("rl_checkpoint", ""), repeat_idx=repeat, params_json=cfg["params_json"],
                rerun_count=rerun, stack_version=versions["stack"], harness_version=versions["harness"],
                xodr_sha256=versions["xodr"], graph_sha256=versions["graph"])
     meta = {"episode_id": episode_id, "start": now().isoformat(), "launch_args": None}
@@ -723,6 +724,9 @@ def main():
                    help="camera pitch [deg], added to the spring arm look at the ego (CARLA example: +8)")
     p.add_argument("--no-parked", action="store_true",
                    help="spawn no parked cars (the scenario's parked lists stay; events `scene` shows 0)")
+    p.add_argument("--only", action="append", default=[],
+                   help="regex on config_id (repeatable): run only the matching configs, e.g. "
+                        "--only '^P06__' --only 'J74_J1__dt=0,'")
     p.add_argument("--skip", action="append", default=[],
                    help="SCENARIO:ARM,ARM - not run in this batch (e.g. G4:A1,A2)")
     p.add_argument("--defer-scenarios", default="",
@@ -782,6 +786,8 @@ def main():
         if ck and not os.path.exists(ck):
             log(f"arm {a}: checkpoint {ck} missing - left out", logpath)
             arm_names.remove(a)
+    if not arm_names:
+        raise SystemExit(f"no arm left to run (--arms {args.arms}); see {logpath}")
     versions = {
         "stack": tree_hash(os.path.join(TERM, "src"), [
             "carla_snu_taxi_project/src/snu_taxi_bringup/**/*.py",
@@ -835,7 +841,11 @@ def main():
             success[rows_[-1]["arm"]] = success.get(rows_[-1]["arm"], 0) + 1
     last_error = {"text": ""}
 
+    only = [re.compile(x) for x in args.only]
+
     def runs(label, cfg, rep):
+        if only and not any(o.search(cfg["config_id"]) for o in only):
+            return False
         f = plan_filter.get(label)
         if f is not None and ((f[0] == "not" and cfg["scenario_id"] in f[1])
                               or (f[0] == "only" and cfg["scenario_id"] not in f[1])):
@@ -975,6 +985,8 @@ def main():
             excluded.clear()
             log(f"retrying set-aside arms {retry}", logpath)
             for cfg in ph.configs:
+                if not runs(label, cfg, rep):
+                    continue
                 if not run_config(label, ph, cfg, rep, retry):
                     break
         if rep == 1 and ph is main_phase:

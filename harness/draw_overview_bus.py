@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Overview of the bus-stop scenario version (no CARLA server, 2026-11-30).
 
-  python3 draw_overview_bus.py [--configs configs/bus_v33_v1.csv]
+  python3 draw_overview_bus.py [--configs configs/bus_v33_v2.csv]
                                [--out scenarios/bus_stop/figs/overview_bus.png]
 
 Map, counter-clockwise main loop, bus stops, and per bus-stop scenario its segment and a box with
@@ -41,10 +41,21 @@ STYLE = {
 
 
 def lines_for(rows):
+    """rows of one stop: its own scenario plus <stop>c (Bonc, no parked cars) and <stop>d (departure)."""
     by = {}
+    extra = []
+    clr = [json.loads(r["params_json"]) for r in rows if r["scenario_id"].endswith("c")]
+    dep = [json.loads(r["params_json"]) for r in rows if r["scenario_id"].endswith("d")]
     for r in rows:
+        if r["scenario_id"][-1] in "cd":
+            continue
         p = json.loads(r["params_json"])
         by.setdefault(p["variant"], []).append(p)
+    if clr:
+        extra.append("Bonc, no parked cars, dt " + "/".join(f"{v:g}" for v in sorted((p['dt'] for p in clr), reverse=True)) + " s")
+    if dep:
+        extra.append("ego leaves the bay, buses from behind 2 + 2, gap "
+                     + "/".join(f"{v:g}" for v in sorted(p['gap_s'] for p in dep)) + " s")
     out = []
     if "A" in by:
         out.append("A bus in the bay, over the line p " + "/".join(f"{v:g}" for v in sorted({p["p"] for p in by["A"]})) + " m")
@@ -62,12 +73,12 @@ def lines_for(rows):
         out.append("Aopp A + car stopped in the opposite lane, p " + "/".join(f"{v:g}" for v in sorted(p['p'] for p in by["Aopp"])) + " m")
     if "Copp" in by:
         out.append("Copp B + car stopped in the opposite lane: blocked, wait")
-    return out
+    return out + extra
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--configs", default=os.path.join(CFG, "bus_v33_v1.csv"))
+    ap.add_argument("--configs", default=os.path.join(CFG, "bus_v33_v2.csv"))
     ap.add_argument("--out", default=os.path.join(SCEN, "figs", "overview_bus.png"))
     a = ap.parse_args()
     cfg = list(csv.DictReader(open(a.configs)))
@@ -113,6 +124,9 @@ def main():
         if not os.path.exists(path):
             continue
         sc = yaml.safe_load(open(path))
+        rows = [r for r in cfg if r["scenario_id"] in (sid, sid + "c", sid + "d")]
+        if not rows:                 # B301: out of the set v2 (road surface at the 301 stop, 12-02)
+            continue
         seg = sc["segment"]
         pts = offset_points(geo, seg["loop_s"]["start"], seg["loop_s"]["end_line"], off)
         ax.plot(*zip(*pts), color=color, lw=4.0, solid_capstyle="butt", zorder=8, alpha=0.9)
@@ -123,7 +137,6 @@ def main():
         bus = next(a_ for a_ in sc["actors"] if a_["id"] == "coach_B")["spawn"]
         cp = {"x": bus["x"], "y": bus["y"]}
         ax.plot(cp["x"], cp["y"], "s", color=color, ms=11, mec="k", zorder=10)
-        rows = [r for r in cfg if r["scenario_id"] == sid]
         grade = next((n.split("grade ")[-1] for n in sc["notes"] if "grade " in n), "")
         kind = sc["notes"][0]
         head = (f"{sid}: {kind}\n{grade.split(',')[0]} at the bus, "

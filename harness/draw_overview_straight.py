@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Overview of the straight / slope driving set (no CARLA server).
 
-  python3 draw_overview_straight.py [--configs configs/straight_v33_v2.csv]
+  python3 draw_overview_straight.py [--configs configs/straight_v33_v3.csv]
                                     [--out scenarios/straight/figs/overview_straight.png]
 
 Per segment G0 .. G8: its loop stretch, the steepest grades on it and its variants (base parked
@@ -53,12 +53,14 @@ def variant_lines(rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--configs", default=os.path.join(sg.CONFIGS, "straight_v33_v2.csv"))
+    ap.add_argument("--configs", default=os.path.join(sg.CONFIGS, "straight_v33_v3.csv"))
     ap.add_argument("--out", default=os.path.join(SCEN, "figs", "overview_straight.png"))
     a = ap.parse_args()
     cfg = list(csv.DictReader(open(a.configs)))
     fig, ax, geo, extent = oc.base_map()
     for sid, color in COLORS.items():
+        if not any(r["scenario_id"] == sid for r in cfg):
+            continue                 # G2: out of the set v3 (301 stop stretch, 12-02)
         sc = yaml.safe_load(open(os.path.join(SCEN, f"{sid}.yaml")))
         s0, s1 = sc["segment"]["loop_s"]["start"], sc["segment"]["loop_s"]["end_line"]
         pts = oc.segment(ax, geo, s0, s1, color)

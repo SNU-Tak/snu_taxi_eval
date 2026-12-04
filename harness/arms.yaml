@@ -28,3 +28,12 @@ arms:
     args: {planner: rl, rl_checkpoint: runs/sim_v4/bc/last.pt}
   A0v2:                              # sampling planner rewrite (notes/sampling_planner_design.md, 2026-11-20)
     args: {planner: sampling, v_nom: 5.56, v_max: 8.33}
+  # Template for a new PlanT checkpoint (e.g. v9 from the SNU_Tak bev-history branch): copy this
+  # block, rename the arm, and point both paths at the same file. checkpoint_path is relative to the
+  # workspace root (term_project), rl_checkpoint to plant2_root (default src/SNU_Tak); absolute paths
+  # work for both. While the file is missing, run_batch leaves the arm out and stops if no arm is left.
+  # Other PlanT launch arguments (plant2_root, rl_python, rl_device, rl_speed_limit_kmh,
+  # rl_safety_projection) can go into args here or come from run_batch --set-arg key=value.
+  P9:
+    checkpoint_path: src/SNU_Tak/runs/CHANGE_ME/last.pt
+    args: {planner: rl, rl_checkpoint: runs/CHANGE_ME/last.pt}
