@@ -1,7 +1,7 @@
 # snu_taxi_eval — SNU 택시 최종 검증 시나리오
 
 서울대 공대 윗길 맵(CARLA 0.9.16, 맵 v3.3)에서 로컬 플래너(sampling, PlanT)를 같은 조건으로 돌리는 폐루프 검증 세트와
-실행 도구입니다. 시나리오는 5종류, 205개 설정입니다(12-03 기준).
+실행 도구입니다. 시나리오는 5종류, 205개 설정입니다(세트 v2, 12-03 확정). 세트가 만들어진 과정은 아래 "세트 이력"에 있습니다.
 
 | 종류 | 폴더 | 설정 파일 | 개수 | 내용 |
 |---|---|---|---|---|
@@ -20,6 +20,31 @@
 <img src="scenarios/bus_stop/figs/overview_bus.png" width="19%">
 <img src="scenarios/straight/figs/overview_straight.png" width="19%">
 </p>
+
+## 세트 이력
+
+| 단계 | 시나리오 | sampling planner | 결과 | 바뀐 것 |
+|---|---|---|---|---|
+| design doc 1차 (11-20) | 일반 주행 직선 구간 G2·G6: base, D1 대향차 침범, D2 앞차 급제동, D3 정지차 (6개, 이 레포 이전의 하네스) | `1d45fe5` 첫 버전 | 6/6 | 직선만 봄. 교차로·정류장·보행자 장면을 더하기로 함 |
+| 세트 v1 (12-01) | 211개: 교차로 40, 보행자 78, 교차로 횡단보도 6, 버스 45(정류장 4곳), 직선 42(D4 5 km/h 앞차 포함) | `1be794e`, `d445d8c` | 197/211, 영상 검토 후 공식 173/178 | 아래 v2 변경의 근거 |
+| **세트 v2 (12-03, 최종)** | 205개(이 README) | PR #1 `a8a173f`, PR #2 `d09c0b4` | **공식 200/202** | 아래 |
+
+v1 → v2 (영상 검토, 12-02):
+- 뺀 것:
+  - 301 정류장 구역(B301 14, G2 7): 노면 문제
+  - 5 km/h 앞차 D4(6), 2 m/s 앞차 J2 slow(4): 추월하지 않는 설계라 시간만 넘김
+- 더한 것(25):
+  - `<정류장>c` 9: 대향차, 주차 없음
+  - `<횡단보도>g` 7: 보행자 3명
+  - `<정류장>d` 9: ego가 정류장에서 출발, 뒤에서 버스 2+2대
+- 판정:
+  - 박스 접촉은 표시만(`CHECK VIDEO`), 영상으로 정한 라벨은 `manual_labels.csv`
+  - 지도 보정(`judge_map_fixes.yaml`)
+  - 공식 통계에서 LOOP 제외
+- v1·v2 공통 178개: SUCCESS 173 → 177(남은 실패 J74_J1 dt 0). 새로 더한 25개 중 공식 24개: 23 SUCCESS(P07g 충돌)
+  - 고쳐진 것: 대향차 앞 정지(Bpower Bonc −3), 좁은 틈 가장자리(Bpower Bonc −6), 정차 버스 추월(Bicee B),
+    뛰어드는 보행자(P06 dash 0.5)
+  - v2 작업 중 생긴 회귀(P06 hesitate ttc 1, 보행자 "그대로 지나감" 기준 3 m/s²)는 PR #2(6 m/s²)로 고침
 
 ## 공통 조건
 
@@ -67,9 +92,10 @@
 
 ### Sampling planner — arm `A0v2` (`planner:=sampling`, 패키지 `snu_taxi_sampling_planner`)
 
-세트 v2 기준 결과(`reference/sampling_A0v2_20261203.csv`, 공식 **200/202**)는 main `a8a173f`(PR #1, 12-03)로 돌렸습니다.
-그 뒤 PR #2(`d09c0b4`, 12-04)가 보행자 규칙의 "그대로 지나감" 기준을 3에서 6 m/s²로 올렸습니다(P06 hesitate ttc 1 회귀 수정).
-아래 표는 현재 main 기준입니다. 보행자 장면 91개(ped 85 + jp 6)는 이 버전으로 다시 돌린 뒤 기준 결과를 갱신할 예정입니다.
+세트 v2 기준 결과(`reference/sampling_A0v2_20261204.csv`, 공식 **200/202**)는 main `d09c0b4`(PR #2, 12-04)입니다.
+보행자가 나오는 세트(보행자 85 + 교차로 횡단보도 6)는 이 버전으로, 나머지 세트는 보행자 규칙만 다른 `a8a173f`(PR #1)로 돌렸습니다.
+남은 실패: J74_J1 dt 0 v_o 6(교차로 안에서 정지한 ego를 교차 차량이 받음), P07g(옆에서 친 보행자, 설 수 있었던 것으로 보고 충돌로 셈).
+아래 표는 현재 main 기준입니다.
 
 | 항목 | 값 |
 |---|---|
@@ -191,8 +217,11 @@ SETS="pedestrian junction_pedestrian" harness/run_all.sh results/p9_ped P9   # �
 - 서버: 포트 3000, 기본은 화면 없이(off-screen). 보려면 `--server-windowed --display :1`. 서버가 없거나 죽으면 하네스가 다시
   띄우고, 메모리가 16 GB를 넘으면 에피소드 사이에 재시작합니다(`--server-rss-limit-gb`). 실행이 끝나도 서버는 다음 세트·실행을 위해
   켜 둔 채로 남으니, 다 쓰면 `CarlaUE4-Linux-Shipping` 프로세스를 PID로 끕니다.
-- `follow_spectator`는 끈 채로(기본값) 둡니다. 12-03 실행에서 `follow_spectator=true`일 때 서버가 Signal 11로 자주 죽었고
-  (16회), 한 시나리오(Bmat A p=0)는 ego 스폰 순간 6번 모두 죽었다가 끄자 바로 통과했습니다. 영상은 별도 카메라라 영향 없습니다.
+- **서버 크래시**: 패키지 서버(v3.3)는 실행 중 Signal 11로 죽는 일이 잦습니다(12-03 전체 실행 16회, 12-04 보행자 91개 재실행
+  약 8회). 대부분 에피소드 사이라 결과에 영향이 없고 하네스가 다시 띄웁니다. 드물게 한 시나리오가 ego 스폰 순간마다 서버를
+  죽입니다. 하네스가 서버를 다시 띄워 2번까지 재시도하고, 보통 그 안에 통과합니다(12-04 P06 left cross ttc 2.5: 2번 실패 후
+  통과). 3번 모두 실패해 SIM_ERROR로 남으면(12-03 Bmat A p=0) 그 config만 `--only`로 새 OUT_DIR에서 다시 돌립니다.
+  `follow_spectator`(기본값 끔)를 꺼도 생기므로 원인은 아직 모릅니다.
 - ROS: `run_detached.sh`가 `ROS_LOCALHOST_ONLY=1`, `ROS_DOMAIN_ID=${SNU_TAXI_EVAL_DOMAIN:-77}`로 띄웁니다. 같은 컴퓨터에서
   다른 ROS 스택이 77을 쓰고 있으면 `export SNU_TAXI_EVAL_DOMAIN=79`처럼 바꿉니다.
 - 한 세트만 직접 띄울 때(`run_all.sh`가 하는 일):
@@ -207,7 +236,7 @@ SETS="pedestrian junction_pedestrian" harness/run_all.sh results/p9_ped P9   # �
 ### 4. 결과 보기
 
 ```bash
-python3 harness/review_episodes.py results/p9_full_20261210 --ref reference/sampling_A0v2_20261203.csv
+python3 harness/review_episodes.py results/p9_full_20261210 --ref reference/sampling_A0v2_20261204.csv
 ```
 
 - 출력: arm별 공식 SUCCESS(`EXCLUDED`·`LOOP` 제외)와 세트별 실패 라벨, sampling 기준 결과와 라벨이 다른 config 목록,
@@ -216,7 +245,7 @@ python3 harness/review_episodes.py results/p9_full_20261210 --ref reference/samp
   (틱마다 ego·가까운 물체), `launch.log`(스택 로그 — PlanT가 안 움직이면 여기부터), `meta.json`.
 - 영상을 보고 라벨을 바꿀 때는 `OUT_DIR/manual_labels.csv`(`config_id,arm,label,note`, arm 비우면 모든 arm)에 적고 다시
   `review_episodes.py`를 돌립니다. 보행자가 ego 옆으로 걸어 들어와 닿은 경우는 `EXCLUDED`(위 "통계 전 검토").
-- `reference/sampling_A0v2_20261203.csv`: sampling(a8a173f) 12-03 전체 실행의 공식 라벨(205행). 자기 실행을 기준으로
+- `reference/sampling_A0v2_20261204.csv`: sampling 최종(d09c0b4) 세트 v2의 공식 라벨(205행, 위 "Sampling planner" 참고). 자기 실행을 기준으로
   남기려면 `--write-ref reference/<이름>.csv`.
 - 표 집계(McNemar 등): `python3 harness/aggregate.py OUT_DIR/<set>`.
 - 타임아웃 기준을 바꿨을 때 재판정: `harness/rejudge_timeouts.py`.
@@ -249,7 +278,7 @@ scenarios/   종류별 시나리오 YAML, parked/ 주차 배치 CSV, routes/, fi
 harness/     run_all.sh(세트 연속 실행), run_detached.sh / run_batch.py(에피소드 실행), arms.yaml(플래너 arm),
              review_episodes.py(공식 집계·비교), director.py(액터), judge_rules.py(판정), scenario_geom.py(맵 기하),
              build_*.py / make_configs_jct_v33.py(시나리오·설정 생성), draw_overview_*.py(그림), tests/
-reference/   기준 결과(공식 라벨 표): sampling_A0v2_20261203.csv
+reference/   기준 결과(공식 라벨 표): sampling_A0v2_20261204.csv
 ```
 
 - 생성 스크립트는 기록용입니다. 횡단보도 좌표 등 맵 제작 자산(`~/Downloads/carla_assets`)과 이전 eval 트리를 읽으므로 그대로는

@@ -55,7 +55,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
     ap.add_argument("--ref", default="",
-                    help="reference table (e.g. reference/sampling_A0v2_20261203.csv): print every config "
+                    help="reference table (e.g. reference/sampling_A0v2_20261204.csv): print every config "
                          "whose official label differs from it")
     ap.add_argument("--write-ref", default="",
                     help="also write this run's official labels as a reference table to this path")
