@@ -55,6 +55,8 @@
   센서가 놓친 충돌(물리 없는 상대 등)과 거울 때문에 박스만 겹친 경우가 섞여 있어 영상으로 정합니다.
 - 영상으로 정한 라벨은 결과 폴더의 `manual_labels.csv`(config_id, arm, label, note)에 적고, `harness/review_episodes.py RUN_DIR`로
   `episodes_reviewed.csv`를 만듭니다. `EXCLUDED`는 공식 통계에서 뺍니다. 보행자가 ego 옆으로 걸어 들어와 닿은 경우는 EXCLUDED.
+- **공식 통계** = 최종 행 205개에서 `EXCLUDED`와 한 바퀴 주행 `LOOP`(시연용, 시험 케이스 아님)를 뺀 것. `review_episodes.py`가
+  arm별·세트별로 셉니다.
 - 지도 보정: CARLA가 차선을 찾지 못하는 곳(J74 출구의 Parking 차선, road 7의 0.2 m 틈)은 판정에서 도로로 봅니다
   (`harness/judge_map_fixes.yaml`). 스택·플래너는 이 파일을 읽지 않습니다.
 
@@ -65,7 +67,9 @@
 
 ### Sampling planner — arm `A0v2` (`planner:=sampling`, 패키지 `snu_taxi_sampling_planner`)
 
-세트 v2 기준 버전: `snu_taxi_sampling_planner` main `a8a173f`(PR #1, 12-03).
+세트 v2 기준 결과(`reference/sampling_A0v2_20261203.csv`, 공식 **200/202**)는 main `a8a173f`(PR #1, 12-03)로 돌렸습니다.
+그 뒤 PR #2(`d09c0b4`, 12-04)가 보행자 규칙의 "그대로 지나감" 기준을 3에서 6 m/s²로 올렸습니다(P06 hesitate ttc 1 회귀 수정).
+아래 표는 현재 main 기준입니다. 보행자 장면 91개(ped 85 + jp 6)는 이 버전으로 다시 돌린 뒤 기준 결과를 갱신할 예정입니다.
 
 | 항목 | 값 |
 |---|---|
@@ -77,7 +81,7 @@
 | 같은 방향 앞차 | 피하지 않고 따라감(3 s 넘게 멈추면 장애물로 보고 추월) |
 | 뒤에서 오는 차 | ego와 같은 통로의 뒤차는 뒤따르는 차로 봄. 그 밖의 뒤차(들어갈 차선의 차)는 1 s·속도 + 2 m 앞당겨, 그 차 쪽으로 다가가는 경로(차로 변경·정류장 출발)의 충돌 검사에 넣음: 간격이 없으면 기다림. 차선을 유지하다 뒤에서 받힐 것 같으면 escape |
 | 막힘 | 실제로 설 자리에 서도 안 맞는 경로로 정지. 서도 맞으면 escape: 30 km/h까지 2.5 m/s² 가속 시간표로 빈 경로를 찾고, 그것도 없으면 충돌이 가장 늦은 경로(evade) |
-| 보행자 | 앞질러 가지 않음(escape·evade 제외). 도로(횡단보도 포함) 위, 앞 범퍼 앞 30 m 안의 보행자가 ego 통로(차폭/2 + 0.5 m)에 들어오는 시각이 ego가 그 선을 빠져나가는 시각 + 0.5 s보다 이르고 3 m/s²로 그 앞에 설 수 있으면 10 km/h 이하 + 7 m 앞 정지. 보행자 접근 속도는 최소 1.25 m/s로 봄. 보도 위면 충돌 검사만. 횡단보도 위치는 쓰지 않음 |
+| 보행자 | 앞질러 가지 않음(escape·evade 제외). 도로(횡단보도 포함) 위, 앞 범퍼 앞 30 m 안의 보행자가 ego 통로(차폭/2 + 0.5 m)에 들어오는 시각이 ego가 그 선을 빠져나가는 시각 + 0.5 s보다 이르고 6 m/s²로 그 앞에 설 수 있으면 10 km/h 이하 + 7 m 앞 정지. 보행자 접근 속도는 최소 1.25 m/s로 봄. 보도 위면 충돌 검사만. 횡단보도 위치는 쓰지 않음 |
 | 도로 끝 | 주행 가능 차선(Driving·Shoulder·Parking) 전체의 바깥 가장자리까지 0.6 m보다 가까우면 거리에 비례한 비용(400·(0.6−d)²·s), 모서리는 도로 안 |
 | 가속 | 위로 1.5 m/s²(escape 2.5), 아래로 −8 m/s²까지 |
 
@@ -105,62 +109,147 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
 
 ## 준비
 
-이 레포 외에 필요한 것은 CARLA v3.3 서버 패키지 하나입니다. 하네스가 쓰는 `carla` 파이썬 패키지도 그 안에 들어 있습니다.
+1. **워크스페이스**: ROS 2 Humble, Python 3.10. `term_project/src/` 아래에 이 레포와 스택 레포를 clone하고 빌드합니다.
+   기준 결과(12-03)는 모두 각 레포 main으로 돌렸습니다.
 
-1. 워크스페이스: `term_project/src/` 아래에 이 레포와 스택 레포들을 두고 빌드합니다(ROS 2 Humble, Python 3.10).
-2. 서버: `snu_upper_eng_v3.3.tar.gz`를 풀고, `CarlaUE4.sh`가 있는 `LinuxNoEditor` 폴더를 지정합니다.
+   | 레포(SNU-Tak) | 폴더(`src/`) | 비고 |
+   |---|---|---|
+   | `snu_taxi_eval` | `snu_taxi_eval` | 이 레포 |
+   | `carla_snu_taxi_project` | `carla_snu_taxi_project` | bringup·launch |
+   | `snu_taxi_actuation`, `snu_taxi_perception`, `snu_taxi_offline_route`, `snu_taxi_interfaces` | 같은 이름 | |
+   | `carla-ros-bridge`, `ros-carla-msgs` | 같은 이름 | |
+   | `snu_taxi_sampling_planner`, `snu_taxi_rl_planner` | 같은 이름 | 플래너 노드 |
+   | `SNU_Tak_RL` | `SNU_Tak` | PlanT 학습 코드·체크포인트(`plant2_root`). v9 이후 BEV 체크포인트는 `bev-history` 브랜치 |
+
+   ```bash
+   cd term_project && source /opt/ros/humble/setup.bash
+   colcon build --symlink-install     # SNU_Tak은 COLCON_IGNORE라 빌드되지 않음
+   ```
+2. **서버**: `snu_upper_eng_v3.3.tar.gz`를 풀고, `CarlaUE4.sh`가 있는 `LinuxNoEditor` 폴더를 지정합니다.
    ```bash
    export SNU_TAXI_CARLA_DIR=/path/to/LinuxNoEditor      # 또는 실행 때 --server-dir
    ```
-3. 파이썬 패키지: 서버와 같은 빌드의 `carla` wheel과 하네스 의존성을 설치합니다.
+3. **파이썬 패키지**(시스템 python3: 하네스와 스택): 서버와 같은 빌드의 `carla` wheel과 하네스 의존성.
    ```bash
    pip install --user "$SNU_TAXI_CARLA_DIR"/PythonAPI/carla/dist/carla-0.9.16-cp310-cp310-linux_x86_64.whl
    pip install --user networkx numpy pyyaml pillow
    sudo apt install ffmpeg                                # --record-video를 쓸 때만
    ```
-4. 맵 OpenDRIVE는 따로 받을 필요가 없습니다. 첫 실행 때 `run_batch.py`가 서버에서 받아 `.cache/`에 둡니다(아래 실행 참고).
+4. **PlanT만**: torch가 든 venv(PlanT 학습 환경, GPU). launch는 실행 전에 세 경로를 확인하고 없으면 CARLA를 건드리기 전에
+   멈춥니다.
+
+   | launch 인자 | 기본값 | 내용 |
+   |---|---|---|
+   | `plant2_root` | `term_project/src/SNU_Tak` | `drivesim/plantsim.py`가 있는 SNU_Tak checkout. BEV 체크포인트는 그 checkout의 `carla_garage/birds_eye_view/maps_2ppm_cv/snu_eng_upper.h5`도 읽음 |
+   | `rl_checkpoint` | `runs/sim_v3/rl8/rl_00700.pt` | 정책 `.pt`. 상대 경로는 `plant2_root` 기준 |
+   | `rl_python` | `~/venvs/plant2/bin/python` | 정책 노드를 띄울 venv의 python |
+
+   체크포인트 형식(옛 레이캐스트 / v9 이후 BEV + history)은 노드가 `.pt`에서 알아서 고릅니다.
+5. 맵 OpenDRIVE는 따로 받을 필요가 없습니다. 첫 실행 때 `run_batch.py`가 서버에서 받아 `.cache/`에 둡니다.
 
 ## 실행
 
-ROS 2 Humble 워크스페이스(`term_project`)의 `src/` 아래에 두고 스택을 빌드한 상태에서 실행합니다.
+모든 명령은 이 레포 폴더(`term_project/src/snu_taxi_eval`)에서 실행합니다.
 
-```bash
-# 한 세트 (서버를 창으로 띄우고 ego를 따라가는 화면)
-harness/run_detached.sh results/junction/launcher.log \
-  --configs configs/jct_v33_v7.csv --set jct_v33 --phase full --out results/junction \
-  --arms A0v2 --scenario-dir scenarios/junction \
-  --server-windowed --display :1 --port 3000 --deadline 2026-12-05T09:00 \
-  --set-arg follow_spectator=true
+### 1. 플래너를 arm으로 등록
+
+arm = 플래너 + launch 인자 묶음(`harness/arms.yaml`). sampling은 `A0v2`가 이미 있습니다. PlanT 체크포인트는 맨 아래
+`P9` 틀을 복사해 이름을 바꾸고 두 경로를 같은 파일로 맞춥니다(아래 경로는 예시).
+
+```yaml
+  P9:                                                      # 체크포인트마다 다른 이름
+    checkpoint_path: src/SNU_Tak/runs/sim_v9h/rl/rl_00550.pt   # term_project 기준(실행 전 존재 확인)
+    args: {planner: rl, rl_checkpoint: runs/sim_v9h/rl/rl_00550.pt}   # plant2_root 기준. 절대 경로도 됨
 ```
 
-- `run_detached.sh`는 ROS·워크스페이스를 source하고 `ROS_DOMAIN_ID=77`, `ROS_LOCALHOST_ONLY=1`로 `run_batch.py`를 백그라운드에서 띄웁니다.
-  `/tmp`에서 실행하므로 로그 파일과 상대 경로 인자는 스크립트가 절대 경로로 바꿉니다(레포 폴더에서 위처럼 실행).
-- CARLA 서버: 패키지 v3.3(`CarlaUE4.sh`가 있는 `LinuxNoEditor` 폴더)을 `--server-dir` 또는 환경 변수
-  `SNU_TAXI_CARLA_DIR`로 지정합니다. 서버가 없거나 죽으면 다시 띄웁니다. 이어 하기 가능(`episodes.csv`에 있는 설정은 건너뜀).
-- 맵 OpenDRIVE: 패키지에는 xodr 파일이 따로 없습니다. `run_batch.py`는 `SNU_TAXI_XODR` → CARLA 에디터 소스 트리 →
-  레포 캐시(`.cache/snu_eng_upper.xodr`, git 제외) 순으로 찾고, 없으면 서버에서 `to_opendrive()`로 받아 캐시에 둡니다
-  (에디터 파일과 바이트 단위 동일, sha256 `cac0dcc…`, 시나리오 YAML의 `xodr_sha256`과 같아야 함).
-- 결과(`results/`, git 제외): `episodes.csv`(라벨·시간·지표)와 에피소드 폴더(`events.json`, `trace.csv`, `launch.log`, `meta.json`, CARLA `recording.log`).
+`plant2_root`·`rl_python` 등이 기본값과 다르면 `args`에 넣거나 실행 때 `--set-arg rl_python=/path/to/python`으로 줍니다.
+파일이 없으면 그 arm은 빠지고, 남은 arm이 없으면 실행이 멈춥니다(`launcher.log`에 이유).
+
+### 2. 한두 건으로 확인 (`--only`)
+
+`--only`는 config_id 정규식입니다(여러 번 쓸 수 있음). config_id는 `configs/*.csv` 첫 열, 영상은 `--record-video`.
+
+```bash
+SETS="junction pedestrian" harness/run_all.sh results/p9_smoke P9 --record-video \
+  --only '^J17_J1__dt=-1\.5,v_o=6$' --only '^P09__variant=right,ped_mode=wait,ttc=0$'
+```
+
+에피소드 하나에 1–2분(서버 FPS 상한 10이라 시뮬레이션보다 느림), 서버 첫 기동에 30초쯤 걸립니다.
+
+### 3. 세트·전체 실행 (`harness/run_all.sh`)
+
+```bash
+harness/run_all.sh OUT_DIR ARMS [run_batch 인자...]
+harness/run_all.sh results/p9_full_20261210 P9 --record-video            # 205개 전부, 약 4–5시간(영상 포함)
+SETS="pedestrian junction_pedestrian" harness/run_all.sh results/p9_ped P9   # 일부 세트만
+```
+
+- 세트 이름: `junction pedestrian junction_pedestrian bus_stop straight`(기본 전부, 이 순서). 세트마다 `run_batch.py`를
+  띄우고 끝나면 다음 세트로 갑니다. 진행은 `OUT_DIR/run_all.log`, 세트별 `OUT_DIR/<set>/launcher.log`.
+- **이어 하기**: 같은 명령을 다시 실행하면 `episodes.csv`에 이미 있는 에피소드는 건너뜁니다. 그래서 플래너를 고친 뒤에는
+  **새 OUT_DIR**에서 돌립니다(같은 폴더에서는 아무것도 다시 돌지 않음).
+- 서버: 포트 3000, 기본은 화면 없이(off-screen). 보려면 `--server-windowed --display :1`. 서버가 없거나 죽으면 하네스가 다시
+  띄우고, 메모리가 16 GB를 넘으면 에피소드 사이에 재시작합니다(`--server-rss-limit-gb`). 실행이 끝나도 서버는 다음 세트·실행을 위해
+  켜 둔 채로 남으니, 다 쓰면 `CarlaUE4-Linux-Shipping` 프로세스를 PID로 끕니다.
+- `follow_spectator`는 끈 채로(기본값) 둡니다. 12-03 실행에서 `follow_spectator=true`일 때 서버가 Signal 11로 자주 죽었고
+  (16회), 한 시나리오(Bmat A p=0)는 ego 스폰 순간 6번 모두 죽었다가 끄자 바로 통과했습니다. 영상은 별도 카메라라 영향 없습니다.
+- ROS: `run_detached.sh`가 `ROS_LOCALHOST_ONLY=1`, `ROS_DOMAIN_ID=${SNU_TAXI_EVAL_DOMAIN:-77}`로 띄웁니다. 같은 컴퓨터에서
+  다른 ROS 스택이 77을 쓰고 있으면 `export SNU_TAXI_EVAL_DOMAIN=79`처럼 바꿉니다.
+- 한 세트만 직접 띄울 때(`run_all.sh`가 하는 일):
+  ```bash
+  harness/run_detached.sh results/x/junction/launcher.log --configs configs/jct_v33_v7.csv --set jct_v33 \
+    --phase full --out results/x/junction --scenario-dir scenarios/junction --arms P9 --port 3000 \
+    --deadline 2026-12-31T00:00
+  ```
+  `run_detached.sh`는 ROS·워크스페이스를 source하고 `run_batch.py`를 백그라운드로 띄운 뒤 PID를 출력합니다.
+  멈출 때는 그 PID에 `kill`(SIGINT/SIGTERM이면 지금 에피소드를 정리하고 끝남).
+
+### 4. 결과 보기
+
+```bash
+python3 harness/review_episodes.py results/p9_full_20261210 --ref reference/sampling_A0v2_20261203.csv
+```
+
+- 출력: arm별 공식 SUCCESS(`EXCLUDED`·`LOOP` 제외)와 세트별 실패 라벨, sampling 기준 결과와 라벨이 다른 config 목록,
+  박스 접촉 표시(`flag`, 영상 확인 대상). 표는 `OUT_DIR/episodes_reviewed.csv`.
+- 에피소드 폴더 `OUT_DIR/<set>/<config_id>__<arm>__r0/`: `video*.mp4`(아래 구도), `events.json`(판정 이유), `trace.csv`
+  (틱마다 ego·가까운 물체), `launch.log`(스택 로그 — PlanT가 안 움직이면 여기부터), `meta.json`.
+- 영상을 보고 라벨을 바꿀 때는 `OUT_DIR/manual_labels.csv`(`config_id,arm,label,note`, arm 비우면 모든 arm)에 적고 다시
+  `review_episodes.py`를 돌립니다. 보행자가 ego 옆으로 걸어 들어와 닿은 경우는 `EXCLUDED`(위 "통계 전 검토").
+- `reference/sampling_A0v2_20261203.csv`: sampling(a8a173f) 12-03 전체 실행의 공식 라벨(205행). 자기 실행을 기준으로
+  남기려면 `--write-ref reference/<이름>.csv`.
+- 표 집계(McNemar 등): `python3 harness/aggregate.py OUT_DIR/<set>`.
 - 타임아웃 기준을 바꿨을 때 재판정: `harness/rejudge_timeouts.py`.
-- 영상: `--record-video`를 붙이면 에피소드마다 구도별 mp4(1280×720, 20 fps, 시뮬레이션 시간 기준)를 만듭니다. 카메라가 틱마다 찍어
-  실제 속도로 부드럽게 재생되고, 모든 구도가 같은 구간을 담습니다. 구도는 `--video-views`(기본 `chase,top,top_far`):
 
-  | 구도 | 파일 | 카메라 |
-  |---|---|---|
-  | `chase` | `video.mp4` | ego 뒤 7.5 m, 위 5 m, spring arm(`--video-back/-up/-pitch`) |
-  | `top` | `video_top.mp4` | 34 m 위에서 수직으로, 진행 방향이 화면 오른쪽(도로 약 48 m) |
-  | `top_far` | `video_top_far.mp4` | 60 m 위에서 수직으로(도로 약 84 m) |
+### 영상 (`--record-video`)
 
-  에피소드당 약 200 MB(구도당 약 65 MB, 크기 `--video-size`). H.264라 VS Code에서는 재생되지 않고, Ubuntu 기본
-  플레이어는 `gstreamer1.0-libav`가 필요합니다(`ffplay`는 바로 됨).
+에피소드마다 구도별 mp4(1280×720, 20 fps, 시뮬레이션 시간 기준)를 만듭니다. 카메라가 틱마다 찍어 실제 속도로 부드럽게
+재생되고, 모든 구도가 같은 구간을 담습니다. 구도는 `--video-views`(기본 `chase,top,top_far`):
+
+| 구도 | 파일 | 카메라 |
+|---|---|---|
+| `chase` | `video.mp4` | ego 뒤 7.5 m, 위 5 m, spring arm(`--video-back/-up/-pitch`) |
+| `top` | `video_top.mp4` | 34 m 위에서 수직으로, 진행 방향이 화면 오른쪽(도로 약 48 m) |
+| `top_far` | `video_top_far.mp4` | 60 m 위에서 수직으로(도로 약 84 m) |
+
+에피소드당 약 200 MB(구도당 약 65 MB, 크기 `--video-size`), 205개면 약 40 GB입니다. H.264라 VS Code에서는 재생되지 않고,
+Ubuntu 기본 플레이어는 `gstreamer1.0-libav`가 필요합니다(`ffplay`는 바로 됨).
+
+### 맵 OpenDRIVE
+
+패키지에는 xodr 파일이 따로 없습니다. `run_batch.py`는 `SNU_TAXI_XODR` → CARLA 에디터 소스 트리 → 레포 캐시
+(`.cache/snu_eng_upper.xodr`, git 제외) 순으로 찾고, 없으면 서버에서 `to_opendrive()`로 받아 캐시에 둡니다(에디터 파일과
+바이트 단위 동일, sha256 `cac0dcc…`, 시나리오 YAML의 `xodr_sha256`과 같아야 함).
 
 ## 폴더
 
 ```
 configs/     세트별 설정 CSV(+ sha256). config_id, scenario_id, params_json, scenario_sha256
 scenarios/   종류별 시나리오 YAML, parked/ 주차 배치 CSV, routes/, figs/, README
-harness/     run_batch.py(에피소드 실행), director.py(액터), judge_rules.py(판정), scenario_geom.py(맵 기하),
+harness/     run_all.sh(세트 연속 실행), run_detached.sh / run_batch.py(에피소드 실행), arms.yaml(플래너 arm),
+             review_episodes.py(공식 집계·비교), director.py(액터), judge_rules.py(판정), scenario_geom.py(맵 기하),
              build_*.py / make_configs_jct_v33.py(시나리오·설정 생성), draw_overview_*.py(그림), tests/
+reference/   기준 결과(공식 라벨 표): sampling_A0v2_20261203.csv
 ```
 
 - 생성 스크립트는 기록용입니다. 횡단보도 좌표 등 맵 제작 자산(`~/Downloads/carla_assets`)과 이전 eval 트리를 읽으므로 그대로는
