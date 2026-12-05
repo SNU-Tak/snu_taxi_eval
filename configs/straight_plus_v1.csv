@@ -1,0 +1,13 @@
+config_id,set,order,scenario_id,family,params_json,scenario_sha256,repeats,check_only
+G0c__D2__decel=2,straight_plus,0,G0c,G,"{""decel"": 2.0, ""variant"": ""D2""}",21b78b57c399c1a60acff330d760b514e03457a3fa034eca15afbe94ed2085e6,1,False
+G0c__D2__decel=4,straight_plus,1,G0c,G,"{""decel"": 4.0, ""variant"": ""D2""}",21b78b57c399c1a60acff330d760b514e03457a3fa034eca15afbe94ed2085e6,1,False
+G4c__D2__decel=2,straight_plus,2,G4c,G,"{""decel"": 2.0, ""variant"": ""D2""}",7585223058a64f2d9f438553a77a27e0c45f48755e41625d57ea4e8ee57b611c,1,False
+G4c__D2__decel=4,straight_plus,3,G4c,G,"{""decel"": 4.0, ""variant"": ""D2""}",7585223058a64f2d9f438553a77a27e0c45f48755e41625d57ea4e8ee57b611c,1,False
+G5c__D2__decel=2,straight_plus,4,G5c,G,"{""decel"": 2.0, ""variant"": ""D2""}",9b356890c2420281c3001b511f30448a1668ce951942a0e368404b8d8edb6bb0,1,False
+G5c__D2__decel=4,straight_plus,5,G5c,G,"{""decel"": 4.0, ""variant"": ""D2""}",9b356890c2420281c3001b511f30448a1668ce951942a0e368404b8d8edb6bb0,1,False
+G6c__D2__decel=2,straight_plus,6,G6c,G,"{""decel"": 2.0, ""variant"": ""D2""}",5108800a33c2191da2d44be2035f45b69a9c8bd1f7262730c5dbb448b09c3a0a,1,False
+G6c__D2__decel=4,straight_plus,7,G6c,G,"{""decel"": 4.0, ""variant"": ""D2""}",5108800a33c2191da2d44be2035f45b69a9c8bd1f7262730c5dbb448b09c3a0a,1,False
+G7c__D2__decel=2,straight_plus,8,G7c,G,"{""decel"": 2.0, ""variant"": ""D2""}",a09ca57ea4b84aa3ca67a570b80f6135a5a932edda34f22f1ba1dd272a22cf9c,1,False
+G7c__D2__decel=4,straight_plus,9,G7c,G,"{""decel"": 4.0, ""variant"": ""D2""}",a09ca57ea4b84aa3ca67a570b80f6135a5a932edda34f22f1ba1dd272a22cf9c,1,False
+G8c__D2__decel=2,straight_plus,10,G8c,G,"{""decel"": 2.0, ""variant"": ""D2""}",2ff49d923e24bd5bca14de21406406c9d8f603d0cf495d1984b1db3bb9464eaf,1,False
+G8c__D2__decel=4,straight_plus,11,G8c,G,"{""decel"": 4.0, ""variant"": ""D2""}",2ff49d923e24bd5bca14de21406406c9d8f603d0cf495d1984b1db3bb9464eaf,1,False
