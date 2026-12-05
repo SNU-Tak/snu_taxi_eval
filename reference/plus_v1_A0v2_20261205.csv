@@ -1,0 +1,16 @@
+set,scenario_id,config_id,arm,label,judge_label,review_note
+straight,G0c,G0c__D2__decel=2,A0v2,SUCCESS,SUCCESS,
+straight,G0c,G0c__D2__decel=4,A0v2,SUCCESS,SUCCESS,
+straight,G4c,G4c__D2__decel=2,A0v2,SUCCESS,SUCCESS,
+straight,G4c,G4c__D2__decel=4,A0v2,SUCCESS,SUCCESS,
+straight,G5c,G5c__D2__decel=2,A0v2,SUCCESS,SUCCESS,
+straight,G5c,G5c__D2__decel=4,A0v2,SUCCESS,SUCCESS,
+straight,G6c,G6c__D2__decel=2,A0v2,SUCCESS,SUCCESS,
+straight,G6c,G6c__D2__decel=4,A0v2,SUCCESS,SUCCESS,
+straight,G7c,G7c__D2__decel=2,A0v2,SUCCESS,SUCCESS,
+straight,G7c,G7c__D2__decel=4,A0v2,SUCCESS,SUCCESS,
+straight,G8c,G8c__D2__decel=2,A0v2,SUCCESS,SUCCESS,
+straight,G8c,G8c__D2__decel=4,A0v2,SUCCESS,SUCCESS,
+junction_pedestrian,JP74f,JP74f__gap_s=10.5,A0v2,SUCCESS,SUCCESS,
+junction_pedestrian,JP74f,JP74f__gap_s=7.5,A0v2,SUCCESS,SUCCESS,"first try SIM_ERROR (ego spawn), retry"
+junction_pedestrian,JP74f,JP74f__gap_s=9,A0v2,SUCCESS,SUCCESS,

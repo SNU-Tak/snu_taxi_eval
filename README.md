@@ -46,6 +46,38 @@ v1 → v2 (영상 검토, 12-02):
     뛰어드는 보행자(P06 dash 0.5)
   - v2 작업 중 생긴 회귀(P06 hesitate ttc 1, 보행자 "그대로 지나감" 기준 3 m/s²)는 PR #2(6 m/s²)로 고침
 
+### 번외(+) 세트 (12-05)
+
+- 공식 v2(205개)와 따로 보고하는 15개입니다. PlanT PPO 학습·평가 때 없던 경우라 v2 통계에 섞지 않습니다.
+- 생성: `harness/build_plus_v1.py`
+- 결과(sampling `d09c0b4`): `reference/plus_v1_A0v2_20261205.csv`, 15/15 SUCCESS
+
+| 설정 파일 | 개수 | 내용 |
+|---|---|---|
+| `configs/straight_plus_v1.csv` | 12 | `G{0,4,5,6,7,8}c`: D2(앞차 2 / 4 m/s² 급정거 → 3 s 정지 → 재출발)를 주차 차량 없이 |
+| `configs/jp_plus_v1.csv` | 3 | `JP74f`: JP74 수정본(아래), gap 10.5 / 9 / 7.5 s |
+
+**JP74f를 만든 이유:**
+- JP74는 12-01 ~ 12-04 12번 모두 보행자가 건너지 않았습니다.
+  - J74에서 우회전해 나오는 첫 대향차가 코너를 안쪽으로 돌았습니다(횡단보도에서 중심 y ≈ 582.7, 차선 중심 584.2).
+  - 이 차가 y 581.72에서 기다리던 보행자를 쳐서 넘어뜨렸습니다(녹화 파일로 확인).
+- JP74의 SUCCESS는 대향차 사이 주행으로는 유효합니다. 다만 보행자 대응은 검증하지 못했습니다. 공식 200/202는 그대로입니다.
+
+**JP74f에서 바꾼 것:**
+- 보행자 대기 위치를 1.5 m 뒤로 옮겼습니다.
+- `release.after_and_ego`(director, 기본 꺼짐)를 켰습니다.
+  - 마지막 차가 지나간 뒤에도, ego 도착 `ped_ttc` = gap − 5.1 s 전까지 기다렸다 출발합니다.
+  - 이 옵션이 없으면 ego가 대향차 때문에 44–55 m 앞에 서 있는 동안 보행자가 다 건너가 버렸습니다.
+
+직선 G0·G4–G8 그림 제목도 v3 config에 실제로 있는 변형으로 다시 그렸습니다(D4 삭제). YAML은 그대로이고, 시나리오 해시도 바뀌지 않습니다.
+
+```bash
+harness/run_detached.sh results/x/straight/launcher.log --configs configs/straight_plus_v1.csv --set straight_plus \
+  --phase full --out results/x/straight --scenario-dir scenarios/straight --arms P9 --port 3000 --deadline 2026-12-31T00:00
+harness/run_detached.sh results/x/jp/launcher.log --configs configs/jp_plus_v1.csv --set jp_plus \
+  --phase full --out results/x/jp --scenario-dir scenarios/junction_pedestrian --arms P9 --port 3000 --deadline 2026-12-31T00:00
+```
+
 ## 공통 조건
 
 - **맵·서버**: CARLA 0.9.16 패키지 빌드(맵 v3.3, `snu_eng_upper`), 동기 모드 0.05 s 틱(시뮬레이션 20 Hz). 서버 FPS 상한 10이라

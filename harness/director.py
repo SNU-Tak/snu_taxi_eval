@@ -595,7 +595,8 @@ class Director:
                            for i in range(min(2, len(spec["path"]) - 1))),
              "v_now": 0.0, "travelled": 0.0, "last_xy": None, "edge_since": None,
              "after": rel.get("after_actor"), "after_pt": rel.get("after_point"),
-             "after_clear": float(rel.get("after_clear_m", 4.5)), "after_close": False}
+             "after_clear": float(rel.get("after_clear_m", 4.5)), "after_close": False,
+             "after_and_ego": bool(rel.get("after_and_ego", False))}
         s_start = self.sc["segment"]["loop_s"]["start"]
         b["s_conf"] = s_start + rel["ego_dist_start_to_conflict_m"]
         if b["spawn_mode"] == "pre":
@@ -619,7 +620,10 @@ class Director:
                     b["after_close"] = True
                 if not (b["after_close"] and d > b["after_clear"]):
                     return
-            else:
+            if not b["after"] or b["after_and_ego"]:
+                # after_and_ego (JP74f, 12-05): once the car has passed, also wait for the ego timing
+                # (the ego stopped for the oncoming cars, so "right behind the last car" let the
+                # walker cross 45-55 m ahead of a standing ego)
                 if "t_need" not in b:
                     target = b["d_conf"] if b["timing"] == "conflict" else None
                     b["t_need"] = b["latency"] + self._ped_time_to_entry(b["profile"], b["v_p"],

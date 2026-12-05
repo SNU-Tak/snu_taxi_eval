@@ -26,3 +26,9 @@ G2(301 내리막)는 12-02 공식 세트에서 제외(301 앞 노면 상태). LO
 
 T_max 실패가 없다. OFFROAD / ROUTE는 기록만 하고 에피소드를 끝내지 않으며, 판정선 통과(SUCCESS), 충돌, 길이 비었는데
 20 s 정지(STALL), max(300 s, 3 × T_max) 초과(TIMEOUT_CAP)로 끝난다. T_max를 넘겨 통과하면 SUCCESS지만 "late"로 표시된다.
+
+## + 시나리오 (12-05, 공식 세트 밖)
+
+`G{0,4,5,6,7,8}c`: D2(앞차 2 / 4 m/s² 급정거)를 주차 차량 없이 한 것. 설정 `configs/straight_plus_v1.csv`(12개),
+생성 `harness/build_plus_v1.py`. PlanT PPO 학습에 없던 경우라 v2 통계에 넣지 않고 따로 보고한다.
+같은 날 G0·G4–G8 그림 제목을 v3 config의 변형으로 다시 그렸다(D4 삭제, YAML은 그대로).
