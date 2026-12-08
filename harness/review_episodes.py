@@ -55,8 +55,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
     ap.add_argument("--ref", default="",
-                    help="reference table (e.g. reference/sampling_A0v2_20261204.csv): print every config "
-                         "whose official label differs from it")
+                    help="reference table (reference/final_20261207.csv: both final arms, matched per arm; a one-arm "
+                         "table such as reference/sampling_A0v2_20261204.csv is matched by config): print every "
+                         "config whose official label differs from it")
+    ap.add_argument("--ref-judge", action="store_true",
+                    help="with --ref: compare the judge's labels on both sides (a re-run has no video review yet)")
     ap.add_argument("--write-ref", default="",
                     help="also write this run's official labels as a reference table to this path")
     args = ap.parse_args()
@@ -119,14 +122,21 @@ def main():
             w.writeheader()
             w.writerows(sorted(out, key=lambda r: (r["set"], r["config_id"], r["arm"])))
     if args.ref:
-        ref = {r["config_id"]: r for r in csv.DictReader(open(args.ref))}
-        print(f"vs {os.path.basename(args.ref)} (arm {sorted({r['arm'] for r in ref.values()})}):")
-        for r in sorted(out, key=lambda r: (r["set"], r["config_id"])):
-            o = ref.get(r["config_id"])
+        # a reference with several arms (reference/final_20261207.csv) is matched per (config, arm); a one-arm
+        # reference (sampling_A0v2_20261204.csv) is matched by config, so any arm can be held against it
+        ref_rows = list(csv.DictReader(open(args.ref)))
+        ref_arms = sorted({r["arm"] for r in ref_rows})
+        by_arm = {(r["config_id"], r["arm"]): r for r in ref_rows}
+        by_cfg = {r["config_id"]: r for r in ref_rows} if len(ref_arms) == 1 else {}
+        print(f"vs {os.path.basename(args.ref)} (arm {ref_arms}):")
+        for r in sorted(out, key=lambda r: (r["set"], r["config_id"], r["arm"])):
+            o = by_arm.get((r["config_id"], r["arm"])) or by_cfg.get(r["config_id"])
             if o is None:
                 print("  not in the reference:", r["config_id"])
-            elif o["label"] != r["label"]:
-                print(f"  {r['set']:20s} {r['config_id'][:60]:60s} {o['label']} -> {r['label']} ({r['arm']})")
+            else:
+                col = "judge_label" if args.ref_judge else "label"
+                if o[col] != r[col]:
+                    print(f"  {r['set']:20s} {r['config_id'][:60]:60s} {o[col]} -> {r[col]} ({r['arm']})")
     for r in out:
         if r["contact_flag"]:
             print("  flag:", r["set"], r["config_id"][:60], r["judge_label"], "->", r["label"], "|", r["contact_flag"])
