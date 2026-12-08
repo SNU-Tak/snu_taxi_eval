@@ -1,0 +1,3 @@
+config_id,set,order,scenario_id,family,params_json,scenario_sha256,repeats,check_only
+SH1__challenge,showcase,0,SH1,SH,"{""variant"": ""challenge""}",ac0a3cced63ddee8ceada3e55990c22fc0ae6843d6abb0892b4a4fbc619b5664,1,False
+SH2__challenge,showcase,1,SH2,SH,"{""variant"": ""challenge""}",bd430540bfd67273b55daf0eaf3c4e3aa6602bb214c6aa7245ae390351040859,1,False

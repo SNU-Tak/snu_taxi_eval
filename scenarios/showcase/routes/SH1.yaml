@@ -1,0 +1,18 @@
+map_id: snu_upper_eng_v1
+waypoints:
+- name: s240
+  x: 105.461
+  y: 173.854
+  yaw_deg: 91.23
+- name: s360
+  x: 142.922
+  y: 285.745
+  yaw_deg: 73.68
+- name: s490
+  x: 187.107
+  y: 407.996
+  yaw_deg: 69.83
+- name: finish
+  x: 214.547
+  y: 483.142
+  yaw_deg: 70.86

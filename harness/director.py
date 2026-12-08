@@ -48,6 +48,12 @@ from scenario_geom import DIMS
 
 ROLE_PREFIX = "eval_"
 CONFLICT_RADIUS_M = 5.0
+DWELL_GATE_M = 120.0
+RETIRE_EVERY = 10              # frames between retire checks (project_global over the whole lap)
+RETIRE_EGO_PAST_M = 60.0
+RETIRE_AHEAD_M = 40.0
+RETIRE_BEHIND_M = 3.0
+YIELD_MAX_S = 8.0              # maneuver yield_walkers: longest stand for one walker
 
 
 def resolve(obj, params):
@@ -102,40 +108,48 @@ class Route:
 class Follower:
     """Throttle / steer controller that holds a speed along a polyline, never reacting to others."""
 
-    def __init__(self, carla, actor, path, wheelbase=2.9, accel_limit=None):
+    def __init__(self, carla, actor, path, wheelbase=2.9, accel_limit=None, lookahead=6.0):
         self.carla, self.actor, self.path = carla, actor, path
         self.wb, self.idx = wheelbase, 0
+        self.la = lookahead
         self.accel_limit = accel_limit
         self.v_ref = 0.0
 
-    def control(self, state, v_target, dt):
+    def control(self, state, v_target, dt, reverse=False):
         tf, vel = state.get_transform(), state.get_velocity()
         x, y = tf.location.x, -tf.location.y
         yaw = -math.radians(tf.rotation.yaw)
         fwd = tf.get_forward_vector()
         v = vel.x * fwd.x + vel.y * fwd.y + vel.z * fwd.z
+        if reverse:
+            # maneuver legs (12-06): pure pursuit in the backward heading
+            yaw += math.pi
+            v = -v
         if self.accel_limit:
             self.v_ref = min(v_target, self.v_ref + self.accel_limit * dt) if v_target > self.v_ref \
                 else v_target
         else:
             self.v_ref = v_target
-        while self.idx < len(self.path) - 1 and math.dist(self.path[self.idx], (x, y)) < 6.0:
+        while self.idx < len(self.path) - 1 and math.dist(self.path[self.idx], (x, y)) < self.la:
             self.idx += 1
         tx, ty = self.path[min(self.idx, len(self.path) - 1)]
         alpha = math.atan2(ty - y, tx - x) - yaw
         alpha = math.atan2(math.sin(alpha), math.cos(alpha))
-        ld = max(4.0, math.dist((tx, ty), (x, y)))
+        ld = max(min(4.0, self.la), math.dist((tx, ty), (x, y)))
         delta = math.atan2(2.0 * self.wb * math.sin(alpha), ld)
         steer = max(-1.0, min(1.0, -delta / math.radians(35.0)))   # CARLA steer + = right
+        if reverse:
+            steer = -steer          # backwards the same wheel angle turns the heading the other way
         err = self.v_ref - v
         if self.v_ref < 0.05:
-            ctl = self.carla.VehicleControl(throttle=0.0, brake=1.0, steer=steer)
+            ctl = self.carla.VehicleControl(throttle=0.0, brake=1.0, steer=steer, reverse=reverse)
         elif err >= -0.3:
             ctl = self.carla.VehicleControl(throttle=max(0.0, min(1.0, 0.35 * (self.v_ref > 0.5)
                                                                     + 0.5 * err)),
-                                            brake=0.0, steer=steer)
+                                            brake=0.0, steer=steer, reverse=reverse)
         else:
-            ctl = self.carla.VehicleControl(throttle=0.0, brake=min(1.0, -0.3 * err), steer=steer)
+            ctl = self.carla.VehicleControl(throttle=0.0, brake=min(1.0, -0.3 * err), steer=steer,
+                                            reverse=reverse)
         self.actor.apply_control(ctl)
         return v
 
@@ -153,6 +167,11 @@ class Director:
         self._t_first = None      # sim time of the first step() (= first judged tick)
         self.parked_failed = 0
         self.no_parked = False
+        # docks (challenge loop v2, 12-06): the stack has no docking, so the harness puts the ego
+        # into the bus-stop bay when it reaches trigger_ego_s, holds it there hold_s, then lets the
+        # planner pull out (actors with stage.arm_on_dock enter at that moment). Not judged.
+        self.docks = [dict(d, state="waiting") for d in sc.get("docks", [])]
+        self.dock_released = {}
 
     # ── scene ─────────────────────────────────────────────────────────────────
 
@@ -256,6 +275,20 @@ class Director:
             self.world.wait_for_tick(10.0)
         for a in frozen:
             a.set_simulate_physics(False)
+        # stage (challenge loop, 12-05): an actor whose trigger is time based (lead_brake starts
+        # start_after_s after the first tick) waits off stage - far from the map, physics off, so
+        # no planner sees it - until the ego passes loop s arm_ego_s; then it is put back where
+        # it settled and its clock starts (_step_* use t_armed instead of the first tick)
+        for k, b in enumerate(self.behaviours):
+            stage = b["spec"].get("stage")
+            if not stage or b["actor"] is None:
+                continue
+            b["arm_s"] = float(stage.get("arm_ego_s", math.inf))
+            b["arm_dock"] = stage.get("arm_on_dock")
+            b["home_tf"] = b["actor"].get_transform()
+            b["actor"].set_simulate_physics(False)
+            b["actor"].set_transform(self.carla.Transform(
+                self.carla.Location(x=5000.0 + 20.0 * k, y=5000.0, z=200.0)))
         return None
 
     def _behaviour(self, spec, actor):
@@ -275,7 +308,7 @@ class Director:
             b["path"] = [(p["x"], p["y"]) for p in path]
             b["t_ego"] = b["t_opp"] = None
         elif b["kind"] == "ego_t0":
-            mode = self.params.get("lead_mode")
+            mode = spec.get("lead_mode") or self.params.get("lead_mode")   # loop events carry their own
             b["mode"] = mode
             b["cfg"] = json.loads(json.dumps(spec["modes"][mode]))
             # test_ext overrides (user 2026-11-18): slow lead speed, stop-go stop duration
@@ -294,6 +327,8 @@ class Director:
             b["decel"] = float(br["decel_mps2"])
             b["stop_s"] = float(br["stop_s"])
             b["v_then"] = float(br["then_target_speed_mps"])
+            # 12-07 (J54b): optional faster restart after the stop; default = the first start's accel_mps2
+            b["acc_then"] = float(br.get("then_accel_mps2", b["acc"]))
             s0 = self.route.project_global(spec["spawn"]["x"], spec["spawn"]["y"])
             b["path"] = self.route.points_from(s0)
         elif b["kind"] == "ttc_go":
@@ -301,6 +336,13 @@ class Director:
             b["v_o"] = float(spec["target_speed_mps"])
             b["acc"] = float(spec.get("accel_mps2", 1.0))
             b["ttc"] = float(rel["ttc_s"])
+            b["s_ref"] = self.sc["segment"]["loop_s"]["start"] + rel["ego_dist_start_to_ref_m"]
+        elif b["kind"] == "maneuver":
+            b["legs"] = spec["legs"]
+            b["leg_paths"] = [[(p["x"], p["y"]) for p in leg["path"]] for leg in spec["legs"]]
+            b["acc"] = float(spec.get("accel_mps2", 1.5))
+            b["initial_speed"] = bool(rel.get("initial_speed", False))
+            b["yield"] = bool(spec.get("yield_walkers", False))
             b["s_ref"] = self.sc["segment"]["loop_s"]["start"] + rel["ego_dist_start_to_ref_m"]
         elif b["kind"] == "dwell":
             c = rel["dwell_clock_starts"]
@@ -314,6 +356,7 @@ class Director:
                 stop_speed_mps=c["b_stopped"]["speed_below_mps"],
                 stop_for_s=c["b_stopped"]["for_sim_s"])
             s0 = self.route.project_global(spec["spawn"]["x"], spec["spawn"]["y"])
+            b["s_bus"] = s0
             b["path"] = self.route.points_from(s0)
             b["v_o"] = rel["then"]["target_speed_mps"]
             b["acc"] = rel["then"]["max_accel_mps2"]
@@ -337,12 +380,234 @@ class Director:
         front = ego.bounding_box.location.x + ego.bounding_box.extent.x
         fx, fy = ex + front * efwd.x, ey - front * efwd.y
         s_ego = self.route.project(ex, ey)
-        for b in self.behaviours:
+        if self.docks and t0 is not None:
+            self._step_docks(ego, t, s_ego, ev, snapshot.frame)
+        for k, b in enumerate(self.behaviours):
+            if b.get("retired"):
+                continue
+            if "retire" in b["spec"] and snapshot.frame % RETIRE_EVERY == k % RETIRE_EVERY:
+                why = self._retire_reason(b, s_ego, snapshot)
+                if why:
+                    self._retire(b, k, why, s_ego, t, snapshot.frame)
+                    continue
+            if "arm_s" in b and not b.get("armed"):
+                if t0 is None:
+                    continue
+                if b["arm_dock"] is not None and b["arm_dock"] not in self.dock_released:
+                    continue
+                if b["arm_dock"] is None and s_ego < b["arm_s"]:
+                    continue
+                b["actor"].set_transform(b["home_tf"])
+                b["actor"].set_simulate_physics(True)
+                b["actor"].apply_control(self.carla.VehicleControl(brake=1.0, hand_brake=True))
+                b["armed"], b["t_armed"] = True, t
+                self.events.append({"event": "staged_in", "actor": b["spec"]["id"], "frame": snapshot.frame,
+                                    "sim_t": t, "ego_s": round(s_ego, 1)})
+                continue
             st = snapshot.find(b["actor"].id) if b["actor"] is not None else None
             if st is None and b["kind"] != "pedestrian":
                 continue
             getattr(self, "_step_" + b["kind"])(b, st, t, dt, s_ego, ev, (ex, ey), (fx, fy),
                                                 t0, snapshot.frame)
+
+    def _step_docks(self, ego, t, s_ego, ev, frame):
+        zero = self.carla.Vector3D(0.0, 0.0, 0.0)
+        for d in self.docks:
+            if d["state"] == "waiting" and s_ego >= float(d["trigger_ego_s"]):
+                p = d["pose"]
+                ego.set_transform(self.carla.Transform(
+                    self.carla.Location(x=float(p["x"]), y=-float(p["y"]),
+                                        z=self._ground_z(p["x"], p["y"]) + 0.3),
+                    self.carla.Rotation(yaw=-float(p["yaw_deg"]))))
+                ego.set_target_velocity(zero)
+                ego.set_target_angular_velocity(zero)
+                d["state"], d["t_in"] = "holding", t
+                self.events.append({"event": "dock_in", "dock": d["id"], "frame": frame, "sim_t": t,
+                                    "ego_s": round(s_ego, 1), "ego_speed": round(ev, 3)})
+            elif d["state"] == "holding":
+                if t - d["t_in"] < float(d.get("hold_s", 3.0)):
+                    ego.set_target_velocity(zero)          # the planner may push; keep it standing
+                    continue
+                d["state"] = "done"
+                self.dock_released[d["id"]] = t
+                self.events.append({"event": "dock_out", "dock": d["id"], "frame": frame, "sim_t": t,
+                                    "ego_s": round(s_ego, 1)})
+
+    # maneuver (12-06): legs of polylines driven in order, each at its speed, forward or reverse,
+    # with a stand after it; released when the ego passes s_ref. After the last leg the actor is
+    # taken off the map (a flow car must not stay as an obstacle where its path ends).
+    def _step_maneuver(self, b, st, t, dt, s_ego, ev, exy, fxy, t0, frame):
+        if b["state"] == "waiting":
+            if t0 is None or s_ego < b["s_ref"]:
+                return
+            b["actor"].apply_control(self.carla.VehicleControl(hand_brake=False))
+            leg = b["legs"][0]
+            if b["initial_speed"]:
+                fwd = st.get_transform().get_forward_vector()
+                v0 = float(leg["speed_mps"])
+                b["actor"].set_target_velocity(self.carla.Vector3D(fwd.x * v0, fwd.y * v0, 0.0))
+            b["follower"] = Follower(self.carla, b["actor"], b["leg_paths"][0], accel_limit=b["acc"],
+                                     lookahead=float(leg.get("lookahead_m", 6.0)))
+            b["t_leg"] = t
+            if b["initial_speed"]:
+                b["follower"].v_ref = float(leg["speed_mps"])
+            b["state"], b["leg"] = "released", 0
+            self.events.append({"event": "release", "actor": b["spec"]["id"], "frame": frame, "sim_t": t,
+                                "ego_s": round(s_ego, 1)})
+            return
+        if b["state"] != "released":
+            return
+        leg = b["legs"][b["leg"]]
+        rev = bool(leg.get("reverse", False))
+        if b.get("hold_until") is not None:
+            if t < b["hold_until"]:
+                b["actor"].apply_control(self.carla.VehicleControl(brake=1.0, reverse=rev))
+                return
+            nxt = b["legs"][b["leg"] + 1] if b["leg"] + 1 < len(b["legs"]) else {}
+            if "wait_ego_m" in nxt:
+                # 12-08 (SH2): don't pull into the ego's way while the ego moves close by (the
+                # sampling ego crept past the backed-off U-turn car and met it on its last leg)
+                loc = st.get_transform().location
+                if math.dist(exy, (loc.x, -loc.y)) < float(nxt["wait_ego_m"]) and ev > 0.3:
+                    b["actor"].apply_control(self.carla.VehicleControl(brake=1.0, reverse=rev))
+                    return
+            b["hold_until"] = None
+            b["leg"] += 1
+            if b["leg"] >= len(b["legs"]):
+                b["state"] = "done"
+                b["actor"].set_simulate_physics(False)
+                b["actor"].set_transform(self.carla.Transform(
+                    self.carla.Location(x=-5000.0, y=-5000.0 - 20.0 * len(self.events), z=200.0)))
+                self.events.append({"event": "maneuver_done", "actor": b["spec"]["id"], "frame": frame,
+                                    "sim_t": t})
+                return
+            leg = b["legs"][b["leg"]]
+            rev = bool(leg.get("reverse", False))
+            b["follower"] = Follower(self.carla, b["actor"], b["leg_paths"][b["leg"]], accel_limit=b["acc"],
+                                     lookahead=float(leg.get("lookahead_m", 6.0)))
+            b["t_leg"] = t
+            self.events.append({"event": "maneuver_leg", "actor": b["spec"]["id"], "leg": b["leg"],
+                                "reverse": rev, "frame": frame, "sim_t": t})
+        loc = st.get_transform().location
+        if "wait_ego_m" in leg and math.dist(exy, (loc.x, -loc.y)) < float(leg["wait_ego_m"]) and ev > 0.3:
+            # 12-08 (SH2): pause the leg while the ego moves close by (it pulled out around the stopped
+            # U-turn car and the next reverse met it)
+            b["actor"].apply_control(self.carla.VehicleControl(brake=1.0, reverse=rev))
+            b["t_leg"] += dt
+            return
+        if "dist_m" in leg:
+            # blind leg (12-06): fixed wheel for a distance (a 3 m reverse is too short for pure
+            # pursuit: it circled the end point)
+            if b.get("leg_start") is None or b.get("leg_start_k") != b["leg"]:
+                b["leg_start"], b["leg_start_k"], b["leg_travel"] = (loc.x, loc.y), b["leg"], 0.0
+                b["leg_last"] = (loc.x, loc.y)
+            b["leg_travel"] += math.dist(b["leg_last"], (loc.x, loc.y))
+            b["leg_last"] = (loc.x, loc.y)
+            if b["leg_travel"] >= float(leg["dist_m"]) or t - b["t_leg"] > float(leg.get("max_s", 20.0)):
+                b["hold_until"] = t + float(leg.get("hold_s", 0.0))
+                b["actor"].apply_control(self.carla.VehicleControl(brake=1.0, reverse=rev))
+                return
+            vel = st.get_velocity()
+            v = math.hypot(vel.x, vel.y)
+            thr = max(0.0, min(0.6, 0.35 + 0.5 * (float(leg["speed_mps"]) - v)))
+            b["actor"].apply_control(self.carla.VehicleControl(
+                throttle=thr if v < float(leg["speed_mps"]) + 0.3 else 0.0,
+                brake=0.0 if v < float(leg["speed_mps"]) + 0.3 else 0.3,
+                steer=float(leg.get("fixed_steer", 0.0)), reverse=rev))
+            return
+        end = b["leg_paths"][b["leg"]][-1]
+        timed_out = t - b["t_leg"] > float(leg.get("max_s", 60.0))
+        if math.dist((loc.x, -loc.y), end) < float(leg.get("end_tol_m", 1.5)) or timed_out:
+            b["hold_until"] = t + float(leg.get("hold_s", 0.0))
+            b["actor"].apply_control(self.carla.VehicleControl(brake=1.0, reverse=rev))
+            if timed_out:
+                self.events.append({"event": "maneuver_leg_timeout", "actor": b["spec"]["id"],
+                                    "leg": b["leg"], "frame": frame, "sim_t": t,
+                                    "pos": [round(loc.x, 2), round(-loc.y, 2)], "end": list(end),
+                                    "to_end_m": round(math.dist((loc.x, -loc.y), end), 2)})
+            return
+        if rev and frame % 20 == 0:                       # reverse legs: a trace for tuning (12-06)
+            vel = st.get_velocity()
+            self.events.append({"event": "maneuver_rev_trace", "actor": b["spec"]["id"], "sim_t": t,
+                                "pos": [round(loc.x, 2), round(-loc.y, 2)],
+                                "yaw": round(-st.get_transform().rotation.yaw, 1),
+                                "speed": round(math.hypot(vel.x, vel.y), 2),
+                                "to_end_m": round(math.dist((loc.x, -loc.y), end), 2)})
+        v_cmd = float(leg["speed_mps"])
+        if b["yield"]:
+            # 12-07: the box can be widened per actor (SH1: a child stepped in front of a car ahead
+            # that only looked 8 m / +-2 m ahead)
+            who = self._walker_ahead(st, rev, float(b["spec"].get("yield_ahead_m", 8.0)),
+                                     float(b["spec"].get("yield_half_w", 2.0)))
+            if who and b.get("yield_since") is None:
+                b["yield_since"] = t
+                self.events.append({"event": "yield_walker", "actor": b["spec"]["id"], "walker": who,
+                                    "frame": frame, "sim_t": t})
+            if not who:
+                b["yield_since"] = None
+            # a walker that stalls on its path (kerb, parked car) must not hold the car for ever
+            if who and t - b["yield_since"] < YIELD_MAX_S:
+                v_cmd = 0.0
+        b["follower"].control(st, v_cmd, dt, reverse=rev)
+
+    def _walker_ahead(self, st, rev, ahead_m=8.0, half_w=2.0):
+        """A walker of this scenario in the box ahead of the car (showcase flows stop for them)."""
+        tf = st.get_transform()
+        fwd = tf.get_forward_vector()
+        sgn = -1.0 if rev else 1.0
+        for o in self.behaviours:
+            if o["kind"] != "pedestrian" or o["actor"] is None or o["state"] != "walking":
+                continue
+            if o["spec"].get("sidewalk"):          # 12-08: sidewalk walkers never enter the road
+                continue
+            wl = o["actor"].get_location()
+            dx, dy = wl.x - tf.location.x, wl.y - tf.location.y
+            lon = sgn * (dx * fwd.x + dy * fwd.y)
+            lat = abs(-dx * fwd.y + dy * fwd.x)
+            if 0.0 < lon < ahead_m and lat < half_w:
+                return o["spec"]["id"]
+        return None
+
+    # retire (challenge loop, 12-05): scenario actors never react to the ego and keep driving their
+    # path after their part; on a lap they ran into later events (a Bpower bus stuck at Bicee) or,
+    # overtaken while stopped, came back and pushed past the ego (G7 lead). An actor with
+    # spec.retire = {span_end_s} is moved off stage when the ego is RETIRE_EGO_PAST_M past its event,
+    # when it is ahead past span_end_s + RETIRE_AHEAD_M, or (lead / bus kinds, once released) when
+    # it has fallen behind the ego.
+    def _retire_reason(self, b, s_ego, snapshot):
+        end = float(b["spec"]["retire"]["span_end_s"])
+        if s_ego > end + RETIRE_EGO_PAST_M:
+            return "ego past the event"
+        if b["kind"] == "pedestrian" or b["actor"] is None or b["state"] == "waiting" or "arm_s" in b and not b.get("armed"):
+            return None
+        st = snapshot.find(b["actor"].id)
+        if st is None:
+            return None
+        loc = st.get_transform().location
+        s_act = self.route.project_global(loc.x, -loc.y)
+        if abs(s_act - s_ego) > 300.0:              # projected onto the other end of the lap
+            return None
+        if s_act > end + RETIRE_AHEAD_M:
+            return "ahead past its event"
+        # retire.behind_m (12-08, SH1): an oncoming car is moved off once that far behind the ego
+        # (JP17 cars ran on down the street past their path end into walkers standing there)
+        if "behind_m" in b["spec"]["retire"] and s_act < s_ego - float(b["spec"]["retire"]["behind_m"]):
+            return "passed the ego"
+        # dock flows (12-06) come from behind the ego by design: never "fell behind"
+        if b["kind"] in ("lead_brake", "dwell", "ttc_go", "ego_t0") and b.get("arm_dock") is None \
+                and s_act < s_ego - RETIRE_BEHIND_M:
+            return "fell behind the ego"
+        return None
+
+    def _retire(self, b, k, why, s_ego, t, frame):
+        b["retired"] = True
+        if b["actor"] is not None:
+            if b["kind"] != "pedestrian":
+                b["actor"].set_simulate_physics(False)
+            b["actor"].set_transform(self.carla.Transform(
+                self.carla.Location(x=-5000.0 - 20.0 * k, y=5000.0, z=200.0)))
+        self.events.append({"event": "retired", "actor": b["spec"]["id"], "why": why, "frame": frame,
+                            "sim_t": t, "ego_s": round(s_ego, 1)})
 
     def _step_none(self, *args):
         pass
@@ -433,7 +698,7 @@ class Director:
         """G set disturbance 2: go at v_o start_after_s after the first tick; at s_brake (lead centre) brake at a fixed
         decel to a stop (speed commanded by set_target_velocity each tick, brake applied), hold
         stop_s, then go again at v_then."""
-        if b["state"] == "waiting" and t - self._t_first >= b["start_after_s"]:
+        if b["state"] == "waiting" and t - b.get("t_armed", self._t_first) >= b["start_after_s"]:
             b["actor"].apply_control(self.carla.VehicleControl(hand_brake=False))
             b["follower"] = Follower(self.carla, b["actor"], b["path"], accel_limit=b["acc"])
             b["state"], b["phase"] = "released", "go"
@@ -470,6 +735,7 @@ class Director:
             if t - b["stop_t"] >= b["stop_s"]:
                 b["phase"] = "go2"
                 b["follower"].v_ref = 0.0
+                b["follower"].accel_limit = b["acc_then"]
                 self.events.append({"event": "lead_go", "frame": frame, "sim_t": t})
             else:
                 b["actor"].set_target_velocity(self.carla.Vector3D(0.0, 0.0, 0.0))
@@ -479,6 +745,11 @@ class Director:
 
     def _step_dwell(self, b, st, t, dt, s_ego, ev, exy, fxy, t0, frame):
         if b["state"] == "waiting":
+            # the clock's lines are unbounded along the road: on a lap (challenge loop, 12-05) the ego
+            # crossed the bus-rear line on the far side of the map at t0. Run it only within
+            # DWELL_GATE_M of the bus along the route (bus scenarios start 90 m before it)
+            if s_ego < b["s_bus"] - DWELL_GATE_M:
+                return
             ev_start = b["clock"].step(t, dt, fxy, ev, t0 is not None, frame)
             if ev_start:
                 ev_start["actor"] = b["spec"]["id"]

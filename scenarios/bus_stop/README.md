@@ -1,6 +1,6 @@
-# 버스 정류장 (bus_stop) — 49개
+# 버스 정류장 (bus_stop) — 46개 (12-07, v2는 49개)
 
-설정: `configs/bus_v33_v2.csv`(12-02: B301 14개 제외, 새 케이스 14개 추가, 12-03 4개 더. v1은 기록용) · 그림: `figs/overview_bus.png`, 시나리오별 `figs/<id>.png`
+설정: `configs/bus_v33_v3.csv`(12-07: v2에서 `<정류장>d` gap 12 s 3개 제외, 사용자 결정 - sampling은 모두 성공해서 가장 덜 어려운 타이밍을 뺌) · `configs/bus_v33_v2.csv`(12-02: B301 14개 제외, 새 케이스 14개 추가, 12-03 4개 더. v1은 기록용) · 그림: `figs/overview_bus.png`, 시나리오별 `figs/<id>.png`
 생성: `harness/build_bus_scenarios.py`(Bpower·B301·Bmat·Bicee), `harness/build_extra_v33.py`(`*c`, `*d`) · overview: `harness/draw_overview_bus.py`
 
 ![overview](figs/overview_bus.png)

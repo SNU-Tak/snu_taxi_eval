@@ -1,0 +1,90 @@
+# J54b: lead emergency stop on the flat J54 stretch (TTC test) (build_plus_v1.py, 2026-12-05). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: J54b
+family: G
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 186.613
+    y: 518.625
+    yaw_deg: -170.13
+  planner_goal:
+    x: 16.142
+    y: 587.636
+    yaw_deg: -179.63
+segment:
+  length_m: 144.3
+  T_max_s: 51.9
+  end_line:
+    x: 65.969
+    y: 585.166
+    yaw_deg: 169.45
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 7
+    lane_id: -1
+  allowed_roads:
+  - 6
+  - 7
+  - 59
+  - 64
+  allowed_junctions:
+  - 54
+  loop_s:
+    start: 647.5
+    end_line: 791.8
+    planner_goal: 841.8
+    loop_length: 1951.7
+  general: true
+parked: parked/J54b.csv
+actors:
+- id: lead1
+  blueprint: vehicle.tesla.model3
+  variants:
+  - D2
+  spawn:
+    x: 170.511
+    y: 517.979
+    yaw_deg: 175.48
+  path: ego route (same lane)
+  bumper_gap_to_ego_m: 12.0
+  release:
+    type: lead_brake
+    start_after_s: 0.5
+  stage:
+    arm_ego_s: 648.5
+  target_speed_mps: 5.0
+  accel_mps2: 1.5
+  brake:
+    at_center_loop_s: 764.2
+    point:
+      x: 91.568
+      y: 575.242
+    decel_mps2: ${decel}
+    stop_s: 1.0
+    then_target_speed_mps: 7.0
+    then_accel_mps2: 3.0
+notes:
+- J54 stretch, loop s 647.5-791.8 (the junction set's J54 segment), grade -0.4 %
+- '12-07 extra (user): TTC test - lead emergency stop on a flat road (4 / 6 / 8 m/s^2), stands 1 s, then 3 m/s^2
+  to 7 m/s; no parked cars; brake point loop s 764.2 (J54_J2 stop point, past the junction); in the official straight
+  set from straight_v33_v5 (user 12-07)'
+check_only: false
+variants:
+- D2
+variant_grid:
+  D2:
+    decel:
+    - 4.0
+    - 6.0
+    - 8.0
+repeats_by_variant:
+  D2: 1
+parked_slots:
+  filled: 0
+  note: no parked cars

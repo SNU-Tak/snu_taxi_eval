@@ -75,6 +75,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--configs", default=os.path.join(CFG, "ped_v33_v2.csv"))
     ap.add_argument("--out", default=os.path.join(SCEN, "figs", "overview_ped.png"))
+    ap.add_argument("--note", default="", help="extra title line (12-07: official count and the excluded configs)")
     a = ap.parse_args()
     cfg = list(csv.DictReader(open(a.configs)))
 
@@ -152,7 +153,8 @@ def main():
     n_p = sum(r["family"] == "P" for r in cfg)
     ax.set_title("Pedestrian scenarios: map v3.3, ego cruise 20 km/h\n"
                  f"{len(cfg)} configs: crosswalk {n_p}, jaywalk {len(cfg) - n_p}; "
-                 "ttc = ego time to the conflict point when the walker reaches the ego lane",
+                 "ttc = ego time to the conflict point when the walker reaches the ego lane"
+                 + (f"\n{a.note}" if a.note else ""),
                  fontsize=11)
     ax.legend(loc="center", bbox_to_anchor=(0.40, 0.50), fontsize=8, framealpha=0.9)
     fig.tight_layout()

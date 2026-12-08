@@ -1,0 +1,2 @@
+config_id,set,order,scenario_id,family,params_json,scenario_sha256,repeats,check_only
+CL2__challenge,challenge,0,CL2,CL,"{""variant"": ""challenge""}",2b0cd31f2bb243c935490c4c50ab06a2a3cf989db290ad4c20300f5a3a7a2ca2,1,False

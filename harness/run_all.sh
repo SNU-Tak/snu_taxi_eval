@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run eval set v2 (5 sets, 205 configs) for one or more arms, one set after another.
+# Run eval set v2 (5 sets, 211 configs; 12-07 final: JP74 -> JP74f, straight v7 = fixed D2 + J54b + old G0c/G4c/G5c D2, bus v3 = <stop>d without gap 12) for one or more arms, one set after another.
 #
 #   harness/run_all.sh OUT_DIR ARMS [run_batch args...]
 #   harness/run_all.sh results/plant_v9_20261210 P9 --record-video
@@ -23,8 +23,8 @@ OUT=$(realpath -m -- "$1"); ARMS=$2; shift 2
 DEADLINE=${DEADLINE:-$(date -d '+3 days' +%Y-%m-%dT%H:%M)}
 SETS=${SETS:-"junction pedestrian junction_pedestrian bus_stop straight"}
 declare -A CFG=([junction]="jct_v33_v7 jct_v33" [pedestrian]="ped_v33_v2 ped_v33"
-                [junction_pedestrian]="jp_v33_v1 jp_v33" [bus_stop]="bus_v33_v2 bus_v33"
-                [straight]="straight_v33_v3 straight_v33")
+                [junction_pedestrian]="jp_v33_v2 jp_v33" [bus_stop]="bus_v33_v3 bus_v33"
+                [straight]="straight_v33_v7 straight_v33")
 cd "$REPO"
 mkdir -p "$OUT"
 for s in $SETS; do

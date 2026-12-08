@@ -32,7 +32,9 @@ def main():
     a = ap.parse_args()
     cfg = list(csv.DictReader(open(a.configs)))
     fig, ax, geo, extent = oc.base_map()
-    for sid, (color, (dx, dy)) in STYLE.items():
+    sids = list(dict.fromkeys(r["scenario_id"] for r in cfg))           # JP17, JP74 (v1) or JP74f (v2, 12-07)
+    for sid in sids:
+        color, (dx, dy) = STYLE[sid.rstrip("f")]
         sc = yaml.safe_load(open(os.path.join(SCEN, f"{sid}.yaml")))
         seg = sc["segment"]["loop_s"]
         oc.segment(ax, geo, seg["start"], seg["end_line"], color)
@@ -53,6 +55,9 @@ def main():
                 "last car passes " + "/".join(f"{g:g}" for g in gaps) + " s before the ego\n"
                 "-> pedestrian time-to-ego ~ gap - 5.1 s; "
                 f"{len(rows)} configs")
+        if sid.endswith("f"):
+            text += ("\n(JP74f: walker waits 1.5 m further back and also waits\n"
+                     "until the ego is gap - 5.1 s away; replaces JP74)")
         oc.label(ax, text, (cp["x"], cp["y"]), (cp["x"] + dx, cp["y"] + dy), color)
     ax.plot([], [], "s", color="#999999", mec="k", label="oncoming car start")
     ax.plot([], [], "*", color="#999999", mec="k", ms=12, label="pedestrian / ego conflict point")
