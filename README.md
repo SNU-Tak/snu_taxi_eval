@@ -1,15 +1,19 @@
 # snu_taxi_eval — SNU 택시 최종 검증 시나리오
 
 서울대 공대 윗길 맵(CARLA 0.9.16, 맵 v3.3)에서 로컬 플래너(sampling, PlanT)를 같은 조건으로 돌리는 폐루프 검증 세트와
-실행 도구입니다. 시나리오는 5종류, 205개 설정입니다(세트 v2, 12-03 확정). 세트가 만들어진 과정은 아래 "세트 이력"에 있습니다.
+실행 도구입니다. 시나리오는 5종류, **211개** 설정입니다(공식 207 = 211 − LOOP − EXCLUDED 3). 세트 v2 205개(12-03 확정)에서 12-07 최종본으로 바뀐 점:
+- JP74 → JP74f(`harness/build_final_sets.py`)
+- 직선 v7(`harness/build_d2_fixed.py`): 앞차 급정거(D2)를 앞차가 ego에 맞춰 출발하도록 고친 G0cf·G4cf·G5cf(주차 없음, 2·4 m/s²)·G8f·G8cf(2 m/s²), J54 평지 앞차 비상 정지 J54b 4·6·8(`harness/build_j54_brake.py`), G0c·G4c·G5c·G6·G6c D2는 이전 그대로(앞차가 멀리서 섬), G7 D2와 G0/G4/G5 주차 D2·G8 4 m/s²는 제외
+- 버스 v3: 정류장 출발 `<정류장>d`에서 가장 쉬운 버스 간격 12 s를 빼서 9 → 6
+- P07g를 EXCLUDED로(보행자가 ego 옆으로 들어옴, 두 planner 공통) 세트가 만들어진 과정은 아래 "세트 이력"에 있습니다.
 
 | 종류 | 폴더 | 설정 파일 | 개수 | 내용 |
 |---|---|---|---|---|
 | 교차로 | [scenarios/junction](scenarios/junction) | `configs/jct_v33_v7.csv` | 36 | J17·J54(합류), J67·J74(좌회전, 교차): 통과 / 측면 차량 dt·속도 / 선행차 정지 |
 | 횡단보도·무단횡단 | [scenarios/pedestrian](scenarios/pedestrian) | `configs/ped_v33_v2.csv` | 85 | 횡단보도 6곳 + 무단횡단 1곳, 걷기·뛰기·멈칫·중간 정지·대기·3명 동시 |
-| 교차로 횡단보도 | [scenarios/junction_pedestrian](scenarios/junction_pedestrian) | `configs/jp_v33_v1.csv` | 6 | 대향차 3대가 지나간 뒤 기다리던 보행자가 건넘 |
-| 버스 정류장 | [scenarios/bus_stop](scenarios/bus_stop) | `configs/bus_v33_v2.csv` | 49 | 정류장 3곳: 베이 정차 / 차선 정차 / 대향차(주차 있음·없음) / 버스 출발 / 갓길 주차 / ego 정류장 출발 |
-| 직선·경사 | [scenarios/straight](scenarios/straight) | `configs/straight_v33_v3.csv` | 29 | 6구간(−25 % ~ +19 %) + 한 바퀴: 중앙선 침범 / 급정거 / 정지 선행차 |
+| 교차로 횡단보도 | [scenarios/junction_pedestrian](scenarios/junction_pedestrian) | `configs/jp_v33_v2.csv` | 6 | 대향차 3대가 지나간 뒤 기다리던 보행자가 건넘(12-07: JP74 → JP74f) |
+| 버스 정류장 | [scenarios/bus_stop](scenarios/bus_stop) | `configs/bus_v33_v3.csv` | 46 | 정류장 3곳: 베이 정차 / 차선 정차 / 대향차(주차 있음·없음) / 버스 출발 / 갓길 주차 / ego 정류장 출발(gap 5·8 s) |
+| 직선·경사 | [scenarios/straight](scenarios/straight) | `configs/straight_v33_v7.csv` | 38 | 6구간(−25 % ~ +19 %) + 한 바퀴: 중앙선 침범 / 앞차 급정거(고친 D2 8, J54b 3, 이전 구성 10) / 정지 선행차 |
 
 종류마다 폴더에 README와 전체 지도 overview(`figs/overview_*.png`), 시나리오별 배치도(`figs/<id>.png`)가 있습니다.
 
@@ -27,7 +31,8 @@
 |---|---|---|---|---|
 | design doc 1차 (11-20) | 일반 주행 직선 구간 G2·G6: base, D1 대향차 침범, D2 앞차 급제동, D3 정지차 (6개, 이 레포 이전의 하네스) | `1d45fe5` 첫 버전 | 6/6 | 직선만 봄. 교차로·정류장·보행자 장면을 더하기로 함 |
 | 세트 v1 (12-01) | 211개: 교차로 40, 보행자 78, 교차로 횡단보도 6, 버스 45(정류장 4곳), 직선 42(D4 5 km/h 앞차 포함) | `1be794e`, `d445d8c` | 197/211, 영상 검토 후 공식 173/178 | 아래 v2 변경의 근거 |
-| **세트 v2 (12-03, 최종)** | 205개(이 README) | PR #1 `a8a173f`, PR #2 `d09c0b4` | **공식 200/202** | 아래 |
+| 세트 v2 (12-03) | 205개 | PR #1 `a8a173f`, PR #2 `d09c0b4` | 공식 200/202 | 아래 |
+| **최종 세트 (12-07)** | 211개(이 README, 공식 207) | `d09c0b4` | **공식 206/207 (99.5 %)**, PlanT(arm `PF`) 192/205 (93.7 %, SIM_ERROR 2 제외) | 맨 위 목록. 박스 접촉은 영상 검토 라벨 기준 |
 
 v1 → v2 (영상 검토, 12-02):
 - 뺀 것:
@@ -48,7 +53,8 @@ v1 → v2 (영상 검토, 12-02):
 
 ### 번외(+) 세트 (12-05)
 
-- 공식 v2(205개)와 따로 보고하는 15개입니다. PlanT PPO 학습·평가 때 없던 경우라 v2 통계에 섞지 않습니다.
+- **12-07: 15개 모두 공식 세트에 합쳤습니다**(`configs/jp_v33_v2.csv`, `configs/straight_v33_v4.csv`, `harness/run_all.sh`가 사용). 아래는 기록용입니다.
+- 공식 v2(205개)와 따로 보고하던 15개입니다. PlanT PPO 학습·평가 때 없던 경우라 v2 통계에 섞지 않습니다.
 - 생성: `harness/build_plus_v1.py`
 - 결과(sampling `d09c0b4`): `reference/plus_v1_A0v2_20261205.csv`, 15/15 SUCCESS
 

@@ -1,0 +1,9 @@
+config_id,set,order,scenario_id,family,params_json,scenario_sha256,repeats,check_only
+G0cf__D2__decel=2,d2_fixed,56,G0cf,G,"{""decel"": 2.0, ""variant"": ""D2""}",8141c7b37be9b5e55930f7e577814401eace01d9e578bcf66fc46d4ce98d7ef5,1,False
+G0cf__D2__decel=4,d2_fixed,57,G0cf,G,"{""decel"": 4.0, ""variant"": ""D2""}",8141c7b37be9b5e55930f7e577814401eace01d9e578bcf66fc46d4ce98d7ef5,1,False
+G4cf__D2__decel=2,d2_fixed,58,G4cf,G,"{""decel"": 2.0, ""variant"": ""D2""}",53ea726cccb650182a329ed2ab3bc4b6c5bd45dfbaf96b2c09dca0a2763b0c3a,1,False
+G4cf__D2__decel=4,d2_fixed,59,G4cf,G,"{""decel"": 4.0, ""variant"": ""D2""}",53ea726cccb650182a329ed2ab3bc4b6c5bd45dfbaf96b2c09dca0a2763b0c3a,1,False
+G5cf__D2__decel=2,d2_fixed,60,G5cf,G,"{""decel"": 2.0, ""variant"": ""D2""}",f65811244300d560f05aa241c30261a555e54db3ccfdac70eab4f22b3e5e11ef,1,False
+G5cf__D2__decel=4,d2_fixed,61,G5cf,G,"{""decel"": 4.0, ""variant"": ""D2""}",f65811244300d560f05aa241c30261a555e54db3ccfdac70eab4f22b3e5e11ef,1,False
+G8f__D2__decel=2,d2_fixed,62,G8f,G,"{""decel"": 2.0, ""variant"": ""D2""}",29fa0e71c125b4536b0e781f162b89e819fde10222ce6a35d78755e37c4bd7c9,1,False
+G8cf__D2__decel=2,d2_fixed,63,G8cf,G,"{""decel"": 2.0, ""variant"": ""D2""}",7d05a2a1f6664b49ccdb98cd140de47e3ca23e767ab8ba426d78904926d4dc4c,1,False

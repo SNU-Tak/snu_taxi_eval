@@ -1,0 +1,25 @@
+# G8 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1 seed 7
+x,y,yaw_deg,lane_id,blueprint
+-112.684,-144.472,-28.5,road1_sec0_lane-3,vehicle.audi.a2
+-94.071,-152.829,-16.58,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+-87.564,-154.627,-13.61,road1_sec0_lane-3,vehicle.toyota.prius
+-81.255,-156.155,-13.69,road1_sec0_lane-3,vehicle.tesla.model3
+-74.938,-157.686,-13.65,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+-68.621,-159.217,-13.6,road1_sec0_lane-3,vehicle.tesla.model3
+-62.303,-160.748,-13.6,road1_sec0_lane-3,vehicle.mercedes.coupe_2020
+-56.001,-162.278,-13.83,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+-49.724,-163.855,-14.18,road1_sec0_lane-3,vehicle.tesla.model3
+-43.421,-165.446,-14.18,road1_sec0_lane-3,vehicle.audi.a2
+-37.124,-167.036,-14.22,road1_sec0_lane-3,vehicle.tesla.model3
+-30.815,-168.629,-14.18,road1_sec0_lane-3,vehicle.tesla.model3
+-24.472,-170.22,-13.67,road1_sec0_lane-3,vehicle.toyota.prius
+-11.381,-173.034,-8.9,road1_sec0_lane-3,vehicle.tesla.model3
+-4.96,-174.043,-8.95,road1_sec0_lane-3,vehicle.toyota.prius
+1.512,-175.059,-8.34,road1_sec0_lane-3,vehicle.audi.a2
+8.82,-175.215,1.63,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+15.318,-175.029,1.62,road1_sec0_lane-3,vehicle.tesla.model3
+21.833,-174.843,1.76,road1_sec0_lane-3,vehicle.audi.a2
+28.882,-173.991,9.13,road1_sec0_lane-3,vehicle.tesla.model3
+42.295,-171.457,17.24,road1_sec0_lane-3,vehicle.nissan.patrol_2021
+48.503,-169.541,17.13,road1_sec0_lane-3,vehicle.mercedes.coupe_2020
+55.386,-166.859,28.09,road1_sec0_lane-3,vehicle.tesla.model3

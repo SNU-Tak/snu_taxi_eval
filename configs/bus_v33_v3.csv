@@ -1,0 +1,47 @@
+config_id,set,order,scenario_id,family,params_json,scenario_sha256
+"Bmat__variant=B,dwell_s=22",bus_v33,1,Bmat,B,"{""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""B""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bicee__variant=A,p=0,shoulder=sparse_gap",bus_v33,2,Bicee,B,"{""p"": 0.0, ""shoulder"": ""sparse_gap"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bmat__variant=Aopp,p=1",bus_v33,3,Bmat,B,"{""p"": 1.0, ""t_extra"": 0.0, ""variant"": ""Aopp""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bmat__variant=D,ttc=3",bus_v33,7,Bmat,B,"{""t_extra"": 0.0, ""ttc"": 3.0, ""variant"": ""D""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bpower__variant=Bonc,dwell_s=22,dt=-6",bus_v33,8,Bpower,B,"{""dt"": -6.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",5c91476f72c333a3f4aae914628793ed1baf56e979db352ab06a2aa96dd02818
+"Bicee__variant=A,p=0,shoulder=dense_abreast",bus_v33,9,Bicee,B,"{""p"": 0.0, ""shoulder"": ""dense_abreast"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bicee__variant=A,p=1,shoulder=dense_abreast",bus_v33,10,Bicee,B,"{""p"": 1.0, ""shoulder"": ""dense_abreast"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bicee__variant=D,ttc=3",bus_v33,12,Bicee,B,"{""t_extra"": 0.0, ""ttc"": 3.0, ""variant"": ""D""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bpower__variant=A,p=1",bus_v33,13,Bpower,B,"{""p"": 1.0, ""t_extra"": 0.0, ""variant"": ""A""}",5c91476f72c333a3f4aae914628793ed1baf56e979db352ab06a2aa96dd02818
+"Bicee__variant=A,p=0,shoulder=none",bus_v33,14,Bicee,B,"{""p"": 0.0, ""shoulder"": ""none"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bicee__variant=Bonc,dwell_s=22,dt=-3",bus_v33,15,Bicee,B,"{""dt"": -3.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bicee__variant=D,ttc=5",bus_v33,16,Bicee,B,"{""t_extra"": 0.0, ""ttc"": 5.0, ""variant"": ""D""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bmat__variant=D,ttc=5",bus_v33,17,Bmat,B,"{""t_extra"": 0.0, ""ttc"": 5.0, ""variant"": ""D""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bicee__variant=A,p=0,shoulder=dense_gap",bus_v33,18,Bicee,B,"{""p"": 0.0, ""shoulder"": ""dense_gap"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bmat__variant=Bonc,dwell_s=22,dt=-6",bus_v33,19,Bmat,B,"{""dt"": -6.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bicee__variant=A,p=1,shoulder=none",bus_v33,20,Bicee,B,"{""p"": 1.0, ""shoulder"": ""none"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bicee__variant=A,p=1,shoulder=sparse_gap",bus_v33,21,Bicee,B,"{""p"": 1.0, ""shoulder"": ""sparse_gap"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bmat__variant=Bonc,dwell_s=22,dt=-3",bus_v33,22,Bmat,B,"{""dt"": -3.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bpower__variant=B,dwell_s=22",bus_v33,25,Bpower,B,"{""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""B""}",5c91476f72c333a3f4aae914628793ed1baf56e979db352ab06a2aa96dd02818
+"Bicee__variant=C,dwell_s=22,shoulder=dense_abreast",bus_v33,26,Bicee,B,"{""dwell_s"": 22.0, ""shoulder"": ""dense_abreast"", ""t_extra"": 22.0, ""variant"": ""C""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bmat__variant=Aopp,p=0",bus_v33,28,Bmat,B,"{""p"": 0.0, ""t_extra"": 0.0, ""variant"": ""Aopp""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bmat__variant=Copp,dwell_s=22",bus_v33,30,Bmat,B,"{""dwell_s"": 22.0, ""t_extra"": 22.0, ""variant"": ""Copp""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bicee__variant=Bonc,dwell_s=22,dt=-6",bus_v33,31,Bicee,B,"{""dt"": -6.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bpower__variant=D,ttc=5",bus_v33,33,Bpower,B,"{""t_extra"": 0.0, ""ttc"": 5.0, ""variant"": ""D""}",5c91476f72c333a3f4aae914628793ed1baf56e979db352ab06a2aa96dd02818
+"Bpower__variant=A,p=0",bus_v33,35,Bpower,B,"{""p"": 0.0, ""t_extra"": 0.0, ""variant"": ""A""}",5c91476f72c333a3f4aae914628793ed1baf56e979db352ab06a2aa96dd02818
+"Bicee__variant=B,dwell_s=22",bus_v33,36,Bicee,B,"{""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""B""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bpower__variant=D,ttc=3",bus_v33,38,Bpower,B,"{""t_extra"": 0.0, ""ttc"": 3.0, ""variant"": ""D""}",5c91476f72c333a3f4aae914628793ed1baf56e979db352ab06a2aa96dd02818
+"Bmat__variant=A,p=1",bus_v33,40,Bmat,B,"{""p"": 1.0, ""t_extra"": 0.0, ""variant"": ""A""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bmat__variant=A,p=0",bus_v33,41,Bmat,B,"{""p"": 0.0, ""t_extra"": 0.0, ""variant"": ""A""}",79f2cc43b08c3eb32b436e18a72f41b5a0b088e619c75162f2aa2023827dbd21
+"Bpower__variant=Bonc,dwell_s=22,dt=-3",bus_v33,42,Bpower,B,"{""dt"": -3.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",5c91476f72c333a3f4aae914628793ed1baf56e979db352ab06a2aa96dd02818
+"Bicee__variant=A,p=1,shoulder=dense_gap",bus_v33,43,Bicee,B,"{""p"": 1.0, ""shoulder"": ""dense_gap"", ""t_extra"": 0.0, ""variant"": ""A""}",ace762b039a62932aba5dd4e965a701ee25e176e7ef606ae05f0ac8fc179a1c4
+"Bpowerc__variant=Bonc,dwell_s=22,dt=-4.5",bus_v33,44,Bpowerc,B,"{""dt"": -4.5, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",92be46b471d2f6be537090c5028680d39602d62200df8fe9bb3c742b773be5f8
+"Biceec__variant=Bonc,dwell_s=22,dt=-3",bus_v33,46,Biceec,B,"{""dt"": -3.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",9b5b985fa59140af54f6f23f50efbb61bc04cb70ce8f8961b39f010ec83f1f17
+"Bmatd__variant=gap8,gap_s=8,lead_mode=go",bus_v33,47,Bmatd,B,"{""gap_s"": 8.0, ""lead_mode"": ""go"", ""t_extra"": 15.0, ""variant"": ""gap8""}",b71fb02883882be2f4d0d993a1c7b4523bf7f989efc924c2d59ed67f06e61fbe
+"Bpowerd__variant=gap8,gap_s=8,lead_mode=go",bus_v33,48,Bpowerd,B,"{""gap_s"": 8.0, ""lead_mode"": ""go"", ""t_extra"": 15.0, ""variant"": ""gap8""}",446b76c390d0e87dff8b00f4ca94dbe33a87cebec9da929648b9149cc6dbe4af
+"Biceec__variant=Bonc,dwell_s=22,dt=-4.5",bus_v33,49,Biceec,B,"{""dt"": -4.5, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",9b5b985fa59140af54f6f23f50efbb61bc04cb70ce8f8961b39f010ec83f1f17
+"Biceed__variant=gap8,gap_s=8,lead_mode=go",bus_v33,50,Biceed,B,"{""gap_s"": 8.0, ""lead_mode"": ""go"", ""t_extra"": 15.0, ""variant"": ""gap8""}",d77e01674019ccdef5cbb61c892fbf94819a2cd714075fe4033d404951d9768c
+"Bmatc__variant=Bonc,dwell_s=22,dt=-4.5",bus_v33,51,Bmatc,B,"{""dt"": -4.5, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",73c5efd04af60b4aa615782cafb2561d20566f1d8abc06e60b7cbe10eb106689
+"Biceed__variant=gap5,gap_s=5,lead_mode=go",bus_v33,52,Biceed,B,"{""gap_s"": 5.0, ""lead_mode"": ""go"", ""t_extra"": 15.0, ""variant"": ""gap5""}",d77e01674019ccdef5cbb61c892fbf94819a2cd714075fe4033d404951d9768c
+"Bmatd__variant=gap5,gap_s=5,lead_mode=go",bus_v33,54,Bmatd,B,"{""gap_s"": 5.0, ""lead_mode"": ""go"", ""t_extra"": 15.0, ""variant"": ""gap5""}",b71fb02883882be2f4d0d993a1c7b4523bf7f989efc924c2d59ed67f06e61fbe
+"Bmatc__variant=Bonc,dwell_s=22,dt=-3",bus_v33,55,Bmatc,B,"{""dt"": -3.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",73c5efd04af60b4aa615782cafb2561d20566f1d8abc06e60b7cbe10eb106689
+"Biceec__variant=Bonc,dwell_s=22,dt=-6",bus_v33,56,Biceec,B,"{""dt"": -6.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",9b5b985fa59140af54f6f23f50efbb61bc04cb70ce8f8961b39f010ec83f1f17
+"Bpowerc__variant=Bonc,dwell_s=22,dt=-6",bus_v33,57,Bpowerc,B,"{""dt"": -6.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",92be46b471d2f6be537090c5028680d39602d62200df8fe9bb3c742b773be5f8
+"Bpowerc__variant=Bonc,dwell_s=22,dt=-3",bus_v33,59,Bpowerc,B,"{""dt"": -3.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",92be46b471d2f6be537090c5028680d39602d62200df8fe9bb3c742b773be5f8
+"Bpowerd__variant=gap5,gap_s=5,lead_mode=go",bus_v33,60,Bpowerd,B,"{""gap_s"": 5.0, ""lead_mode"": ""go"", ""t_extra"": 15.0, ""variant"": ""gap5""}",446b76c390d0e87dff8b00f4ca94dbe33a87cebec9da929648b9149cc6dbe4af
+"Bmatc__variant=Bonc,dwell_s=22,dt=-6",bus_v33,61,Bmatc,B,"{""dt"": -6.0, ""dwell_s"": 22.0, ""t_extra"": 0.0, ""variant"": ""Bonc""}",73c5efd04af60b4aa615782cafb2561d20566f1d8abc06e60b7cbe10eb106689

@@ -37,3 +37,9 @@ arms:
   P9:
     checkpoint_path: src/SNU_Tak/runs/CHANGE_ME/last.pt
     args: {planner: rl, rl_checkpoint: runs/CHANGE_ME/last.pt}
+  # Final PlanT policy of the report (SNU_Tak_RL main, git LFS; sha256 26d2fb76...f716b6). Results of the
+  # final set: results/final_sim_v13h_20261207 etc. Rear TTC filter (not in the submitted numbers): run with
+  # PLANTSIM_REAR_GUARD=1 in the environment.
+  PF:
+    checkpoint_path: src/SNU_Tak/checkpoints/sim_v13h/sim_v13h_rl_00300.pt
+    args: {planner: rl, rl_checkpoint: checkpoints/sim_v13h/sim_v13h_rl_00300.pt}

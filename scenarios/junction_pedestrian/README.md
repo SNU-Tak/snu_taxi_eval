@@ -1,6 +1,6 @@
 # 교차로 횡단보도: 대향 차량 행렬 + 기다리던 보행자 (junction_pedestrian) — 6개
 
-설정: `configs/jp_v33_v1.csv` · 그림: `figs/overview_jp.png`, 시나리오별 `figs/<id>.png`
+설정: `configs/jp_v33_v2.csv`(12-07: JP74 3개를 JP74f로 교체) · `configs/jp_v33_v1.csv`(기록용) · 그림: `figs/overview_jp.png`, 시나리오별 `figs/<id>.png`
 생성: `harness/build_jp_scenarios.py` · overview: `harness/draw_overview_jp.py`
 
 ![overview](figs/overview_jp.png)

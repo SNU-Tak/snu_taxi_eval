@@ -1,0 +1,88 @@
+# G8f: D2 with the lead behind-synchronised to the ego (12-07) (build_plus_v1.py, 2026-12-05). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: G8f
+family: G
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: -119.87
+    y: -135.683
+    yaw_deg: -41.58
+  planner_goal:
+    x: 96.288
+    y: -124.647
+    yaw_deg: 56.58
+segment:
+  length_m: 190.0
+  T_max_s: 68.4
+  end_line:
+    x: 61.426
+    y: -159.847
+    yaw_deg: 32.43
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 1
+    lane_id: -2
+  allowed_roads:
+  - 1
+  allowed_junctions: []
+  loop_s:
+    start: 1650.0
+    end_line: 1840.0
+    planner_goal: 1890.0
+    loop_length: 1951.7
+  general: true
+parked: parked/G8f.csv
+actors:
+- id: lead1
+  blueprint: vehicle.tesla.model3
+  variants:
+  - D2
+  spawn:
+    x: -106.356
+    y: -144.5
+    yaw_deg: -28.55
+  path: ego route (same lane)
+  bumper_gap_to_ego_m: 12.0
+  release:
+    type: lead_brake
+    start_after_s: 0.5
+  target_speed_mps: 5.0
+  accel_mps2: 1.5
+  brake:
+    at_center_loop_s: 1745.0
+    point:
+      x: -30.64
+      y: -165.579
+    decel_mps2: ${decel}
+    stop_s: 3.0
+    then_target_speed_mps: 6.0
+  stage:
+    arm_ego_s: 1651.0
+notes:
+- general-driving segment G8, loop s 1650-1840 (STEP1_SEGMENTS.md)
+- 'D3: lead stops at the segment middle and stays 120 s; D4: lead at 1.39 m/s (5 km/h); both need an overtake'
+- '12-07 fixed D2 (user): the lead starts when the ego has moved 1 m (stage.arm_ego_s) and drives at 5 m/s, so the
+  ego follows at its own gap when the lead brakes (the G8 lead was 31-39 m / 18-26 m (G8) ahead at the brake); decel
+  2 m/s^2'
+check_only: false
+variants:
+- D2
+variant_grid:
+  D2:
+    decel:
+    - 2.0
+repeats_by_variant:
+  D2: 1
+parked_slots:
+  slots_in_segment: 28
+  usable: 26
+  filled: 23
+  excluded:
+    ego / actor clearance: 1
+    4 m from another vehicle: 1

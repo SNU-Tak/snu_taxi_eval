@@ -1,0 +1,45 @@
+config_id,set,order,scenario_id,family,params_json,scenario_sha256,repeats,check_only
+G6__base,straight_v33,0,G6,G,"{""variant"": ""base""}",b4140cffa350d4464e7af8e7d93401878ee7dbe0994409841b1b9a7837e7551b,1,False
+G7__base,straight_v33,1,G7,G,"{""variant"": ""base""}",ca9c71f63dcb7e6366a746a0dea65f3709364ae9458209da6ee76f8fbde6ec98,1,False
+G0__D2__decel=4,straight_v33,3,G0,G,"{""decel"": 4.0, ""variant"": ""D2""}",437dc1298d57dc78820048390ef75fac908920cc425ad1465962f96e250fbf46,1,False
+G4__base,straight_v33,4,G4,G,"{""variant"": ""base""}",d5af99b941fb507a61c1355c11f9a5fb5c8d0eb5909f56eba59681174b132c97,1,False
+G4__D2__decel=2,straight_v33,5,G4,G,"{""decel"": 2.0, ""variant"": ""D2""}",d5af99b941fb507a61c1355c11f9a5fb5c8d0eb5909f56eba59681174b132c97,1,False
+G0__D1__invade_m=0.3,straight_v33,9,G0,G,"{""invade_m"": 0.3, ""variant"": ""D1""}",437dc1298d57dc78820048390ef75fac908920cc425ad1465962f96e250fbf46,1,False
+G7__D2__decel=4,straight_v33,10,G7,G,"{""decel"": 4.0, ""variant"": ""D2""}",ca9c71f63dcb7e6366a746a0dea65f3709364ae9458209da6ee76f8fbde6ec98,1,False
+G6__D3,straight_v33,13,G6,G,"{""variant"": ""D3""}",b4140cffa350d4464e7af8e7d93401878ee7dbe0994409841b1b9a7837e7551b,1,False
+G4__D1__invade_m=0.3,straight_v33,14,G4,G,"{""invade_m"": 0.3, ""variant"": ""D1""}",d5af99b941fb507a61c1355c11f9a5fb5c8d0eb5909f56eba59681174b132c97,1,False
+G8__D2__decel=4,straight_v33,16,G8,G,"{""decel"": 4.0, ""variant"": ""D2""}",99027220a4016dc8eb0cd3452f54fad988597f98112cf52aea03fc9b770af140,1,False
+G7__D2__decel=2,straight_v33,17,G7,G,"{""decel"": 2.0, ""variant"": ""D2""}",ca9c71f63dcb7e6366a746a0dea65f3709364ae9458209da6ee76f8fbde6ec98,1,False
+G5__D3,straight_v33,18,G5,G,"{""variant"": ""D3""}",c51fa72f8a458103206da03f0b68fecfde37666bbe5593ddd4fc92a0fd05f3a6,1,False
+G4__D1__invade_m=0.5,straight_v33,19,G4,G,"{""invade_m"": 0.5, ""variant"": ""D1""}",d5af99b941fb507a61c1355c11f9a5fb5c8d0eb5909f56eba59681174b132c97,1,False
+G4__D2__decel=4,straight_v33,20,G4,G,"{""decel"": 4.0, ""variant"": ""D2""}",d5af99b941fb507a61c1355c11f9a5fb5c8d0eb5909f56eba59681174b132c97,1,False
+G0__D1__invade_m=0.5,straight_v33,21,G0,G,"{""invade_m"": 0.5, ""variant"": ""D1""}",437dc1298d57dc78820048390ef75fac908920cc425ad1465962f96e250fbf46,1,False
+LOOP__base,straight_v33,22,LOOP,G,"{""variant"": ""base""}",2b4bc41665db4c0cc72618068b4b86b67655ab1ace950d3686db97133893f639,1,False
+G6__D2__decel=2,straight_v33,24,G6,G,"{""decel"": 2.0, ""variant"": ""D2""}",b4140cffa350d4464e7af8e7d93401878ee7dbe0994409841b1b9a7837e7551b,1,False
+G7__D3,straight_v33,25,G7,G,"{""variant"": ""D3""}",ca9c71f63dcb7e6366a746a0dea65f3709364ae9458209da6ee76f8fbde6ec98,1,False
+G5__D2__decel=4,straight_v33,28,G5,G,"{""decel"": 4.0, ""variant"": ""D2""}",c51fa72f8a458103206da03f0b68fecfde37666bbe5593ddd4fc92a0fd05f3a6,1,False
+G6__D2__decel=4,straight_v33,29,G6,G,"{""decel"": 4.0, ""variant"": ""D2""}",b4140cffa350d4464e7af8e7d93401878ee7dbe0994409841b1b9a7837e7551b,1,False
+G8__D3,straight_v33,30,G8,G,"{""variant"": ""D3""}",99027220a4016dc8eb0cd3452f54fad988597f98112cf52aea03fc9b770af140,1,False
+G0__base,straight_v33,32,G0,G,"{""variant"": ""base""}",437dc1298d57dc78820048390ef75fac908920cc425ad1465962f96e250fbf46,1,False
+G8__base,straight_v33,33,G8,G,"{""variant"": ""base""}",99027220a4016dc8eb0cd3452f54fad988597f98112cf52aea03fc9b770af140,1,False
+G0__D3,straight_v33,35,G0,G,"{""variant"": ""D3""}",437dc1298d57dc78820048390ef75fac908920cc425ad1465962f96e250fbf46,1,False
+G4__D3,straight_v33,36,G4,G,"{""variant"": ""D3""}",d5af99b941fb507a61c1355c11f9a5fb5c8d0eb5909f56eba59681174b132c97,1,False
+G5__D2__decel=2,straight_v33,37,G5,G,"{""decel"": 2.0, ""variant"": ""D2""}",c51fa72f8a458103206da03f0b68fecfde37666bbe5593ddd4fc92a0fd05f3a6,1,False
+G5__base,straight_v33,38,G5,G,"{""variant"": ""base""}",c51fa72f8a458103206da03f0b68fecfde37666bbe5593ddd4fc92a0fd05f3a6,1,False
+G0__D2__decel=2,straight_v33,39,G0,G,"{""decel"": 2.0, ""variant"": ""D2""}",437dc1298d57dc78820048390ef75fac908920cc425ad1465962f96e250fbf46,1,False
+G8__D2__decel=2,straight_v33,40,G8,G,"{""decel"": 2.0, ""variant"": ""D2""}",99027220a4016dc8eb0cd3452f54fad988597f98112cf52aea03fc9b770af140,1,False
+G0c__D2__decel=2,straight_v33,41,G0c,G,"{""decel"": 2.0, ""variant"": ""D2""}",21b78b57c399c1a60acff330d760b514e03457a3fa034eca15afbe94ed2085e6,1,False
+G0c__D2__decel=4,straight_v33,42,G0c,G,"{""decel"": 4.0, ""variant"": ""D2""}",21b78b57c399c1a60acff330d760b514e03457a3fa034eca15afbe94ed2085e6,1,False
+G4c__D2__decel=2,straight_v33,43,G4c,G,"{""decel"": 2.0, ""variant"": ""D2""}",7585223058a64f2d9f438553a77a27e0c45f48755e41625d57ea4e8ee57b611c,1,False
+G4c__D2__decel=4,straight_v33,44,G4c,G,"{""decel"": 4.0, ""variant"": ""D2""}",7585223058a64f2d9f438553a77a27e0c45f48755e41625d57ea4e8ee57b611c,1,False
+G5c__D2__decel=2,straight_v33,45,G5c,G,"{""decel"": 2.0, ""variant"": ""D2""}",9b356890c2420281c3001b511f30448a1668ce951942a0e368404b8d8edb6bb0,1,False
+G5c__D2__decel=4,straight_v33,46,G5c,G,"{""decel"": 4.0, ""variant"": ""D2""}",9b356890c2420281c3001b511f30448a1668ce951942a0e368404b8d8edb6bb0,1,False
+G6c__D2__decel=2,straight_v33,47,G6c,G,"{""decel"": 2.0, ""variant"": ""D2""}",5108800a33c2191da2d44be2035f45b69a9c8bd1f7262730c5dbb448b09c3a0a,1,False
+G6c__D2__decel=4,straight_v33,48,G6c,G,"{""decel"": 4.0, ""variant"": ""D2""}",5108800a33c2191da2d44be2035f45b69a9c8bd1f7262730c5dbb448b09c3a0a,1,False
+G7c__D2__decel=2,straight_v33,49,G7c,G,"{""decel"": 2.0, ""variant"": ""D2""}",a09ca57ea4b84aa3ca67a570b80f6135a5a932edda34f22f1ba1dd272a22cf9c,1,False
+G7c__D2__decel=4,straight_v33,50,G7c,G,"{""decel"": 4.0, ""variant"": ""D2""}",a09ca57ea4b84aa3ca67a570b80f6135a5a932edda34f22f1ba1dd272a22cf9c,1,False
+G8c__D2__decel=2,straight_v33,51,G8c,G,"{""decel"": 2.0, ""variant"": ""D2""}",2ff49d923e24bd5bca14de21406406c9d8f603d0cf495d1984b1db3bb9464eaf,1,False
+G8c__D2__decel=4,straight_v33,52,G8c,G,"{""decel"": 4.0, ""variant"": ""D2""}",2ff49d923e24bd5bca14de21406406c9d8f603d0cf495d1984b1db3bb9464eaf,1,False
+J54b__D2__decel=4,straight_v33,53,J54b,G,"{""decel"": 4.0, ""variant"": ""D2""}",7652c7ed4438d84d39ed5d826c5e24feb5211036d877098c6f4fff7a32799d3a,1,False
+J54b__D2__decel=6,straight_v33,54,J54b,G,"{""decel"": 6.0, ""variant"": ""D2""}",7652c7ed4438d84d39ed5d826c5e24feb5211036d877098c6f4fff7a32799d3a,1,False
+J54b__D2__decel=8,straight_v33,55,J54b,G,"{""decel"": 8.0, ""variant"": ""D2""}",7652c7ed4438d84d39ed5d826c5e24feb5211036d877098c6f4fff7a32799d3a,1,False
