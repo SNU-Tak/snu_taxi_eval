@@ -1,4 +1,4 @@
-# Per-arm launch arguments (planner choice and checkpoint only; PROTOCOL section 2).
+# Per-arm launch arguments (planner choice and checkpoint only; README "플래너 연동").
 # checkpoint_path: relative to the workspace root (term_project), checked before a run
 arms:
   # A0 (legacy C++ planner snu_taxi_baseline_planner) removed 2026-11-22; its results stay in

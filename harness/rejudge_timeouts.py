@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Overnight TIMEOUT episodes under the G judging (PROTOCOL 5.2), from the traces only (no re-run).
+"""Overnight TIMEOUT episodes under the general-mode judging (STALL / TIMEOUT_CAP, README "판정"), from the traces only (no re-run).
 
   rejudge_timeouts.py AUDIT_CSV OUT_MD
 AUDIT_CSV = precheck/q2_timeout/timeout_audit.csv (timeout_audit.py). For each episode the trace is
@@ -63,7 +63,7 @@ def main():
         counts[new] = counts.get(new, 0) + 1
         lines.append(f"| {r['run']} | {r['config']} | {r['arm']} | TIMEOUT | {new} | 아니오 "
                      f"({r['progress_pct']} %) | {why} | {detail} |")
-    text = ("# 밤샘 TIMEOUT 24건: G 판정(PROTOCOL 5.2)을 trace에만 적용한 대조표\n\n"
+    text = ("# 밤샘 TIMEOUT 24건: general 모드 판정(STALL·TIMEOUT_CAP)을 trace에만 적용한 대조표\n\n"
             "재실행 없음. trace가 T_max에서 끝나므로, 그때까지 STALL 조건이 채워진 경우만 새 라벨이 정해진다. "
             "앞이 비었는지는 시나리오로 정했다(J1: 교차차 release 전이면 빈 것, J2: 앞차 간격이 커지면 빈 것). "
             "TIMEOUT_CAP(max(300 s, 3 T_max))은 trace 안에서 도달할 수 없다. "

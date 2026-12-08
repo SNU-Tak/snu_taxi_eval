@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Judge: an independent CARLA client that labels one episode (PROTOCOL section 6).
+"""Judge: an independent CARLA client that labels one episode.
 
 It reads the world on every tick. It never ticks the world, never changes its
 settings and never sends a control to any vehicle; the only actor it creates

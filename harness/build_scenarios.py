@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the candidate scenario files (SCENARIO_SELECTION.md, SCRIPT_GUIDELINE.md section 3).
+"""Build the candidate scenario files (the first junction / pedestrian / bus-stop candidates, 2026-11-17).
 
   python3 build_scenarios.py         -> the selected set: eval/scenarios/*.yaml, parked/, figs/
   python3 build_scenarios.py --all   -> also the unselected candidates, in eval/scenarios/candidates/

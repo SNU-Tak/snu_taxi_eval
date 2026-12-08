@@ -1,4 +1,4 @@
-"""Director rules that need no CARLA (SCRIPT_GUIDELINE section 6); unit-tested in tests/.
+"""Director rules that need no CARLA; unit-tested in tests/.
 
 DwellClock: when the bus of O_power_B/C starts counting its dwell (user 2026-11-17).
 The clock starts at whichever comes first:

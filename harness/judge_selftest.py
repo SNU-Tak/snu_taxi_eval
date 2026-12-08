@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step-2 check of the judge, without the driving stack (SCRIPT_GUIDELINE section 9).
+"""Check of the judge without the driving stack.
 
 This is the only file in the harness that moves an ego, and it only moves the
 ego it spawned itself (role_name judge_selftest_ego). It puts that ego into
