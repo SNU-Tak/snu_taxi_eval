@@ -1,0 +1,14 @@
+# SH2 parked cars, map frame. xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+x,y,yaw_deg,lane_id,blueprint
+109.458,119.345,90.93,road3_sec0_lane-2,vehicle.tesla.model3
+109.351,125.844,90.92,road3_sec0_lane-2,vehicle.audi.a2
+152.185,303.43,69.97,road3_sec0_lane-2,vehicle.tesla.model3
+154.404,309.535,69.93,road3_sec0_lane-2,vehicle.tesla.model3
+156.623,315.639,70.06,road3_sec0_lane-2,vehicle.audi.a2
+158.845,321.75,70.11,road3_sec0_lane-2,vehicle.tesla.model3
+161.068,327.861,69.98,road3_sec0_lane-2,vehicle.nissan.patrol_2021
+163.29,333.975,69.96,road3_sec0_lane-2,vehicle.nissan.patrol_2021
+165.51,340.081,69.98,road3_sec0_lane-2,vehicle.tesla.model3
+167.731,346.19,70.14,road3_sec0_lane-2,vehicle.mercedes.coupe_2020
+169.948,352.29,69.95,road3_sec0_lane-2,vehicle.mercedes.coupe_2020
+172.173,358.401,69.98,road3_sec0_lane-2,vehicle.nissan.patrol_2021

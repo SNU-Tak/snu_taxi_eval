@@ -84,6 +84,17 @@ harness/run_detached.sh results/x/jp/launcher.log --configs configs/jp_plus_v1.c
   --phase full --out results/x/jp --scenario-dir scenarios/junction_pedestrian --arms P9 --port 3000 --deadline 2026-12-31T00:00
 ```
 
+## 공식 세트 밖: challenge loop·발표 장면
+
+공식 통계에 넣지 않는 시연·스트레스용 설정입니다. 같은 하네스(`harness/run_all.sh`가 아니라 `harness/run_detached.sh`)로 돌립니다.
+
+| 폴더 | 설정 파일 | 내용 |
+|---|---|---|
+| [scenarios/challenge](scenarios/challenge) | `configs/challenge_v1.csv`(CL1), `configs/challenge_v2.csv`(CL2) | 한 바퀴(1,947 m)에 기존 시나리오를 이어 붙인 루프. CL2는 정류장 3곳 정차·출발(뒤에서 버스) 포함 |
+| [scenarios/showcase](scenarios/showcase) | `configs/showcase_v1.csv` | SH1 붐비는 거리(보행자 15, 대향차 9), SH2 대향차 U턴 |
+
+장면 점검 도구: `python3 harness/check_run.py RUN_DIR`(recording.log에서 보행자 접촉·넘어짐·멈춤, 주차 차량 겹침).
+
 ## 공통 조건
 
 - **맵·서버**: CARLA 0.9.16 패키지 빌드(맵 v3.3, `snu_eng_upper`), 동기 모드 0.05 s 틱(시뮬레이션 20 Hz). 서버 FPS 상한 10이라

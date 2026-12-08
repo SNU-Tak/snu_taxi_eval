@@ -1,0 +1,1772 @@
+# CL2: challenge loop (build_challenge_v2.py, 2026-12-06). Map frame.
+# xodr_sha256 cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+# graph_sha256 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+id: CL2
+family: G
+map:
+  name: snu_upper_eng_v1
+  xodr_sha256: cac0dcc22d1f31ae137419667447f449b478924148d09b6ec6b0c7f2382255dd
+  graph_sha256: 63273974d9146e15b4c472b8e12df0f92c70d46f55c89f408471e7d962840ad1
+ego:
+  blueprint: vehicle.snu.zoox
+  start:
+    x: 110.235
+    y: 2.82
+    yaw_deg: 92.52
+  planner_goal:
+    x: 108.736
+    y: 47.792
+    yaw_deg: 91.34
+  lap_route: routes/CL2.yaml
+segment:
+  length_m: 1946.7
+  T_max_s: 700.8
+  end_line:
+    x: 110.453
+    y: -2.175
+    yaw_deg: 92.04
+    half_width_m: 5.0
+  expected_exit:
+    road_id: 13
+    lane_id: -1
+  allowed_roads:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 6
+  - 7
+  - 8
+  - 10
+  - 13
+  - 25
+  - 35
+  - 59
+  - 64
+  - 71
+  - 79
+  - 81
+  - 88
+  allowed_junctions:
+  - 17
+  - 54
+  - 67
+  - 74
+  - 87
+  loop_s:
+    start: 68.9
+    end_line: 2015.6
+    planner_goal: 2065.6
+    loop_length: 1951.7
+  general: true
+parked: parked/CL2.csv
+actors:
+- id: E01_ped_jay
+  blueprint: walker.pedestrian.0015
+  spawn:
+    x: 110.769
+    y: 133.937
+    yaw_deg: -179.06
+  path:
+  - x: 110.769
+    y: 133.937
+  - x: 107.97
+    y: 133.891
+  - x: 106.22
+    y: 133.862
+  - x: 104.47
+    y: 133.833
+  - x: 99.771
+    y: 133.755
+  target_speed_mps: 1.5
+  release:
+    type: pedestrian
+    mode: cross
+    spawn_mode: at_release
+    ttc_s: 1.0
+    start_latency_s: 0.3
+    lane_entry_index: 1
+    lane_entry_dist_m: 2.8
+    stop_index: 2
+    stop_s: 5.0
+    profile: dash
+    profiles:
+      walk:
+        type: walk
+      dash:
+        type: dash
+        v_slow: 0.8
+        v_fast: 3.5
+        accel: 3.0
+        dash_before_entry_m: 1.5
+      stand_dash:
+        type: stand_dash
+        v_fast: 3.5
+        accel: 3.0
+      hesitate:
+        type: hesitate
+        hesitate_s: 1.5
+        v_fast: 3.5
+        accel: 3.0
+    timing: conflict
+    conflict_point:
+      x: 106.22
+      y: 133.862
+    ego_dist_start_to_conflict_m: 131.11
+  challenge_event: E01
+  retire:
+    span_end_s: 230.0
+- id: E02_cross_onc0
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: 189.558
+    y: 424.817
+    yaw_deg: 249.82
+  path:
+  - x: 189.558
+    y: 424.817
+  - x: 188.868
+    y: 422.94
+  - x: 188.177
+    y: 421.061
+  - x: 187.489
+    y: 419.185
+  - x: 186.799
+    y: 417.308
+  - x: 186.108
+    y: 415.429
+  - x: 185.42
+    y: 413.553
+  - x: 184.729
+    y: 411.674
+  - x: 184.04
+    y: 409.798
+  - x: 183.351
+    y: 407.921
+  - x: 182.66
+    y: 406.042
+  - x: 181.971
+    y: 404.166
+  - x: 181.282
+    y: 402.289
+  - x: 180.591
+    y: 400.41
+  - x: 179.902
+    y: 398.534
+  - x: 179.212
+    y: 396.656
+  - x: 178.523
+    y: 394.78
+  - x: 177.833
+    y: 392.902
+  - x: 177.144
+    y: 391.025
+  - x: 176.453
+    y: 389.146
+  - x: 175.765
+    y: 387.269
+  - x: 175.075
+    y: 385.387
+  - x: 174.388
+    y: 383.503
+  - x: 173.704
+    y: 381.624
+  - x: 173.019
+    y: 379.743
+  - x: 172.336
+    y: 377.863
+  - x: 171.652
+    y: 375.984
+  - x: 170.969
+    y: 374.105
+  - x: 170.285
+    y: 372.225
+  - x: 169.601
+    y: 370.345
+  - x: 168.918
+    y: 368.466
+  - x: 168.234
+    y: 366.586
+  - x: 167.551
+    y: 364.709
+  - x: 166.866
+    y: 362.828
+  - x: 166.183
+    y: 360.948
+  - x: 165.499
+    y: 359.069
+  - x: 164.815
+    y: 357.19
+  - x: 164.132
+    y: 355.312
+  - x: 163.446
+    y: 353.428
+  - x: 162.764
+    y: 351.55
+  - x: 162.081
+    y: 349.671
+  - x: 161.397
+    y: 347.792
+  - x: 160.713
+    y: 345.911
+  - x: 160.03
+    y: 344.03
+  - x: 159.348
+    y: 342.153
+  - x: 158.664
+    y: 340.273
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: 179.212
+      y: 396.656
+    conflict_kind: oncoming car 1 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: -11.5
+    opponent_dist_to_conflict_m: 30.0
+    ego_dist_start_to_conflict_m: 407.71
+    speed_mode: set_target_velocity once at release, then hold speed
+  challenge_event: E02
+  retire:
+    span_end_s: 506.6
+- id: E02_cross_onc1
+  blueprint: vehicle.toyota.prius
+  spawn:
+    x: 192.66
+    y: 433.264
+    yaw_deg: 249.84
+  path:
+  - x: 192.66
+    y: 433.264
+  - x: 191.97
+    y: 431.387
+  - x: 191.281
+    y: 429.511
+  - x: 190.591
+    y: 427.632
+  - x: 189.901
+    y: 425.754
+  - x: 189.213
+    y: 423.879
+  - x: 188.523
+    y: 422.001
+  - x: 187.832
+    y: 420.122
+  - x: 187.144
+    y: 418.247
+  - x: 186.454
+    y: 416.369
+  - x: 185.763
+    y: 414.49
+  - x: 185.075
+    y: 412.615
+  - x: 184.385
+    y: 410.736
+  - x: 183.695
+    y: 408.859
+  - x: 183.006
+    y: 406.983
+  - x: 182.316
+    y: 405.104
+  - x: 181.626
+    y: 403.227
+  - x: 180.937
+    y: 401.351
+  - x: 180.247
+    y: 399.472
+  - x: 179.557
+    y: 397.595
+  - x: 178.868
+    y: 395.717
+  - x: 178.178
+    y: 393.841
+  - x: 177.489
+    y: 391.964
+  - x: 176.798
+    y: 390.084
+  - x: 176.109
+    y: 388.208
+  - x: 175.419
+    y: 386.326
+  - x: 174.73
+    y: 384.443
+  - x: 174.046
+    y: 382.564
+  - x: 173.361
+    y: 380.683
+  - x: 172.677
+    y: 378.803
+  - x: 171.996
+    y: 376.928
+  - x: 171.31
+    y: 375.044
+  - x: 170.627
+    y: 373.165
+  - x: 169.943
+    y: 371.285
+  - x: 169.26
+    y: 369.405
+  - x: 168.576
+    y: 367.527
+  - x: 167.892
+    y: 365.647
+  - x: 167.209
+    y: 363.769
+  - x: 166.524
+    y: 361.888
+  - x: 165.841
+    y: 360.008
+  - x: 165.157
+    y: 358.129
+  - x: 164.473
+    y: 356.25
+  - x: 163.789
+    y: 354.373
+  - x: 163.105
+    y: 352.488
+  - x: 162.422
+    y: 350.61
+  - x: 161.739
+    y: 348.732
+  - x: 161.055
+    y: 346.852
+  - x: 160.372
+    y: 344.972
+  - x: 159.688
+    y: 343.091
+  - x: 159.006
+    y: 341.213
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: 179.212
+      y: 396.656
+    conflict_kind: oncoming car 2 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: -9.5
+    opponent_dist_to_conflict_m: 39.0
+    ego_dist_start_to_conflict_m: 407.71
+    speed_mode: set_target_velocity once at release, then hold speed
+  challenge_event: E02
+  retire:
+    span_end_s: 506.6
+- id: E02_cross_onc2
+  blueprint: vehicle.audi.a2
+  spawn:
+    x: 195.764
+    y: 441.713
+    yaw_deg: 249.82
+  path:
+  - x: 195.764
+    y: 441.713
+  - x: 195.073
+    y: 439.835
+  - x: 194.384
+    y: 437.958
+  - x: 193.695
+    y: 436.081
+  - x: 193.004
+    y: 434.203
+  - x: 192.315
+    y: 432.326
+  - x: 191.626
+    y: 430.449
+  - x: 190.935
+    y: 428.571
+  - x: 190.246
+    y: 426.693
+  - x: 189.558
+    y: 424.817
+  - x: 188.868
+    y: 422.94
+  - x: 188.177
+    y: 421.061
+  - x: 187.489
+    y: 419.185
+  - x: 186.799
+    y: 417.308
+  - x: 186.108
+    y: 415.429
+  - x: 185.42
+    y: 413.553
+  - x: 184.729
+    y: 411.674
+  - x: 184.04
+    y: 409.798
+  - x: 183.351
+    y: 407.921
+  - x: 182.66
+    y: 406.042
+  - x: 181.971
+    y: 404.166
+  - x: 181.282
+    y: 402.289
+  - x: 180.591
+    y: 400.41
+  - x: 179.902
+    y: 398.534
+  - x: 179.212
+    y: 396.656
+  - x: 178.523
+    y: 394.78
+  - x: 177.833
+    y: 392.902
+  - x: 177.144
+    y: 391.025
+  - x: 176.453
+    y: 389.146
+  - x: 175.765
+    y: 387.269
+  - x: 175.075
+    y: 385.387
+  - x: 174.388
+    y: 383.503
+  - x: 173.704
+    y: 381.624
+  - x: 173.019
+    y: 379.743
+  - x: 172.336
+    y: 377.863
+  - x: 171.652
+    y: 375.984
+  - x: 170.969
+    y: 374.105
+  - x: 170.285
+    y: 372.225
+  - x: 169.601
+    y: 370.345
+  - x: 168.918
+    y: 368.466
+  - x: 168.234
+    y: 366.586
+  - x: 167.551
+    y: 364.709
+  - x: 166.866
+    y: 362.828
+  - x: 166.183
+    y: 360.948
+  - x: 165.499
+    y: 359.069
+  - x: 164.815
+    y: 357.19
+  - x: 164.132
+    y: 355.312
+  - x: 163.446
+    y: 353.428
+  - x: 162.764
+    y: 351.55
+  - x: 162.081
+    y: 349.671
+  - x: 161.397
+    y: 347.792
+  - x: 160.713
+    y: 345.911
+  - x: 160.03
+    y: 344.03
+  - x: 159.348
+    y: 342.153
+  - x: 158.664
+    y: 340.273
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: 179.212
+      y: 396.656
+    conflict_kind: oncoming car 3 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: -7.5
+    opponent_dist_to_conflict_m: 48.0
+    ego_dist_start_to_conflict_m: 407.71
+    speed_mode: set_target_velocity once at release, then hold speed
+  challenge_event: E02
+  retire:
+    span_end_s: 506.6
+- id: E02_ped_left
+  blueprint: walker.pedestrian.0001
+  spawn:
+    x: 176.819
+    y: 397.537
+    yaw_deg: -20.18
+  path:
+  - x: 176.819
+    y: 397.537
+  - x: 180.855
+    y: 396.053
+  - x: 182.498
+    y: 395.45
+  - x: 184.14
+    y: 394.846
+  - x: 187.238
+    y: 393.707
+  target_speed_mps: 1.4
+  release:
+    type: pedestrian
+    mode: cross
+    spawn_mode: pre
+    ttc_s: 0.0
+    start_latency_s: 0.0
+    lane_entry_index: 1
+    lane_entry_dist_m: 4.3
+    stop_index: 2
+    stop_s: 5.0
+    profile: walk
+    profiles:
+      walk:
+        type: walk
+      dash:
+        type: dash
+        v_slow: 0.8
+        v_fast: 3.5
+        accel: 3.0
+        dash_before_entry_m: 1.5
+      stand_dash:
+        type: stand_dash
+        v_fast: 3.5
+        accel: 3.0
+      hesitate:
+        type: hesitate
+        hesitate_s: 1.5
+        v_fast: 3.5
+        accel: 3.0
+    timing: entry
+    conflict_point:
+      x: 182.498
+      y: 395.45
+    ego_dist_start_to_conflict_m: 407.71
+    after_actor: E02_cross_onc2
+    after_point:
+      x: 179.213
+      y: 396.657
+    after_clear_m: 4.5
+  challenge_event: E02
+  retire:
+    span_end_s: 506.6
+- id: E03_cross1
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: 234.236
+    y: 548.628
+    yaw_deg: -119.86
+  path:
+  - x: 234.24
+    y: 548.63
+  - x: 233.24
+    y: 546.89
+  - x: 232.29
+    y: 545.25
+  - x: 231.29
+    y: 543.52
+  - x: 230.28
+    y: 541.75
+  - x: 229.32
+    y: 539.89
+  - x: 228.45
+    y: 538.0
+  - x: 227.65
+    y: 536.08
+  - x: 226.95
+    y: 534.12
+  - x: 226.32
+    y: 532.13
+  - x: 225.79
+    y: 530.12
+  - x: 225.34
+    y: 528.09
+  - x: 224.93
+    y: 526.17
+  - x: 224.49
+    y: 524.25
+  - x: 224.02
+    y: 522.34
+  - x: 223.52
+    y: 520.43
+  - x: 222.98
+    y: 518.54
+  - x: 222.41
+    y: 516.65
+  - x: 221.8
+    y: 514.78
+  - x: 221.16
+    y: 512.89
+  - x: 220.51
+    y: 511.0
+  - x: 219.73
+    y: 508.75
+  - x: 219.07
+    y: 506.86
+  - x: 218.42
+    y: 504.98
+  - x: 217.76
+    y: 503.09
+  - x: 217.1
+    y: 501.2
+  - x: 216.45
+    y: 499.31
+  - x: 215.79
+    y: 497.42
+  - x: 215.14
+    y: 495.53
+  - x: 214.48
+    y: 493.64
+  - x: 213.83
+    y: 491.75
+  - x: 213.17
+    y: 489.86
+  - x: 212.52
+    y: 487.97
+  - x: 211.86
+    y: 486.08
+  - x: 211.21
+    y: 484.19
+  - x: 210.55
+    y: 482.3
+  - x: 209.89
+    y: 480.41
+  - x: 209.24
+    y: 478.52
+  - x: 208.58
+    y: 476.63
+  - x: 207.91
+    y: 474.78
+  - x: 207.22
+    y: 472.9
+  - x: 207.22
+    y: 472.9
+  path_roads:
+  - 2
+  - 4
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: 222.915
+      y: 518.318
+    conflict_kind: crossing
+    trigger_ego_dist_m: 82
+    dt_s: 0.0
+    opponent_dist_to_conflict_m: 32.69
+    ego_dist_start_to_conflict_m: 538.12
+    speed_mode: set_target_velocity once at release, then hold speed
+  challenge_event: E03
+  retire:
+    span_end_s: 663.6
+- id: E04_oncoming1
+  blueprint: vehicle.tesla.model3
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_kind: oncoming
+    conflict_point:
+      x: 136.65
+      y: 529.872
+    trigger_ego_dist_m: 50.0
+    dt_s: 0.0
+    opponent_dist_to_conflict_m: 14.0
+    ego_dist_start_to_conflict_m: 631.11
+    speed_mode: set_target_velocity once at release, then hold speed
+  spawn:
+    x: 124.522
+    y: 537.766
+    yaw_deg: -48.65
+  path:
+  - x: 124.522
+    y: 537.766
+  - x: 125.205
+    y: 536.99
+  - x: 125.871
+    y: 536.243
+  - x: 126.675
+    y: 535.412
+  - x: 127.384
+    y: 534.708
+  - x: 128.221
+    y: 533.944
+  - x: 128.967
+    y: 533.278
+  - x: 129.723
+    y: 532.608
+  - x: 130.471
+    y: 531.945
+  - x: 131.22
+    y: 531.282
+  - x: 131.97
+    y: 530.62
+  - x: 132.718
+    y: 529.956
+  - x: 133.467
+    y: 529.293
+  - x: 134.231
+    y: 528.625
+  - x: 134.983
+    y: 527.966
+  - x: 135.955
+    y: 527.234
+  - x: 137.011
+    y: 526.496
+  - x: 137.88
+    y: 526.001
+  - x: 138.792
+    y: 525.487
+  - x: 139.67
+    y: 525.007
+  - x: 140.549
+    y: 524.527
+  - x: 141.427
+    y: 524.049
+  - x: 142.304
+    y: 523.57
+  - x: 143.182
+    y: 523.091
+  - x: 144.125
+    y: 522.586
+  - x: 145.016
+    y: 522.132
+  - x: 146.115
+    y: 521.616
+  - x: 147.041
+    y: 521.239
+  - x: 148.078
+    y: 520.843
+  - x: 149.02
+    y: 520.506
+  - x: 149.96
+    y: 520.17
+  - x: 150.902
+    y: 519.833
+  - x: 151.842
+    y: 519.496
+  - x: 152.783
+    y: 519.159
+  - x: 153.729
+    y: 518.82
+  - x: 154.671
+    y: 518.485
+  - x: 155.772
+    y: 518.134
+  - x: 156.733
+    y: 517.856
+  - x: 157.895
+    y: 517.585
+  - x: 158.874
+    y: 517.382
+  - x: 159.899
+    y: 517.184
+  - x: 160.882
+    y: 516.998
+  - x: 161.865
+    y: 516.813
+  - x: 162.847
+    y: 516.627
+  - x: 163.829
+    y: 516.442
+  - x: 164.812
+    y: 516.256
+  - x: 165.799
+    y: 516.071
+  - x: 166.782
+    y: 515.886
+  - x: 167.88
+    y: 515.72
+  - x: 168.87
+    y: 515.579
+  - x: 170.024
+    y: 515.478
+  - x: 171.058
+    y: 515.398
+  - x: 172.056
+    y: 515.334
+  - x: 173.053
+    y: 515.269
+  - x: 174.051
+    y: 515.205
+  - x: 175.05
+    y: 515.14
+  - x: 176.048
+    y: 515.076
+  - x: 177.108
+    y: 515.009
+  - x: 178.107
+    y: 514.97
+  - x: 179.422
+    y: 514.957
+  - x: 180.419
+    y: 515.042
+  - x: 181.626
+    y: 515.189
+  - x: 182.611
+    y: 515.36
+  - x: 183.599
+    y: 515.531
+  - x: 184.584
+    y: 515.702
+  - x: 185.569
+    y: 515.874
+  - x: 186.554
+    y: 516.045
+  - x: 187.544
+    y: 516.218
+  - x: 188.528
+    y: 516.391
+  - x: 189.621
+    y: 516.606
+  - x: 190.597
+    y: 516.823
+  - x: 191.684
+    y: 517.095
+  - x: 192.649
+    y: 517.358
+  - x: 193.636
+    y: 517.634
+  - x: 194.598
+    y: 517.907
+  challenge_event: E04
+  retire:
+    span_end_s: 774.0
+- id: E05_cross_onc0
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: -46.779
+    y: 564.023
+    yaw_deg: 92.0
+  path:
+  - x: -46.779
+    y: 564.023
+  - x: -46.783
+    y: 565.905
+  - x: -46.724
+    y: 567.785
+  - x: -46.604
+    y: 569.664
+  - x: -46.423
+    y: 571.536
+  - x: -46.18
+    y: 573.402
+  - x: -45.876
+    y: 575.259
+  - x: -45.514
+    y: 577.113
+  - x: -45.058
+    y: 578.713
+  - x: -44.52
+    y: 579.906
+  - x: -43.819
+    y: 581.001
+  - x: -42.964
+    y: 581.986
+  - x: -41.97
+    y: 582.839
+  - x: -40.204
+    y: 583.777
+  - x: -38.938
+    y: 584.117
+  - x: -37.641
+    y: 584.269
+  - x: -35.991
+    y: 584.326
+  - x: -33.99
+    y: 584.316
+  - x: -31.99
+    y: 584.306
+  - x: -29.991
+    y: 584.295
+  - x: -27.991
+    y: 584.284
+  - x: -25.99
+    y: 584.274
+  - x: -23.991
+    y: 584.263
+  - x: -21.991
+    y: 584.252
+  - x: -19.99
+    y: 584.242
+  - x: -17.99
+    y: 584.232
+  - x: -15.992
+    y: 584.221
+  - x: -13.99
+    y: 584.211
+  - x: -11.992
+    y: 584.2
+  - x: -9.992
+    y: 584.189
+  - x: -7.99
+    y: 584.179
+  - x: -5.992
+    y: 584.168
+  - x: -3.992
+    y: 584.157
+  - x: -1.99
+    y: 584.147
+  - x: 0.01
+    y: 584.137
+  - x: 2.008
+    y: 584.126
+  - x: 4.01
+    y: 584.116
+  - x: 6.008
+    y: 584.105
+  - x: 8.017
+    y: 584.098
+  - x: 10.034
+    y: 584.099
+  - x: 12.05
+    y: 584.11
+  - x: 14.048
+    y: 584.122
+  - x: 16.05
+    y: 584.135
+  - x: 18.05
+    y: 584.148
+  - x: 20.048
+    y: 584.16
+  - x: 22.048
+    y: 584.172
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -37.641
+      y: 584.269
+    conflict_kind: oncoming car 1 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: -11.5
+    opponent_dist_to_conflict_m: 30.0
+    ego_dist_start_to_conflict_m: 827.01
+    speed_mode: set_target_velocity once at release, then hold speed
+  challenge_event: E05
+  retire:
+    span_end_s: 942.9
+- id: E05_cross_onc1
+  blueprint: vehicle.toyota.prius
+  spawn:
+    x: -46.237
+    y: 555.163
+    yaw_deg: 94.01
+  path:
+  - x: -46.237
+    y: 555.163
+  - x: -46.377
+    y: 557.156
+  - x: -46.516
+    y: 559.151
+  - x: -46.652
+    y: 561.117
+  - x: -46.744
+    y: 563.023
+  - x: -46.781
+    y: 564.905
+  - x: -46.757
+    y: 566.786
+  - x: -46.67
+    y: 568.666
+  - x: -46.523
+    y: 570.541
+  - x: -46.314
+    y: 572.411
+  - x: -46.043
+    y: 574.273
+  - x: -45.712
+    y: 576.132
+  - x: -45.348
+    y: 577.757
+  - x: -44.991
+    y: 579.023
+  - x: -44.049
+    y: 580.788
+  - x: -43.184
+    y: 581.773
+  - x: -42.19
+    y: 582.619
+  - x: -41.087
+    y: 583.308
+  - x: -39.896
+    y: 583.83
+  - x: -38.637
+    y: 584.175
+  - x: -36.991
+    y: 584.331
+  - x: -34.99
+    y: 584.321
+  - x: -32.99
+    y: 584.311
+  - x: -30.991
+    y: 584.3
+  - x: -28.991
+    y: 584.289
+  - x: -26.99
+    y: 584.279
+  - x: -24.991
+    y: 584.268
+  - x: -22.991
+    y: 584.257
+  - x: -20.99
+    y: 584.247
+  - x: -18.99
+    y: 584.237
+  - x: -16.992
+    y: 584.226
+  - x: -14.99
+    y: 584.216
+  - x: -12.992
+    y: 584.205
+  - x: -10.992
+    y: 584.194
+  - x: -8.99
+    y: 584.184
+  - x: -6.992
+    y: 584.173
+  - x: -4.992
+    y: 584.162
+  - x: -2.99
+    y: 584.152
+  - x: -0.99
+    y: 584.142
+  - x: 1.008
+    y: 584.131
+  - x: 3.01
+    y: 584.121
+  - x: 5.008
+    y: 584.11
+  - x: 7.017
+    y: 584.101
+  - x: 9.034
+    y: 584.097
+  - x: 11.05
+    y: 584.103
+  - x: 13.048
+    y: 584.116
+  - x: 15.05
+    y: 584.128
+  - x: 17.05
+    y: 584.141
+  - x: 19.048
+    y: 584.154
+  - x: 21.048
+    y: 584.166
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -37.641
+      y: 584.269
+    conflict_kind: oncoming car 2 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: -9.5
+    opponent_dist_to_conflict_m: 39.0
+    ego_dist_start_to_conflict_m: 827.01
+    speed_mode: set_target_velocity once at release, then hold speed
+  challenge_event: E05
+  retire:
+    span_end_s: 942.9
+- id: E05_cross_onc2
+  blueprint: vehicle.audi.a2
+  spawn:
+    x: -45.611
+    y: 546.185
+    yaw_deg: 94.01
+  path:
+  - x: -45.611
+    y: 546.185
+  - x: -45.751
+    y: 548.178
+  - x: -45.89
+    y: 550.173
+  - x: -46.029
+    y: 552.168
+  - x: -46.168
+    y: 554.164
+  - x: -46.307
+    y: 556.16
+  - x: -46.447
+    y: 558.154
+  - x: -46.586
+    y: 560.149
+  - x: -46.713
+    y: 562.115
+  - x: -46.779
+    y: 564.023
+  - x: -46.783
+    y: 565.905
+  - x: -46.724
+    y: 567.785
+  - x: -46.604
+    y: 569.664
+  - x: -46.423
+    y: 571.536
+  - x: -46.18
+    y: 573.402
+  - x: -45.876
+    y: 575.259
+  - x: -45.514
+    y: 577.113
+  - x: -45.058
+    y: 578.713
+  - x: -44.52
+    y: 579.906
+  - x: -43.819
+    y: 581.001
+  - x: -42.964
+    y: 581.986
+  - x: -41.97
+    y: 582.839
+  - x: -40.204
+    y: 583.777
+  - x: -38.938
+    y: 584.117
+  - x: -37.641
+    y: 584.269
+  - x: -35.991
+    y: 584.326
+  - x: -33.99
+    y: 584.316
+  - x: -31.99
+    y: 584.306
+  - x: -29.991
+    y: 584.295
+  - x: -27.991
+    y: 584.284
+  - x: -25.99
+    y: 584.274
+  - x: -23.991
+    y: 584.263
+  - x: -21.991
+    y: 584.252
+  - x: -19.99
+    y: 584.242
+  - x: -17.99
+    y: 584.232
+  - x: -15.992
+    y: 584.221
+  - x: -13.99
+    y: 584.211
+  - x: -11.992
+    y: 584.2
+  - x: -9.992
+    y: 584.189
+  - x: -7.99
+    y: 584.179
+  - x: -5.992
+    y: 584.168
+  - x: -3.992
+    y: 584.157
+  - x: -1.99
+    y: 584.147
+  - x: 0.01
+    y: 584.137
+  - x: 2.008
+    y: 584.126
+  - x: 4.01
+    y: 584.116
+  - x: 6.008
+    y: 584.105
+  - x: 8.017
+    y: 584.098
+  - x: 10.034
+    y: 584.099
+  - x: 12.05
+    y: 584.11
+  - x: 14.048
+    y: 584.122
+  - x: 16.05
+    y: 584.135
+  - x: 18.05
+    y: 584.148
+  - x: 20.048
+    y: 584.16
+  - x: 22.048
+    y: 584.172
+  target_speed_mps: 6.0
+  release:
+    type: arrival_offset
+    conflict_point:
+      x: -37.641
+      y: 584.269
+    conflict_kind: oncoming car 3 of 3 at the crosswalk
+    trigger_ego_dist_m: 115.0
+    dt_s: -7.5
+    opponent_dist_to_conflict_m: 48.0
+    ego_dist_start_to_conflict_m: 827.01
+    speed_mode: set_target_velocity once at release, then hold speed
+  challenge_event: E05
+  retire:
+    span_end_s: 942.9
+- id: E05_ped_left
+  blueprint: walker.pedestrian.0001
+  spawn:
+    x: -38.112
+    y: 580.222
+    yaw_deg: 88.88
+  path:
+  - x: -38.112
+    y: 580.222
+  - x: -38.0
+    y: 585.982
+  - x: -37.966
+    y: 587.731
+  - x: -37.932
+    y: 589.481
+  - x: -37.915
+    y: 590.387
+  target_speed_mps: 1.4
+  release:
+    type: pedestrian
+    mode: cross
+    spawn_mode: pre
+    ttc_s: 2.4
+    start_latency_s: 0.0
+    lane_entry_index: 1
+    lane_entry_dist_m: 5.76
+    stop_index: 2
+    stop_s: 5.0
+    profile: walk
+    profiles:
+      walk:
+        type: walk
+      dash:
+        type: dash
+        v_slow: 0.8
+        v_fast: 3.5
+        accel: 3.0
+        dash_before_entry_m: 1.5
+      stand_dash:
+        type: stand_dash
+        v_fast: 3.5
+        accel: 3.0
+      hesitate:
+        type: hesitate
+        hesitate_s: 1.5
+        v_fast: 3.5
+        accel: 3.0
+    timing: entry
+    conflict_point:
+      x: -37.966
+      y: 587.731
+    ego_dist_start_to_conflict_m: 827.01
+    after_actor: E05_cross_onc2
+    after_point:
+      x: -38.034
+      y: 584.232
+    after_clear_m: 0.5
+    after_and_ego: true
+  challenge_event: E05
+  retire:
+    span_end_s: 942.9
+- id: D1_flow1_gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -50.001
+    y: 558.814
+    yaw_deg: -86.01
+  physics: true
+  spawn_dz: 0.41
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 15.5 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D1
+  lead_mode: go
+  challenge_event: D1
+  retire:
+    span_end_s: 1046.6
+- id: D1_flow2_gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -48.945
+    y: 577.801
+    yaw_deg: -101.43
+  physics: true
+  spawn_dz: 0.41
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 34.6 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D1
+  lead_mode: go
+  challenge_event: D1
+  retire:
+    span_end_s: 1046.6
+- id: D1_flow3_gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: 13.113
+    y: 587.617
+    yaw_deg: -179.66
+  physics: true
+  spawn_dz: 0.41
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 101.7 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D1
+  lead_mode: go
+  challenge_event: D1
+  retire:
+    span_end_s: 1046.6
+- id: D1_flow4_gap8
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: 32.202
+    y: 587.736
+    yaw_deg: -179.63
+  physics: true
+  spawn_dz: 0.41
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 120.8 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D1
+  lead_mode: go
+  challenge_event: D1
+  retire:
+    span_end_s: 1046.6
+- id: E07_lead_long
+  blueprint: vehicle.tesla.model3
+  spawn:
+    x: -79.287
+    y: 329.594
+    yaw_deg: -98.51
+  path: ego route (same lane)
+  bumper_gap_to_ego_m: 12.0
+  release:
+    type: lead_brake
+    start_after_s: 0.5
+  target_speed_mps: 6.0
+  accel_mps2: 1.5
+  brake:
+    at_center_loop_s: 1242.5
+    point:
+      x: -90.408
+      y: 254.125
+    decel_mps2: 2.0
+    stop_s: 120.0
+    then_target_speed_mps: 6.0
+  stage:
+    arm_ego_s: 1130.2
+  challenge_event: E07
+  retire:
+    span_end_s: 1335.0
+- id: D2_flow1_gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -95.159
+    y: 83.834
+    yaw_deg: -107.66
+  physics: true
+  spawn_dz: 0.74
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 15.5 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D2
+  lead_mode: go
+  challenge_event: D2
+  retire:
+    span_end_s: 1529.5
+- id: D2_flow2_gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -90.496
+    y: 102.314
+    yaw_deg: -100.66
+  physics: true
+  spawn_dz: 0.74
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 34.6 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D2
+  lead_mode: go
+  challenge_event: D2
+  retire:
+    span_end_s: 1529.5
+- id: D2_flow3_gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -86.072
+    y: 148.116
+    yaw_deg: -91.95
+  physics: true
+  spawn_dz: 0.74
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 80.7 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D2
+  lead_mode: go
+  challenge_event: D2
+  retire:
+    span_end_s: 1529.5
+- id: D2_flow4_gap5
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -86.089
+    y: 167.201
+    yaw_deg: -88.91
+  physics: true
+  spawn_dz: 0.74
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 99.8 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D2
+  lead_mode: go
+  challenge_event: D2
+  retire:
+    span_end_s: 1529.5
+- id: D3_flow1_gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -57.238
+    y: -158.889
+    yaw_deg: -13.66
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 15.5 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D3
+  lead_mode: go
+  challenge_event: D3
+  retire:
+    span_end_s: 1833.1
+- id: D3_flow2_gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -75.791
+    y: -154.393
+    yaw_deg: -13.64
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 34.6 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D3
+  lead_mode: go
+  challenge_event: D3
+  retire:
+    span_end_s: 1833.1
+- id: D3_flow3_gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -143.822
+    y: -96.552
+    yaw_deg: -74.95
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 129.7 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D3
+  lead_mode: go
+  challenge_event: D3
+  retire:
+    span_end_s: 1833.1
+- id: D3_flow4_gap12
+  blueprint: vehicle.snu.bus_5511
+  spawn:
+    x: -146.633
+    y: -77.785
+    yaw_deg: -90.8
+  physics: true
+  spawn_dz: 1.49
+  path: ego route (lane centre)
+  release:
+    type: ego_t0
+    note: set_target_velocity to target_speed_mps at t0
+  modes:
+    go:
+      target_speed_mps: 7.0
+      initial_speed: true
+  note: centre 148.8 m behind the ego centre along the route
+  stage:
+    arm_on_dock: D3
+  lead_mode: go
+  challenge_event: D3
+  retire:
+    span_end_s: 1833.1
+- id: E11_ped_right
+  blueprint: walker.pedestrian.0001
+  spawn:
+    x: 115.795
+    y: -14.868
+    yaw_deg: -178.84
+  path:
+  - x: 115.795
+    y: -14.868
+  - x: 112.496
+    y: -14.935
+  - x: 110.747
+    y: -14.971
+  - x: 108.997
+    y: -15.006
+  - x: 104.698
+    y: -15.093
+  target_speed_mps: 1.25
+  release:
+    type: pedestrian
+    mode: cross
+    spawn_mode: pre
+    ttc_s: 1.0
+    start_latency_s: 0.0
+    lane_entry_index: 1
+    lane_entry_dist_m: 3.3
+    stop_index: 2
+    stop_s: 5.0
+    profile: dash
+    profiles:
+      walk:
+        type: walk
+      dash:
+        type: dash
+        v_slow: 0.8
+        v_fast: 3.5
+        accel: 3.0
+        dash_before_entry_m: 1.5
+      stand_dash:
+        type: stand_dash
+        v_fast: 3.5
+        accel: 3.0
+      hesitate:
+        type: hesitate
+        hesitate_s: 1.5
+        v_fast: 3.5
+        accel: 3.0
+    timing: conflict
+    conflict_point:
+      x: 110.747
+      y: -14.971
+    ego_dist_start_to_conflict_m: 1933.95
+  challenge_event: E11
+  retire:
+    span_end_s: 2032.8
+notes:
+- 'challenge loop (build_challenge_v2.py, 2026-12-06): start 5 m past bus stop 302, finish line at the stop one
+  lap later; not in the v2 statistics'
+variants:
+- challenge
+variant_grid:
+  challenge: {}
+repeats_by_variant:
+  challenge: 1
+challenge_events:
+- tag: E01
+  scenario: W200
+  params:
+    ped_mode: cross
+    profile: dash
+    t_extra: 0.0
+    timing: conflict
+    ttc: 1.0
+  desc: W200 jaywalker between parked cars, dash, at the conflict point 1.0 s before the ego
+  event_s: 200.0
+  segment:
+  - 120.0
+  - 230.0
+- tag: E02
+  scenario: JP17
+  params:
+    dt_0: -11.5
+    dt_1: -9.5
+    dt_2: -7.5
+    gap_s: 7.5
+    profile: walk
+    timing: entry
+  desc: 'JP17 J17 + crosswalk 04: 3 oncoming cars, then a walker, gap 7.5 s'
+  event_s: 476.6
+  segment:
+  - 351.6
+  - 506.6
+- tag: E03
+  scenario: J67_J1
+  params:
+    dt: 0.0
+    v_o: 6.0
+  desc: J67 side car, dt 0, 6 m/s
+  event_s: 607.0
+  segment:
+  - 503.6
+  - 663.6
+- tag: E04
+  scenario: G4
+  params:
+    variant: D1
+    invade_m: 0.3
+  desc: 'G4 J54 curve: oncoming car 0.3 m over the centre line'
+  event_s: 700.0
+  segment:
+  - 626.0
+  - 774.0
+- tag: E05
+  scenario: JP74f
+  params:
+    dt_0: -11.5
+    dt_1: -9.5
+    dt_2: -7.5
+    gap_s: 7.5
+    ped_ttc: 2.4
+    profile: walk
+    timing: entry
+  desc: 'JP74f J74 entry crosswalk (left turn after it): 3 oncoming cars, walker, ped_ttc 2.4 s'
+  event_s: 895.9
+  segment:
+  - 770.9
+  - 942.9
+- tag: D1
+  scenario: Bmatd
+  params:
+    variant: gap8
+    gap_s: 8.0
+    lead_mode: go
+    t_extra: 15.0
+    dock: true
+  desc: 'Bmat stop: dock (harness), then pull out into 4 buses at 25 km/h, pairs 8 s apart'
+  event_s: 946.6
+  segment:
+  - 931.6
+  - 1046.6
+- tag: E07
+  scenario: G6
+  params:
+    variant: D3
+  desc: 'G6 lead car stops in the lane for 120 s: overtake'
+  event_s: 1242.5
+  segment:
+  - 1150.0
+  - 1335.0
+- tag: D2
+  scenario: Bpowerd
+  params:
+    variant: gap5
+    gap_s: 5.0
+    lead_mode: go
+    t_extra: 15.0
+    dock: true
+  desc: 'Bpower stop: dock (harness), then pull out into 4 buses, pairs 5 s apart'
+  event_s: 1429.5
+  segment:
+  - 1414.5
+  - 1529.5
+- tag: D3
+  scenario: Biceed
+  params:
+    variant: gap12
+    gap_s: 12.0
+    lead_mode: go
+    t_extra: 15.0
+    dock: true
+  desc: 'Bicee stop (+19.6 % uphill): dock (harness), then pull out into 4 buses, pairs 12 s apart'
+  event_s: 1733.1
+  segment:
+  - 1718.1
+  - 1833.1
+- tag: E11
+  scenario: P302
+  params:
+    variant: right
+    ped_mode: cross
+    profile: dash
+    t_extra: 0.0
+    timing: conflict
+    ttc: 1.0
+  desc: P302 walker from the right, dash, 1.0 s before the ego, at the finish
+  event_s: 2002.8
+  segment:
+  - 1922.8
+  - 2032.8
+docks:
+- id: D1
+  pose:
+    x: -51.912
+    y: 543.099
+    yaw_deg: -86.04
+  trigger_ego_s: 945.6
+  hold_s: 3.0
+- id: D2
+  pose:
+    x: -102.719
+    y: 70.007
+    yaw_deg: -109.1
+  trigger_ego_s: 1428.5
+  hold_s: 3.0
+- id: D3
+  pose:
+    x: -42.895
+    y: -165.579
+    yaw_deg: -14.18
+  trigger_ego_s: 1732.1
+  hold_s: 3.0
+parked_slots:
+  filled: 167
+  note: LOOP_no301 outside the events + event lists, 7 duplicates within 5.2 m dropped

@@ -1,0 +1,14 @@
+map_id: snu_upper_eng_v1
+waypoints:
+- name: s305
+  x: 121.411
+  y: 235.296
+  yaw_deg: 60.9
+- name: s425
+  x: 164.812
+  y: 346.94
+  yaw_deg: 70.01
+- name: finish
+  x: 180.21
+  y: 389.223
+  yaw_deg: 69.82
