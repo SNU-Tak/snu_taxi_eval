@@ -193,10 +193,41 @@ harness/run_detached.sh results/x/jp/launcher.log --configs configs/jp_plus_v1.c
 
 PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFusion은 ±54 m 정사각형)를 그에 맞출 수 있습니다.
 
+## 최종 결과 재현 (보고서 수치, 12-07)
+
+보고서·발표의 CARLA 수치는 아래 기준 결과에서 나옵니다. 쓴 코드 버전은 [SNU-Tak/snu_taxi](https://github.com/SNU-Tak/snu_taxi) README의
+"최종 보고서 재현" 표, 맵은 같은 README의 "CARLA 맵"에 있습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `reference/final_20261207.csv` | 211개 × arm 2개(`A0v2` sampling, `PF` PlanT `sim_v13h`): 판정기 라벨, 최종 라벨, 검토 메모, 출처 episode |
+| `reference/final_20261207_manual_labels.csv` | 영상 검토로 정한 라벨 20개(`config_id,arm,label,note`, arm이 비면 모든 arm) |
+| `reference/final_20261207_metrics.csv` | episode별 승차감 지표(`harness/episode_metrics.py` 열) |
+
+```bash
+python3 harness/final_tally.py        # 종류별 성공률(95 % CI), 승차감 평균(각자 성공분 / 둘 다 성공한 짝)
+```
+
+결과: sampling **206/207 (99.5 %)**, PlanT **192/205 (93.7 %**, SIM_ERROR 2 제외). 직접 다시 돌려 비교하려면(아래 "준비" 후):
+
+```bash
+harness/run_all.sh results/repro A0v2,PF --set-arg rl_python=<PlanT 환경의 python>     # arm당 약 4–5시간
+python3 harness/review_episodes.py results/repro --ref reference/final_20261207.csv --ref-judge
+python3 harness/episode_metrics.py results/repro/episode_metrics.csv results/repro
+python3 harness/final_tally.py --labels results/repro/episodes_reviewed.csv --metrics results/repro/episode_metrics.csv
+```
+
+- 먼저 몇 개만 맞춰 보려면 `--only`(아래 "2. 한두 건으로 확인")를 씁니다.
+- `--ref-judge`는 판정기 라벨끼리 비교합니다. 새 실행에는 영상 검토가 없기 때문입니다.
+  - 기준 결과의 PlanT 공식 config 가운데 9개는 영상 검토로 라벨을 바꿨습니다. 충돌 센서가 놓친 박스 접촉 6개는 충돌로, 판정 맵 빈틈으로 난 OFFROAD 1개는 SUCCESS로, 정차 버스와 박스가 겹쳐 PlanT 스택에 빈 경로가 없던 시나리오 문제 2개(영상상 접촉 없음)는 SIM_ERROR로 바꿨습니다.
+  - 판정기 라벨만으로 세면 PlanT는 196/207입니다.
+- `final_tally.py`는 기준 결과의 211개만 세고, 거기서 EXCLUDED인 3개(보행자가 ego 옆으로 걸어 들어옴)를 새 실행에서도 뺍니다.
+- 스택은 ROS 노드들이 시뮬레이션 시간에 맞춰 따로 돌아서 실행마다 완전히 같지는 않습니다. 정지·출발 시점이 경계인 장면은 라벨이 바뀔 수 있습니다.
+
 ## 준비
 
 1. **워크스페이스**: ROS 2 Humble, Python 3.10. `term_project/src/` 아래에 이 레포와 스택 레포를 clone하고 빌드합니다.
-   기준 결과(12-03)는 모두 각 레포 main으로 돌렸습니다.
+   보고서 결과에 쓴 커밋은 [SNU-Tak/snu_taxi](https://github.com/SNU-Tak/snu_taxi) README의 "최종 보고서 재현" 표에 있습니다.
 
    | 레포(SNU-Tak) | 폴더(`src/`) | 비고 |
    |---|---|---|
@@ -205,15 +236,16 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
    | `snu_taxi_actuation`, `snu_taxi_perception`, `snu_taxi_offline_route`, `snu_taxi_interfaces` | 같은 이름 | |
    | `carla-ros-bridge`, `ros-carla-msgs` | 같은 이름 | |
    | `snu_taxi_sampling_planner`, `snu_taxi_rl_planner` | 같은 이름 | 플래너 노드 |
-   | `SNU_Tak_RL` | `SNU_Tak` | PlanT 학습 코드·체크포인트(`plant2_root`). v9 이후 BEV 체크포인트는 `bev-history` 브랜치 |
+   | `SNU_Tak_RL` | `SNU_Tak` | PlanT 학습 코드·체크포인트(`plant2_root`). 최종 정책 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt`(git LFS) |
 
    ```bash
    cd term_project && source /opt/ros/humble/setup.bash
    colcon build --symlink-install     # SNU_Tak은 COLCON_IGNORE라 빌드되지 않음
    ```
-2. **서버**: `snu_upper_eng_v3.3.tar.gz`를 풀고, `CarlaUE4.sh`가 있는 `LinuxNoEditor` 폴더를 지정합니다.
+2. **서버**: `snu_upper_eng_v3.3.tar.gz`(받는 법: [SNU-Tak/snu_taxi](https://github.com/SNU-Tak/snu_taxi) README "CARLA 맵")를 풀고,
+   `CarlaUE4.sh`가 있는 그 폴더를 지정합니다. 하네스가 서버를 띄우고, 메모리가 커지면 다시 띄웁니다.
    ```bash
-   export SNU_TAXI_CARLA_DIR=/path/to/LinuxNoEditor      # 또는 실행 때 --server-dir
+   export SNU_TAXI_CARLA_DIR=/path/to/snu_upper_eng_v3.3   # 또는 실행 때 --server-dir
    ```
 3. **파이썬 패키지**(시스템 python3: 하네스와 스택): 서버와 같은 빌드의 `carla` wheel과 하네스 의존성.
    ```bash
@@ -221,14 +253,14 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
    pip install --user networkx numpy pyyaml pillow
    sudo apt install ffmpeg                                # --record-video를 쓸 때만
    ```
-4. **PlanT만**: torch가 든 venv(PlanT 학습 환경, GPU). launch는 실행 전에 세 경로를 확인하고 없으면 CARLA를 건드리기 전에
-   멈춥니다.
+4. **PlanT만**: torch가 든 python 환경(GPU). `SNU_Tak_RL`의 `tools/setup_env.sh`가 conda 환경 `plant2`를 만들고 LFS 체크포인트를
+   받습니다. launch는 실행 전에 세 경로를 확인하고 없으면 CARLA를 건드리기 전에 멈춥니다.
 
    | launch 인자 | 기본값 | 내용 |
    |---|---|---|
    | `plant2_root` | `term_project/src/SNU_Tak` | `drivesim/plantsim.py`가 있는 SNU_Tak checkout. BEV 체크포인트는 그 checkout의 `carla_garage/birds_eye_view/maps_2ppm_cv/snu_eng_upper.h5`도 읽음 |
-   | `rl_checkpoint` | `runs/sim_v3/rl8/rl_00700.pt` | 정책 `.pt`. 상대 경로는 `plant2_root` 기준 |
-   | `rl_python` | `~/venvs/plant2/bin/python` | 정책 노드를 띄울 venv의 python |
+   | `rl_checkpoint` | `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` | 정책 `.pt`(arm `PF`와 같은 파일). 상대 경로는 `plant2_root` 기준 |
+   | `rl_python` | `~/venvs/plant2/bin/python` | 정책 노드를 띄울 python. conda 환경이면 `--set-arg rl_python=$(conda run -n plant2 which python)` |
 
    체크포인트 형식(옛 레이캐스트 / v9 이후 BEV + history)은 노드가 `.pt`에서 알아서 고릅니다.
 5. 맵 OpenDRIVE는 따로 받을 필요가 없습니다. 첫 실행 때 `run_batch.py`가 서버에서 받아 `.cache/`에 둡니다.
@@ -305,8 +337,10 @@ python3 harness/review_episodes.py results/p9_full_20261210 --ref reference/samp
   (틱마다 ego·가까운 물체), `launch.log`(스택 로그 — PlanT가 안 움직이면 여기부터), `meta.json`.
 - 영상을 보고 라벨을 바꿀 때는 `OUT_DIR/manual_labels.csv`(`config_id,arm,label,note`, arm 비우면 모든 arm)에 적고 다시
   `review_episodes.py`를 돌립니다. 보행자가 ego 옆으로 걸어 들어와 닿은 경우는 `EXCLUDED`(위 "통계 전 검토").
-- `reference/sampling_A0v2_20261204.csv`: sampling 최종(d09c0b4) 세트 v2의 공식 라벨(205행, 위 "Sampling planner" 참고). 자기 실행을 기준으로
-  남기려면 `--write-ref reference/<이름>.csv`.
+- `--ref reference/final_20261207.csv`: 최종 세트의 두 arm과 arm별로 비교합니다(위 "최종 결과 재현"). `--ref-judge`는 판정기 라벨끼리 비교합니다.
+  arm이 하나인 기준표(`reference/sampling_A0v2_20261204.csv`, 세트 v2의 sampling 205행)는 arm과 관계없이 config로 맞춰 비교합니다.
+  자기 실행을 기준으로 남기려면 `--write-ref reference/<이름>.csv`.
+- 성공률 CI·승차감 표: `harness/episode_metrics.py` → `harness/final_tally.py`(위 "최종 결과 재현").
 - 표 집계(McNemar 등): `python3 harness/aggregate.py OUT_DIR/<set>`.
 - 타임아웃 기준을 바꿨을 때 재판정: `harness/rejudge_timeouts.py`.
 
@@ -336,9 +370,11 @@ Ubuntu 기본 플레이어는 `gstreamer1.0-libav`가 필요합니다(`ffplay`�
 configs/     세트별 설정 CSV(+ sha256). config_id, scenario_id, params_json, scenario_sha256
 scenarios/   종류별 시나리오 YAML, parked/ 주차 배치 CSV, routes/, figs/, README
 harness/     run_all.sh(세트 연속 실행), run_detached.sh / run_batch.py(에피소드 실행), arms.yaml(플래너 arm),
-             review_episodes.py(공식 집계·비교), director.py(액터), judge_rules.py(판정), scenario_geom.py(맵 기하),
+             review_episodes.py(공식 집계·비교), episode_metrics.py / final_tally.py(승차감·최종 표), check_run.py(장면 점검),
+             director.py(액터), judge_rules.py(판정), scenario_geom.py(맵 기하),
              build_*.py / make_configs_jct_v33.py(시나리오·설정 생성), draw_overview_*.py(그림), tests/
-reference/   기준 결과(공식 라벨 표): sampling_A0v2_20261204.csv
+reference/   기준 결과: final_20261207*.csv(최종 세트, 두 arm), sampling_A0v2_20261204.csv(세트 v2), plus_v1_A0v2_20261205.csv(번외)
+media/       대표 영상 2개(README 위)
 ```
 
 - 생성 스크립트는 기록용입니다. 횡단보도 좌표 등 맵 제작 자산(`~/Downloads/carla_assets`)과 이전 eval 트리를 읽으므로 그대로는
