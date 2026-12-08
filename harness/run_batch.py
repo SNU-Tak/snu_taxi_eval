@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run_batch: one episode per (config, arm, repeat) (SCRIPT_GUIDELINE section 4).
+"""run_batch: one episode per (config, arm, repeat).
 
   run_batch.py --configs ../configs/test_v2.csv --set test --phase test --out DIR
                --arms A2,A1,A0 --repeat-from 0 --deadline 2026-11-18T09:52
@@ -233,7 +233,7 @@ def start_stack(argv, logpath):
 
 
 def stop_stack(proc, events):
-    """SIGINT -> 5 s -> SIGTERM to the process group -> per-PID cleanup (SCRIPT_GUIDELINE 4.6)."""
+    """SIGINT -> 5 s -> SIGTERM to the process group -> per-PID cleanup."""
     if proc is None:
         return
     sid = proc.pid

@@ -1,4 +1,4 @@
-# Launch arguments shared by every arm (SCRIPT_GUIDELINE 1.4). Per episode run_batch adds
+# Launch arguments shared by every arm (README "공통 조건"). Per episode run_batch adds
 # spawn_x / spawn_y / spawn_yaw and goal_x / goal_y / goal_yaw_deg from the scenario.
 args:
   carla_port: 3000

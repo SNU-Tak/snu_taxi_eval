@@ -236,7 +236,7 @@ def test_first_verdict_is_final_and_repeated_frames_are_ignored():
     assert first.label == R.COLLISION_VEHICLE and again is first
 
 
-# ── same-tick conflicts follow the PROTOCOL priority ──────────────────────────
+# ── same-tick conflicts follow judge_rules.PRIORITY ────────────────────────────
 
 CROSS = dict(x=100.5)                                        # previous tick was at x < 100
 OFF = dict(corners_on_driving=(False, True, True, True))

@@ -25,6 +25,17 @@
 <img src="scenarios/straight/figs/overview_straight.png" width="19%">
 </p>
 
+## 대표 영상
+
+공식 세트 밖의 challenge loop·발표 장면 두 개입니다(추적 시점, 배속, 854×480으로 줄임). 그림을 누르면 mp4가 열립니다.
+
+| CL2: sampling planner, 루프 한 바퀴 (1,947 m, 8배속) | SH1: PlanT `sim_v13h`, 붐비는 거리 (4배속) |
+|---|---|
+| [<img src="media/CL2_sampling_chase_8x.jpg" width="100%">](media/CL2_sampling_chase_8x.mp4) | [<img src="media/SH1_PlanT_chase_4x.jpg" width="100%">](media/SH1_PlanT_chase_4x.mp4) |
+| 이벤트 8개 + 정류장 3곳 정차·출발(뒤에서 버스). SUCCESS, 411 s | 보행자 15, 대향차 9. SUCCESS, 83 s |
+
+나머지 episode 영상은 `harness/run_all.sh ... --record-video`로 다시 만들 수 있습니다(아래 "영상").
+
 ## 세트 이력
 
 | 단계 | 시나리오 | sampling planner | 결과 | 바뀐 것 |

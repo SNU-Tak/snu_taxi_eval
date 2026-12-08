@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""episodes.csv -> tables (SCRIPT_GUIDELINE section 8).
+"""episodes.csv -> tables (README "실행 / 4. 결과 보기").
 
   python3 aggregate.py RUN_DIR [--out RUN_DIR/aggregate]
 

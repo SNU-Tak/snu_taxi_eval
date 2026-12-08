@@ -1,4 +1,4 @@
-"""Director: places the scene and drives the scenario actors (SCRIPT_GUIDELINE sections 4, 6).
+"""Director: places the scene and drives the scenario actors.
 
 A CARLA client that never ticks and never changes settings. Before the stack starts it spawns
 the parked cars (physics off) and the scenario actors (waiting); during the episode the
@@ -211,7 +211,7 @@ class Director:
             for dz in (0.65, 0.95, 1.25):
                 # on a steep grade (G8 / loop road 1, up to ~20 %) the body's ends dig into the
                 # ground at the centre height + 0.35 m: spawn higher and let it settle (harness fix
-                # 2026-11-18 16:40, PROTOCOL 11)
+                # 2026-11-18 16:40)
                 if a is not None:
                     break
                 a = self._spawn(r["blueprint"], r["x"], r["y"], r["yaw_deg"],
@@ -221,7 +221,7 @@ class Director:
             if a is None and r["lane_id"].endswith("lane-1"):
                 # shoulder cars sit against the far edge, where roadside vegetation can block
                 # the spawn: move toward the driving lane in 0.15 m steps, up to 0.6 m
-                # (harness fix 2026-11-18 01:15, PROTOCOL 11)
+                # (harness fix 2026-11-18 01:15)
                 x, y = float(r["x"]), float(r["y"])
                 wp = self.world.get_map().get_waypoint(
                     self.carla.Location(x=x, y=-y), project_to_road=True,

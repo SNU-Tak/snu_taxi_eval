@@ -1,4 +1,4 @@
-"""Episode outcome rules: PROTOCOL.md section 5, SCRIPT_GUIDELINE.md 5.2.
+"""Episode outcome rules (README "판정").
 
 No CARLA and no ROS in here. The judge client turns every simulation tick into
 a TickObs and feeds it to Judge.step(); the first label that fires is final.
@@ -24,8 +24,8 @@ TIMEOUT = "TIMEOUT"
 STALL = "STALL"                # stopped with a clear road ahead for stall_s
 TIMEOUT_CAP = "TIMEOUT_CAP"    # still driving at max(cap_min_s, cap_factor * T_max)
 
-# Lower wins when several labels fire on the same tick (PROTOCOL section 5).
-# The protocol does not rank the three collision kinds against each other;
+# Lower wins when several labels fire on the same tick.
+# The judging rules do not rank the three collision kinds against each other;
 # the order below only makes a same-tick double contact deterministic.
 PRIORITY = {
     SIM_ERROR: (1, 0),
@@ -171,7 +171,7 @@ def classify_collision(other_type_id: str) -> str:
 
 
 def first_by_priority(candidates):
-    """candidates: [(label, reason)] -> the one PROTOCOL section 5 ranks first, or None."""
+    """candidates: [(label, reason)] -> the one PRIORITY ranks first, or None."""
     return min(candidates, key=lambda c: PRIORITY[c[0]], default=None)
 
 
@@ -351,7 +351,7 @@ class Judge:
         return self.verdict
 
 
-# ── recorded quantities (PROTOCOL 5.1; reported, not gated) ───────────────────
+# ── recorded quantities (reported, not gated) ───────────────────
 
 @dataclass(frozen=True)
 class Comfort:
