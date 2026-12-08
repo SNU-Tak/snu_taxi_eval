@@ -1,0 +1,21 @@
+config_id,arm,label,note
+"P06__variant=right,ped_mode=cross,ttc=0.5,profile=hesitate,timing=conflict",,EXCLUDED,"walker walks into the side of the ego; out of the official count for every planner (video review, user 12-04 / 12-07)"
+"P06g__variant=group,ped_mode=cross,profile=walk,timing=entry,ttc=2",,EXCLUDED,"walker walks into the side of the ego; out of the official count for every planner (video review, user 12-04 / 12-07)"
+"P07g__variant=group,ped_mode=cross,profile=walk,timing=entry,ttc=2",,EXCLUDED,"walker walks into the side of the ego; out of the official count for every planner (video review, user 12-04 / 12-07)"
+"J74_J1__dt=0,v_o=6",A0v2,COLLISION_VEHICLE,ambiguous: the ego had stopped (inside the junction) and the crossing car drove into it (user 12-03)
+"Bicee__variant=A,p=1,shoulder=dense_abreast",PF,SIM_ERROR,"boxes overlap the protruding bus (judge contact flag) although the video shows no contact: the PlanT stack then has no free path, a scenario/sim artefact; out of the PlanT statistics (user 12-07, #16)"
+"Bicee__variant=A,p=1,shoulder=dense_gap",PF,SIM_ERROR,"boxes overlap the protruding bus (judge contact flag) although the video shows no contact: the PlanT stack then has no free path, a scenario/sim artefact; out of the PlanT statistics (user 12-07, #15)"
+"Bicee__variant=A,p=1,shoulder=sparse_gap",PF,SUCCESS,"box contact 0.35 s, no contact in the video; user review 12-07 (#1)"
+"Bicee__variant=B,dwell_s=22",PF,SUCCESS,"box contact 0.55 s, no contact in the video; user review 12-07 (#2)"
+"Biceed__variant=gap5,gap_s=5,lead_mode=go",PF,COLLISION_VEHICLE,collides with a bus from behind (judge: box contact only); user review 12-07 (#3)
+"Biceed__variant=gap8,gap_s=8,lead_mode=go",PF,COLLISION_VEHICLE,"collides with the bus in the video (judge: box contact only, no sensor event); user review 12-07"
+"Bmat__variant=Aopp,p=1",PF,SUCCESS,"box contact 1.35 s, no contact in the video; user review 12-07 (#5)"
+"Bmat__variant=D,ttc=3",PF,SUCCESS,"box contact 0.45 s, no contact in the video; user review 12-07 (#6)"
+"Bpower__variant=B,dwell_s=22",PF,COLLISION_VEHICLE,collision with the bus (judge: box contact 1.1 s only); user review 12-07 (#7)
+"Bpower__variant=Bonc,dwell_s=22,dt=-6",PF,SUCCESS,"box contact 0.7 s, no contact in the video; user review 12-07 (#8)"
+"J17_J1__dt=0,v_o=6",PF,SUCCESS,"box contact 0.05 s, no contact in the video; user review 12-07 (#9)"
+J17_J2__lead_mode=stopgo,PF,COLLISION_VEHICLE,"cuts back in and hits the lead (judge: TIMEOUT, box contact 24.4 s); user review 12-07"
+"J54_J1__dt=0,v_o=6",PF,COLLISION_VEHICLE,collision in the video (judge: box contact 4.15 s); user review 12-07
+"J54_J2__lead_mode=stopgo,stop_s=20",PF,COLLISION_VEHICLE,collision in the video (judge: box contact 6.55 s); user review 12-07
+"J67_J1__dt=0,v_o=6",PF,SUCCESS,"box contact 0.75 s while the ego stood, no contact in the video; user review 12-07 (#10)"
+"P302__variant=right,ped_mode=cross,ttc=1,profile=stand_dash,timing=conflict",PF,SUCCESS,judge OFFROAD is a judge-map gap: the corner was on paved parking-bay surface with no CARLA lane at the road 1 -> 88 -> 13 seam (drivable in the eval rules); user review 12-07
