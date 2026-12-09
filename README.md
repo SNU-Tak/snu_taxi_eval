@@ -203,9 +203,12 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
 | `reference/final_20261207.csv` | 211개 × arm 2개(`A0v2` sampling, `PF` PlanT `sim_v13h`): 판정기 라벨, 최종 라벨, 검토 메모, 출처 episode |
 | `reference/final_20261207_manual_labels.csv` | 영상 검토로 정한 라벨 20개(`config_id,arm,label,note`, arm이 비면 모든 arm) |
 | `reference/final_20261207_metrics.csv` | episode별 승차감 지표(`harness/episode_metrics.py` 열) |
+| `reference/final_20261207_samples.csv.gz` | 이동 중 샘플(평활 종가속, jerk): 가속·감속 비율, RMS, p95를 모든 샘플에서 계산하는 데 씀 |
+| `reference/final_20261207_failure_causes.csv` | 실패 14건(sampling 1, PlanT 13)의 원인과 뒤·옆 차량 여부(영상 검토) |
 
 ```bash
-python3 harness/final_tally.py        # 종류별 성공률(95 % CI), 승차감 평균(각자 성공분 / 둘 다 성공한 짝)
+python3 harness/final_tally.py --fig success_per_set.png
+# 종류별 성공률(95 % CI), McNemar 검정, 실패 원인, 승차감 평균(각자 성공분 / 짝)과 짝 192개의 가속·감속 세부, 그림
 ```
 
 결과: sampling **206/207 (99.5 %)**, PlanT **192/205 (93.7 %**, SIM_ERROR 2 제외). 직접 다시 돌려 비교하려면(아래 "준비" 후)

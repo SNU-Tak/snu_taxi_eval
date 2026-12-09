@@ -1,0 +1,15 @@
+set,config_id,arm,label,cause,rear_or_side_traffic,bus_passing_at_stop
+bus_stop,"Bmatd__variant=gap5,gap_s=5,lead_mode=go",PF,COLLISION_VEHICLE,bay departure: merges in front of buses coming from behind,yes,yes
+bus_stop,"Bmatd__variant=gap8,gap_s=8,lead_mode=go",PF,COLLISION_VEHICLE,bay departure: merges in front of buses coming from behind,yes,yes
+bus_stop,"Bpowerd__variant=gap5,gap_s=5,lead_mode=go",PF,COLLISION_VEHICLE,bay departure: merges in front of buses coming from behind,yes,yes
+bus_stop,"Bpowerd__variant=gap8,gap_s=8,lead_mode=go",PF,COLLISION_VEHICLE,bay departure: merges in front of buses coming from behind,yes,yes
+bus_stop,"Biceed__variant=gap5,gap_s=5,lead_mode=go",PF,COLLISION_VEHICLE,bay departure: merges in front of buses coming from behind,yes,yes
+bus_stop,"Biceed__variant=gap8,gap_s=8,lead_mode=go",PF,COLLISION_VEHICLE,bay departure: merges in front of buses coming from behind,yes,yes
+bus_stop,"Bpower__variant=D,ttc=3",PF,COLLISION_VEHICLE,bus pulls out of the bay 3 s before the ego; no yield,no,yes
+bus_stop,"Bpower__variant=B,dwell_s=22",PF,COLLISION_VEHICLE,overtakes the bus stopped in the lane and cuts back into it,no,no
+junction,J17_J2__lead_mode=stopgo,PF,COLLISION_VEHICLE,overtakes the lead (stops 4 s) and cuts back in while it is alongside,yes,no
+junction,"J54_J1__dt=0,v_o=6",PF,COLLISION_VEHICLE,side car merging from the side leg at the same time; no yield,yes,no
+junction,"J74_J1__dt=0,v_o=6",PF,COLLISION_VEHICLE,crossing car arriving together; barely slows,no,no
+junction,"J54_J1__dt=-3,v_o=6",PF,OFFROAD,junction exit 0.73 m right; corner 8 cm onto the sidewalk,no,no
+junction,"J54_J2__lead_mode=stopgo,stop_s=20",PF,COLLISION_VEHICLE,stands 0.6 m behind the stopped lead then creeps into it,no,no
+junction,"J74_J1__dt=0,v_o=6",A0v2,COLLISION_VEHICLE,every path through the junction blocked; stops inside it and the non-reacting crossing car hits it,no,no
