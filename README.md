@@ -208,16 +208,16 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
 python3 harness/final_tally.py        # 종류별 성공률(95 % CI), 승차감 평균(각자 성공분 / 둘 다 성공한 짝)
 ```
 
-결과: sampling **206/207 (99.5 %)**, PlanT **192/205 (93.7 %**, SIM_ERROR 2 제외). 직접 다시 돌려 비교하려면(아래 "준비" 후):
+결과: sampling **206/207 (99.5 %)**, PlanT **192/205 (93.7 %**, SIM_ERROR 2 제외). 직접 다시 돌려 비교하려면(아래 "준비" 후)
+`harness/run_eval.sh` 한 명령으로 돌립니다(아래 "실행 0."):
 
 ```bash
-harness/run_all.sh results/repro A0v2,PF --set-arg rl_python=<PlanT 환경의 python>     # arm당 약 4–5시간
-python3 harness/review_episodes.py results/repro --ref reference/final_20261207.csv --ref-judge
-python3 harness/episode_metrics.py results/repro/episode_metrics.csv results/repro
-python3 harness/final_tally.py --labels results/repro/episodes_reviewed.csv --metrics results/repro/episode_metrics.csv
+harness/run_eval.sh results/repro --rl-python <PlanT 환경의 python>          # 211개 × 2 arm, arm당 약 4–5시간
+harness/run_eval.sh results/repro_j17 --scenario J17_J1 --scenario J17_J2   # 몇 개만
 ```
 
-- 먼저 몇 개만 맞춰 보려면 `--only`(아래 "2. 한두 건으로 확인")를 씁니다.
+결과는 `results/repro/share/result.md`입니다. 안에서 하는 일은 `run_all.sh` → `review_episodes.py --ref ... --ref-judge`에 해당하는
+대조 → `episode_metrics.py` → `final_tally.py`이고, 각각 따로 돌려도 됩니다.
 - `--ref-judge`는 판정기 라벨끼리 비교합니다. 새 실행에는 영상 검토가 없기 때문입니다.
   - 기준 결과의 PlanT 공식 config 가운데 9개는 영상 검토로 라벨을 바꿨습니다. 충돌 센서가 놓친 박스 접촉 6개는 충돌로, 판정 맵 빈틈으로 난 OFFROAD 1개는 SUCCESS로, 정차 버스와 박스가 겹쳐 PlanT 스택에 빈 경로가 없던 시나리오 문제 2개(영상상 접촉 없음)는 SIM_ERROR로 바꿨습니다.
   - 판정기 라벨만으로 세면 PlanT는 196/207입니다.
@@ -268,6 +268,39 @@ python3 harness/final_tally.py --labels results/repro/episodes_reviewed.csv --me
 ## 실행
 
 모든 명령은 이 레포 폴더(`term_project/src/snu_taxi_eval`)에서 실행합니다.
+
+### 0. 한 명령으로 (`harness/run_eval.sh`)
+
+세트를 순서대로 돌리고, 세트가 끝날 때마다 결과 보고서를 다시 씁니다. 옵션 전체는 인자 없이 실행하면 나옵니다.
+
+```bash
+export SNU_TAXI_CARLA_DIR=/path/to/snu_upper_eng_v3.3                  # 또는 --server-dir
+harness/run_eval.sh results/eval_full                                    # 5개 세트 211개, arm A0v2·PF
+harness/run_eval.sh results/eval_j17 --scenario J17_J1 --scenario J17_J2 # 시나리오만 (config_id가 'J17_J1__'로 시작)
+harness/run_eval.sh results/eval_ped --sets pedestrian --arms PF --video # 세트·arm 고르기, 영상
+harness/run_eval.sh results/eval_one --sets junction --only '^J17_J1__dt=-1\.5,v_o=6$'   # config 하나
+```
+
+| 옵션 | 내용 |
+|---|---|
+| `--arms A0v2,PF` | `harness/arms.yaml`의 arm(쉼표로 구분). 기본은 sampling + 최종 PlanT |
+| `--sets "..."` | 돌릴 세트와 순서. 기본 `junction pedestrian junction_pedestrian bus_stop straight` |
+| `--scenario ID` / `--only REGEX` | 시나리오 / config_id 정규식으로 좁히기(여러 번 쓸 수 있음) |
+| `--rear-filter` | PlanT 후방 TTC 필터(`PLANTSIM_REAR_GUARD=1`, 보고서 `PF` 수치에는 없음) |
+| `--video` | episode 영상(arm 하나 전체에 약 40 GB) |
+| `--server-dir DIR`, `--rl-python PY` | CARLA 패키지 폴더, PlanT 노드용 python |
+
+- 결과 폴더
+  - `share/result.md`: 세트별 진행, 성공률(95 % CI)·승차감 표, 기준 결과(12-07)와 판정기 라벨 비교, SUCCESS가 아닌 episode
+  - `share/versions.md`: `<ws>/src`의 저장소별 commit(커밋·push 안 된 변경은 경고하고 `internal/uncommitted/`에 patch), 맵·체크포인트·설정 해시, 환경, 스크립트 해시
+  - `share/`에는 이 밖에 `tally.txt`, `episodes_reviewed.csv`, `episode_metrics.csv`, 끝난 뒤 `SHA256SUMS`
+  - `internal/`: `eval.log`, `condition.json`, `runs/<set>/`(episode 폴더)
+- 같은 폴더로 다시 실행하면 끝난 episode는 건너뛰고 이어서 돌립니다. 세트·시나리오를 더할 수도 있습니다. arm과 후방 필터는 폴더마다 하나로 고정됩니다.
+- Ctrl+C를 누르면 진행 중인 episode를 정리하고 멈춘 뒤 보고서를 씁니다. 중단된 episode는 SIM_ERROR로 남고, 다시 실행하면 다시 돌립니다.
+  하네스가 띄운 CARLA 서버(포트 3000)는 끝날 때 끕니다. 시작 전부터 떠 있던 서버는 그대로 둡니다.
+- 영상으로 라벨을 정하려면 `internal/runs/manual_labels.csv`(`config_id,arm,label,note`)에 적고 `python3 harness/eval_report.py report <폴더>`를 실행합니다.
+
+아래 1–4는 같은 일을 단계별로 하는 방법입니다.
 
 ### 1. 플래너를 arm으로 등록
 
@@ -370,6 +403,7 @@ Ubuntu 기본 플레이어는 `gstreamer1.0-libav`가 필요합니다(`ffplay`�
 configs/     세트별 설정 CSV(+ sha256). config_id, scenario_id, params_json, scenario_sha256
 scenarios/   종류별 시나리오 YAML, parked/ 주차 배치 CSV, routes/, figs/, README
 harness/     run_all.sh(세트 연속 실행), run_detached.sh / run_batch.py(에피소드 실행), arms.yaml(플래너 arm),
+             run_eval.sh / eval_report.py(한 명령 실행, versions.md·result.md),
              review_episodes.py(공식 집계·비교), episode_metrics.py / final_tally.py(승차감·최종 표), check_run.py(장면 점검),
              director.py(액터), judge_rules.py(판정), scenario_geom.py(맵 기하),
              build_*.py / make_configs_jct_v33.py(시나리오·설정 생성), draw_overview_*.py(그림), tests/
