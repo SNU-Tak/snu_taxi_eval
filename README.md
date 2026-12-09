@@ -187,7 +187,7 @@ harness/run_detached.sh results/x/jp/launcher.log --configs configs/jp_plus_v1.c
 | 인식 범위 | 타원: 앞 100 m, 옆·뒤 50 m(`RANGE 50`, 앞쪽 배율 2). 가까운 순으로 최대 40개, class는 차량 / 보행자 / 기타 | 같은 타원 **그리고** ego 중심 거리 64 m 이내(원형, 정사각형 아님): 앞 64 m, 옆·뒤 50 m. 최대 40개, class 같음 |
 | 가속도·곡률 | 정책 출력 a ±8 m/s², κ ±0.46 1/m | 같음. 추가 clip 없이 actuation 기본값(`a_max` 8, `hard_brake` −5 → 정지 요청 = 브레이크 1.0 ≈ −11 m/s², throttle 상한 1.0 ≈ +3.2 m/s², `grade_gain` 0.78). 학습 체인이 이 값으로 측정됨 |
 | 경로 입력 | 기준선 위 2.5…21.5 m 앞 20점 | 같음 |
-| 주행 가능 영역 | offline map 래스터에서 32방향 거리(최대 30 m) | PlanT BEV 128 × 128(0.5 m, 도로 / 보도 / 차선) + 지난 5개 결정(1 s)의 history. 노드 쪽은 `snu_taxi_rl_planner`의 `bev_obs.py`(12-02)가 plantsim 배포 함수로 만들고, `plant2_root:=<bev-history checkout>`으로 고름 |
+| 주행 가능 영역 | offline map 래스터에서 32방향 거리(최대 30 m) | PlanT BEV 128 × 128(0.5 m, 도로 / 보도 / 차선) + 지난 5개 결정(1 s)의 history. 노드 쪽은 `snu_taxi_rl_planner`의 `bev_obs.py`(12-02)가 plantsim 배포 함수로 만들고, `plant2_root:=<SNU_Tak_RL main checkout>`으로 고름 |
 | 안전 투영 | 경로 60 m 앞 ego 통로 안 가장 가까운 물체와의 TTC가 2 s 미만이면 정지거리로 가속 상한(보행자는 통로 +1 m, 다가오는 대향차 제외) | 같음(`rl_safety_projection:=true`) |
 | 목표 정지 | 규칙(`goal_accel_cap`) | 같음. 목적지 거리 입력은 100 고정(정책이 쓰지 않음) |
 
@@ -205,7 +205,7 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
    | `snu_taxi_actuation`, `snu_taxi_perception`, `snu_taxi_offline_route`, `snu_taxi_interfaces` | 같은 이름 | |
    | `carla-ros-bridge`, `ros-carla-msgs` | 같은 이름 | |
    | `snu_taxi_sampling_planner`, `snu_taxi_rl_planner` | 같은 이름 | 플래너 노드 |
-   | `SNU_Tak_RL` | `SNU_Tak` | PlanT 학습 코드·체크포인트(`plant2_root`). v9 이후 BEV 체크포인트는 `bev-history` 브랜치 |
+   | `SNU_Tak_RL` | `SNU_Tak` | PlanT 학습 코드·체크포인트(`plant2_root`). v9 이후 BEV 체크포인트는 `main` (12-08에 `bev-history`를 합침) |
 
    ```bash
    cd term_project && source /opt/ros/humble/setup.bash
