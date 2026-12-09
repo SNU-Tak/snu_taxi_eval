@@ -32,7 +32,8 @@ from draw_overview import offset_points         # noqa: E402
 
 SCEN = os.path.join(sg.SCEN, "junction")
 CFG = sg.CONFIGS
-CROSSWALKS = os.path.expanduser("~/Downloads/carla_assets/snu_crosswalks/placements.json")
+CROSSWALKS = os.path.join(os.environ.get("SNU_TAXI_ASSETS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "carla_assets")),
+                          "snu_crosswalks", "placements.json")
 TEST_CROSSWALK = (109.3, -15.0)                 # 302 test crosswalk (pedestrian demo handoff), map frame
 
 # junction -> colour, outward offset of the drawn segment [m], label offset from the segment middle
