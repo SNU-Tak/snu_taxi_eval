@@ -740,10 +740,9 @@ def main():
                    help="RL arms: save every decision to <episode>/rl_decisions.npy (rl_record:=)")
     p.add_argument("--scenario-dir", default=SCEN_DIR,
                    help="scenario YAMLs (eval/scenarios; the general set: scenarios/general_legacy)")
-    p.add_argument("--server-dir", default=os.environ.get("SNU_TAXI_CARLA_DIR") or os.path.expanduser(
-        "~/carla/carla-source/Dist/CARLA_Shipping_294096e-dirty_maps-snu_eng_upper_stock-none_fps-10_"
-        "20261130-141519_v3.3/LinuxNoEditor"),
-                   help="packaged CARLA v3.3 (folder with CarlaUE4.sh); default $SNU_TAXI_CARLA_DIR")
+    p.add_argument("--server-dir", default=os.environ.get("SNU_TAXI_CARLA_DIR", ""),
+                   help="packaged CARLA v3.3, the folder with CarlaUE4.sh (snu_upper_eng_v3.3.tar.gz extracted); "
+                        "default $SNU_TAXI_CARLA_DIR. Not needed when a server already listens on --port")
     p.add_argument("--server-pid", type=int, default=0)
     p.add_argument("--server-rss-limit-gb", type=float, default=16.0,
                    help="restart the CARLA server before an episode when it holds more memory than this")
