@@ -147,12 +147,15 @@ def report(out_dir, final=False):
     reviewed, tally = [], ""
     if have:
         sh([sys.executable, os.path.join(HERE, "review_episodes.py"), runs])
-        sh([sys.executable, os.path.join(HERE, "episode_metrics.py"), os.path.join(runs, "episode_metrics.csv"), runs])
+        sh([sys.executable, os.path.join(HERE, "episode_metrics.py"), os.path.join(runs, "episode_metrics.csv"), runs,
+            "--samples", os.path.join(runs, "episode_samples.csv.gz")])
         rev = os.path.join(runs, "episodes_reviewed.csv")
         if os.path.exists(rev):
             reviewed = list(csv.DictReader(open(rev)))
             tally = sh([sys.executable, os.path.join(HERE, "final_tally.py"), "--labels", rev,
-                        "--metrics", os.path.join(runs, "episode_metrics.csv")])
+                        "--metrics", os.path.join(runs, "episode_metrics.csv"),
+                        "--samples", os.path.join(runs, "episode_samples.csv.gz"), "--causes", "",
+                        "--fig", os.path.join(share, "success_per_set.png")])
             for f in ("episodes_reviewed.csv", "episode_metrics.csv"):
                 if os.path.exists(os.path.join(runs, f)):
                     open(os.path.join(share, f), "w").write(open(os.path.join(runs, f)).read())

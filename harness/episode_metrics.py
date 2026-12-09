@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Per-episode driving metrics from trace.csv (20 Hz): the ride-quality columns of the final tables.
 
-  python3 harness/episode_metrics.py OUT.csv RUN_DIR[:SET,SET] [RUN_DIR[:SET] ...]
+  python3 harness/episode_metrics.py OUT.csv RUN_DIR[:SET,SET] [RUN_DIR[:SET] ...] [--samples SAMPLES.csv.gz]
+
+--samples also writes every moving sample (config_id, arm, smoothed a_long, its jerk): the pooled acceleration /
+braking statistics of harness/final_tally.py need the samples, not per-episode summaries
+(reference: reference/final_20261207_samples.csv.gz).
 
 One row per (config, arm): the last row of each set's episodes.csv. harness/final_tally.py averages
 these columns over the official configs that ended SUCCESS (reference: reference/final_20261207_metrics.csv).
@@ -110,13 +114,58 @@ def episode(ep_dir, row):
     return res
 
 
+def moving_samples(ep_dir):
+    """[(a_long, jerk)] of the moving samples in the judged window, the same samples episode() averages over.
+    a_long is smoothed over 0.25 s; jerk is its time derivative (20 Hz)."""
+    try:
+        events = json.load(open(os.path.join(ep_dir, "events.json")))
+        trace = list(csv.DictReader(open(os.path.join(ep_dir, "trace.csv"))))
+    except OSError:
+        return []
+    t0 = next((e["sim_t"] for e in events if e["event"] == "t0"), None)
+    if t0 is None or not trace:
+        return []
+    t_end = next((e["sim_t"] for e in events if e["event"] == "verdict"), float(trace[-1]["sim_t"]))
+    t = [float(r["sim_t"]) for r in trace]
+    v = [float(r["v"] or 0) for r in trace]
+    al = smooth(t, [float(r["a_long"] or 0) for r in trace])
+    jk = [0.0] + [(al[k] - al[k - 1]) / max(t[k] - t[k - 1], 1e-3) for k in range(1, len(t))]
+    last_still, out = -1e9, []
+    for k in range(len(t)):
+        if v[k] < STILL:
+            last_still = t[k]
+        if t0 + SKIP_START <= t[k] <= t_end and v[k] >= MOVING and t[k] - last_still >= LAUNCH_S:
+            out.append((al[k], jk[k]))
+    return out
+
+
+def write_samples(path, items):
+    """items: [(config_id, arm, ep_dir)] -> gzip CSV config_id,arm,a,jerk (full precision: percentiles sit on exact values)."""
+    import gzip
+    n = 0
+    with gzip.open(path, "wt", newline="") as h:
+        w = csv.writer(h)
+        w.writerow(["config_id", "arm", "a", "jerk"])
+        for cid, arm, d in items:
+            for a, j in moving_samples(d):
+                w.writerow([cid, arm, repr(a), repr(j)])
+                n += 1
+    return n
+
+
 COLS = ["mean_speed", "mean_abs_a_long", "rms_a_long", "mean_decel", "max_decel", "max_accel",
         "p95_abs_a_lat", "hard_brake_s", "min_gap", "min_gap_walker", "v_at_min_walker", "min_lead_ttc"]
 
 
 def main():
-    out_path, specs = sys.argv[1], sys.argv[2:]
-    out = []
+    argv = sys.argv[1:]
+    samples = None
+    if "--samples" in argv:
+        i = argv.index("--samples")
+        samples = argv[i + 1]
+        del argv[i:i + 2]
+    out_path, specs = argv[0], argv[1:]
+    out, items = [], []
     for spec in specs:
         run, _, sets = spec.partition(":")
         set_dirs = [os.path.join(run, s) for s in sets.split(",")] if sets else \
@@ -129,6 +178,7 @@ def main():
                 m = episode(os.path.join(sd, r["episode_id"]), r)
                 if m is None:
                     continue
+                items.append((r["config_id"], r["arm"], os.path.join(sd, r["episode_id"])))
                 row = {"run": os.path.basename(run.rstrip("/")), "set": os.path.basename(sd),
                        "scenario_id": r["scenario_id"], "config_id": r["config_id"], "arm": r["arm"],
                        "label": r["label"], "duration_s": r["duration_s"]}
@@ -139,6 +189,8 @@ def main():
         w.writeheader()
         w.writerows(out)
     print(f"{len(out)} episodes -> {out_path}")
+    if samples:
+        print(f"{write_samples(samples, items)} moving samples -> {samples}")
 
 
 if __name__ == "__main__":
