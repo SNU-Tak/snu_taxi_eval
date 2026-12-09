@@ -91,6 +91,8 @@ def main():
         c[1] += 1
     print(f"{'set':22s}" + "".join(f" {arm + ' success':>16s} {'95% CI':>12s}" for arm in arms))
     for s in SETS + ("total",):
+        if s != "total" and not any(cell[(s, arm)][1] for arm in arms):
+            continue                                       # a set this run did not include
         line = f"{NAMES.get(s, 'Total'):22s}"
         for arm in arms:
             k, n = (cell[(s, arm)] if s != "total" else
