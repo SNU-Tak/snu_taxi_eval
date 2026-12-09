@@ -34,7 +34,8 @@ import scenario_geom as sg
 
 OUT = os.path.join(sg.SCEN, "pedestrian")
 CFG = sg.CONFIGS
-ASSETS = os.path.expanduser("~/Downloads/carla_assets")
+# crosswalk markings as placed in the map package (map v3.3): assets/carla_assets in this repo
+ASSETS = os.environ.get("SNU_TAXI_ASSETS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "carla_assets"))
 GEOMETRY = {  # scenario id -> (placement file, marking name)
     "P302": ("snu_crosswalk_adjust/geometry.json", "SM_SNU_TestCrosswalk"),
     "P03": ("snu_crosswalks/placements.json", "SM_SNU_Crosswalk_03"),

@@ -1,0 +1,283 @@
+[
+  {
+    "name": "SM_SNU_Crosswalk_01",
+    "requested_offline_xy_m": [
+      104,
+      180
+    ],
+    "center_m": [
+      104.0,
+      -180.0
+    ],
+    "along_unit": [
+      -0.021030168821942734,
+      -0.999778841544129
+    ],
+    "across_unit": [
+      0.999778841544129,
+      -0.021030168821942734
+    ],
+    "across_interval_m": [
+      -3.9203288157145106,
+      5.579802110894624
+    ],
+    "along_length_m": 3.5,
+    "stripes": 12,
+    "origin_cm": [
+      10400.0,
+      -18000.0,
+      159.388671875
+    ],
+    "actor_name": "SNU_Crosswalk_01_104180"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_02",
+    "requested_offline_xy_m": [
+      106,
+      203
+    ],
+    "center_m": [
+      106.0,
+      -203.0
+    ],
+    "along_unit": [
+      0.09459914679480115,
+      -0.9955154450965066
+    ],
+    "across_unit": [
+      0.9955154450965066,
+      0.09459914679480115
+    ],
+    "across_interval_m": [
+      -4.731968547534219,
+      4.768298941350813
+    ],
+    "along_length_m": 3.5,
+    "stripes": 12,
+    "origin_cm": [
+      10600.0,
+      -20300.0,
+      110.369140625
+    ],
+    "actor_name": "SNU_Crosswalk_02_106203"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_03",
+    "requested_offline_xy_m": [
+      167,
+      363
+    ],
+    "center_m": [
+      167.0,
+      -363.0
+    ],
+    "along_unit": [
+      0.34172033112392347,
+      -0.939801689345447
+    ],
+    "across_unit": [
+      0.939801689345447,
+      0.34172033112392347
+    ],
+    "across_interval_m": [
+      -1.8166937810937065,
+      7.683615315980065
+    ],
+    "along_length_m": 3.5,
+    "stripes": 12,
+    "origin_cm": [
+      16700.0,
+      -36300.0,
+      -1445.359375
+    ],
+    "actor_name": "SNU_Crosswalk_03_167363"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_04",
+    "requested_offline_xy_m": [
+      181,
+      396
+    ],
+    "center_m": [
+      181.0,
+      -396.0
+    ],
+    "along_unit": [
+      0.3449581342044555,
+      -0.9386180722989415
+    ],
+    "across_unit": [
+      0.9386180722989415,
+      0.3449581342044555
+    ],
+    "across_interval_m": [
+      -3.6544605219922897,
+      5.8457435522832455
+    ],
+    "along_length_m": 3.5,
+    "stripes": 12,
+    "origin_cm": [
+      18100.0,
+      -39600.0,
+      -1838.283203125
+    ],
+    "actor_name": "SNU_Crosswalk_04_181396"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_05",
+    "requested_offline_xy_m": [
+      234,
+      545
+    ],
+    "center_m": [
+      234.0,
+      -545.0
+    ],
+    "along_unit": [
+      0.49996183065161853,
+      -0.8660474397465084
+    ],
+    "across_unit": [
+      0.8660474397465084,
+      0.49996183065161853
+    ],
+    "across_interval_m": [
+      -3.625400098874856,
+      6.8613610646097545
+    ],
+    "along_length_m": 3.5,
+    "stripes": 13,
+    "origin_cm": [
+      23400.0,
+      -54500.0,
+      -2446.197265625
+    ],
+    "actor_name": "SNU_Crosswalk_05_234545"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_06",
+    "requested_offline_xy_m": [
+      126,
+      536
+    ],
+    "center_m": [
+      126.0,
+      -536.0
+    ],
+    "along_unit": [
+      -0.6844860814283975,
+      -0.7290259284351943
+    ],
+    "across_unit": [
+      0.7290259284351943,
+      -0.6844860814283975
+    ],
+    "across_interval_m": [
+      -2.6552856710008705,
+      4.344323378142221
+    ],
+    "along_length_m": 3.5,
+    "stripes": 9,
+    "origin_cm": [
+      12600.0,
+      -53600.0,
+      -2489.439453125
+    ],
+    "actor_name": "SNU_Crosswalk_06_126536"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_07",
+    "requested_offline_xy_m": [
+      -38,
+      586
+    ],
+    "center_m": [
+      -38.0,
+      -586.0
+    ],
+    "along_unit": [
+      0.99981023852739,
+      0.019480424425650192
+    ],
+    "across_unit": [
+      0.019480424425650192,
+      -0.99981023852739
+    ],
+    "across_interval_m": [
+      -3.478401823165135,
+      3.5877462373607925
+    ],
+    "along_length_m": 3.5,
+    "stripes": 9,
+    "origin_cm": [
+      -3800.0,
+      -58600.0,
+      -2567.375
+    ],
+    "actor_name": "SNU_Crosswalk_07_-38586"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_08",
+    "requested_offline_xy_m": [
+      -53.5,
+      600
+    ],
+    "center_m": [
+      -53.5,
+      -600.0
+    ],
+    "along_unit": [
+      -0.24595922328492223,
+      -0.9692801764614181
+    ],
+    "across_unit": [
+      0.9692801764614181,
+      -0.24595922328492223
+    ],
+    "across_interval_m": [
+      -7.525186446055896,
+      2.972361181589057
+    ],
+    "along_length_m": 3.5,
+    "stripes": 13,
+    "asset_dir": "/Game/SNU/Crosswalks",
+    "actor_prefix": "SNU_Crosswalk_08",
+    "origin_cm": [
+      -5350.0,
+      -60000.0,
+      -2571.30078125
+    ],
+    "actor_name": "SNU_Crosswalk_08_-535596"
+  },
+  {
+    "name": "SM_SNU_Crosswalk_09",
+    "requested_offline_xy_m": [
+      -33,
+      -165
+    ],
+    "center_m": [
+      -33.0,
+      165.0
+    ],
+    "along_unit": [
+      0.9695675172942007,
+      0.24482407848894258
+    ],
+    "across_unit": [
+      0.24482407848894258,
+      -0.9695675172942007
+    ],
+    "across_interval_m": [
+      -4.233444382111906,
+      5.266508509325597
+    ],
+    "along_length_m": 3.5,
+    "stripes": 12,
+    "origin_cm": [
+      -3300.0,
+      16500.0,
+      1059.484375
+    ],
+    "actor_name": "SNU_Crosswalk_09_-33-165"
+  }
+]
