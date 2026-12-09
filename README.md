@@ -201,6 +201,7 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
 | 파일 | 내용 |
 |---|---|
 | `reference/final_20261207.csv` | 211개 × arm 2개(`A0v2` sampling, `PF` PlanT `sim_v13h`): 판정기 라벨, 최종 라벨, 검토 메모, 출처 episode |
+| `reference/final_20261207_rear_filter.csv` | PlanT `sim_v13h` + 후방 TTC 필터(`PLANTSIM_REAR_GUARD=1`), 같은 211개: 판정기 라벨, 최종 라벨(EXCLUDED·SIM_ERROR는 본 실행과 같게, 박스 접촉은 영상 검토로 판정기 라벨 유지, G4cf decel 2 갓길 모서리 OFFROAD → SUCCESS), 출처 episode. 공식 205개 중 196 SUCCESS(95.6 %) |
 | `reference/final_20261207_manual_labels.csv` | 영상 검토로 정한 라벨 20개(`config_id,arm,label,note`, arm이 비면 모든 arm) |
 | `reference/final_20261207_metrics.csv` | episode별 승차감 지표(`harness/episode_metrics.py` 열) |
 | `reference/final_20261207_samples.csv.gz` | 이동 중 샘플(평활 종가속, jerk): 가속·감속 비율, RMS, p95를 모든 샘플에서 계산하는 데 씀 |
