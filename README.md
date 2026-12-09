@@ -201,6 +201,7 @@ PlanT는 이후 BEVFusion 입력을 받을 예정이라 인식 범위(lab BEVFus
 | 파일 | 내용 |
 |---|---|
 | `reference/final_20261207.csv` | 211개 × arm 2개(`A0v2` sampling, `PF` PlanT `sim_v13h`): 판정기 라벨, 최종 라벨, 검토 메모, 출처 episode |
+| `reference/checkpoint_fail_scenes.csv` | 보고서 Table III의 CARLA 열: 학습 단계별 체크포인트 5개 + sampling planner를 같은 10개 장면(G6·G7·G8, Bmat)에서 돌린 판정기 라벨과 출처 episode(체크포인트는 12-04 ~ 12-07 하네스, sampling은 최종 실행) |
 | `reference/final_20261207_rear_filter.csv` | PlanT `sim_v13h` + 후방 TTC 필터(`PLANTSIM_REAR_GUARD=1`), 같은 211개: 판정기 라벨, 최종 라벨(EXCLUDED·SIM_ERROR는 본 실행과 같게, 박스 접촉은 영상 검토로 판정기 라벨 유지, G4cf decel 2 갓길 모서리 OFFROAD → SUCCESS), 출처 episode. 공식 205개 중 196 SUCCESS(95.6 %) |
 | `reference/final_20261207_manual_labels.csv` | 영상 검토로 정한 라벨 20개(`config_id,arm,label,note`, arm이 비면 모든 arm) |
 | `reference/final_20261207_metrics.csv` | episode별 승차감 지표(`harness/episode_metrics.py` 열) |

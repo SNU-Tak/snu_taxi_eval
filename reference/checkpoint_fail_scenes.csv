@@ -1,0 +1,61 @@
+row,checkpoint,config_id,label,episode
+Mid-term (RL550),sim_v10d rl_00550,"Bmat__variant=B,dwell_s=22",TIMEOUT,"p9_P9_v10d550_spot/bus_stop/Bmat__variant=B,dwell_s=22__P9_v10d550__r0"
+Mid-term (RL550),sim_v10d rl_00550,"Bmat__variant=D,ttc=3",COLLISION_VEHICLE,"p9_P9_v10d550_spot/bus_stop/Bmat__variant=D,ttc=3__P9_v10d550__r0"
+Mid-term (RL550),sim_v10d rl_00550,"Bmat__variant=D,ttc=5",SUCCESS,"p9_P9_v10d550_spot/bus_stop/Bmat__variant=D,ttc=5__P9_v10d550__r0"
+Mid-term (RL550),sim_v10d rl_00550,"Bmat__variant=Bonc,dwell_s=22,dt=-6",TIMEOUT,"p9_P9_v10d550_spot/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-6__P9_v10d550__r0"
+Mid-term (RL550),sim_v10d rl_00550,"Bmat__variant=Bonc,dwell_s=22,dt=-3",TIMEOUT,"p9_P9_v10d550_spot/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-3__P9_v10d550__r0"
+Mid-term (RL550),sim_v10d rl_00550,G6__base,STALL,p9_P9_v10d550_spot/straight/G6__base__P9_v10d550__r0
+Mid-term (RL550),sim_v10d rl_00550,G7__base,STALL,p9_P9_v10d550_spot/straight/G7__base__P9_v10d550__r0
+Mid-term (RL550),sim_v10d rl_00550,G6__D3,STALL,p9_P9_v10d550_spot/straight/G6__D3__P9_v10d550__r0
+Mid-term (RL550),sim_v10d rl_00550,G7__D3,STALL,p9_P9_v10d550_spot/straight/G7__D3__P9_v10d550__r0
+Mid-term (RL550),sim_v10d rl_00550,G8__base,COLLISION_VEHICLE,p9_P9_v10d550_spot/straight/G8__base__P9_v10d550__r0
+BC + go + DAgger,sim_v13 dg2 bc_005000,"Bmat__variant=B,dwell_s=22",SUCCESS,"p9_P9_v13_dgbc_spot/bus_stop/Bmat__variant=B,dwell_s=22__P9_v13_dgbc__r0"
+BC + go + DAgger,sim_v13 dg2 bc_005000,"Bmat__variant=D,ttc=3",SUCCESS,"p9_P9_v13_dgbc_spot/bus_stop/Bmat__variant=D,ttc=3__P9_v13_dgbc__r0"
+BC + go + DAgger,sim_v13 dg2 bc_005000,"Bmat__variant=D,ttc=5",SUCCESS,"p9_P9_v13_dgbc_spot/bus_stop/Bmat__variant=D,ttc=5__P9_v13_dgbc__r0"
+BC + go + DAgger,sim_v13 dg2 bc_005000,"Bmat__variant=Bonc,dwell_s=22,dt=-6",SUCCESS,"p9_P9_v13_dgbc_spot/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-6__P9_v13_dgbc__r0"
+BC + go + DAgger,sim_v13 dg2 bc_005000,"Bmat__variant=Bonc,dwell_s=22,dt=-3",SUCCESS,"p9_P9_v13_dgbc_spot/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-3__P9_v13_dgbc__r0"
+BC + go + DAgger,sim_v13 dg2 bc_005000,G6__base,SUCCESS,p9_P9_v13_dgbc_spot/straight/G6__base__P9_v13_dgbc__r0
+BC + go + DAgger,sim_v13 dg2 bc_005000,G7__base,OFFROAD,p9_P9_v13_dgbc_spot/straight/G7__base__P9_v13_dgbc__r0
+BC + go + DAgger,sim_v13 dg2 bc_005000,G6__D3,SUCCESS,p9_P9_v13_dgbc_spot/straight/G6__D3__P9_v13_dgbc__r0
+BC + go + DAgger,sim_v13 dg2 bc_005000,G7__D3,ROUTE,p9_P9_v13_dgbc_spot/straight/G7__D3__P9_v13_dgbc__r0
+BC + go + DAgger,sim_v13 dg2 bc_005000,G8__base,ROUTE,p9_P9_v13_dgbc_spot/straight/G8__base__P9_v13_dgbc__r0
++ RL with guide,sim_v13g rl_00050,"Bmat__variant=B,dwell_s=22",SUCCESS,"p9_sim_v13g_spot/bus_stop/Bmat__variant=B,dwell_s=22__P9_sim_v13g__r0"
++ RL with guide,sim_v13g rl_00050,"Bmat__variant=D,ttc=3",SUCCESS,"p9_sim_v13g_spot/bus_stop/Bmat__variant=D,ttc=3__P9_sim_v13g__r0"
++ RL with guide,sim_v13g rl_00050,"Bmat__variant=D,ttc=5",SUCCESS,"p9_sim_v13g_spot/bus_stop/Bmat__variant=D,ttc=5__P9_sim_v13g__r0"
++ RL with guide,sim_v13g rl_00050,"Bmat__variant=Bonc,dwell_s=22,dt=-6",OFFROAD,"p9_sim_v13g_spot/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-6__P9_sim_v13g__r0"
++ RL with guide,sim_v13g rl_00050,"Bmat__variant=Bonc,dwell_s=22,dt=-3",SUCCESS,"p9_sim_v13g_spot/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-3__P9_sim_v13g__r0"
++ RL with guide,sim_v13g rl_00050,G6__base,SUCCESS,p9_sim_v13g_spot/straight/G6__base__P9_sim_v13g__r0
++ RL with guide,sim_v13g rl_00050,G7__base,SUCCESS,p9_sim_v13g_spot/straight/G7__base__P9_sim_v13g__r0
++ RL with guide,sim_v13g rl_00050,G6__D3,STALL,p9_sim_v13g_spot/straight/G6__D3__P9_sim_v13g__r0
++ RL with guide,sim_v13g rl_00050,G7__D3,STALL,p9_sim_v13g_spot/straight/G7__D3__P9_sim_v13g__r0
++ RL with guide,sim_v13g rl_00050,G8__base,SUCCESS,p9_sim_v13g_spot/straight/G8__base__P9_sim_v13g__r0
++ overtaking scenes,sim_v13i rl_00050,"Bmat__variant=B,dwell_s=22",SUCCESS,"p9_sim_v13i_spot50/bus_stop/Bmat__variant=B,dwell_s=22__P9_sim_v13i__r0"
++ overtaking scenes,sim_v13i rl_00050,"Bmat__variant=D,ttc=3",SUCCESS,"p9_sim_v13i_spot50/bus_stop/Bmat__variant=D,ttc=3__P9_sim_v13i__r0"
++ overtaking scenes,sim_v13i rl_00050,"Bmat__variant=D,ttc=5",SUCCESS,"p9_sim_v13i_spot50/bus_stop/Bmat__variant=D,ttc=5__P9_sim_v13i__r0"
++ overtaking scenes,sim_v13i rl_00050,"Bmat__variant=Bonc,dwell_s=22,dt=-6",SUCCESS,"p9_sim_v13i_spot50/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-6__P9_sim_v13i__r0"
++ overtaking scenes,sim_v13i rl_00050,"Bmat__variant=Bonc,dwell_s=22,dt=-3",SUCCESS,"p9_sim_v13i_spot50/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-3__P9_sim_v13i__r0"
++ overtaking scenes,sim_v13i rl_00050,G6__base,SUCCESS,p9_sim_v13i_spot50/straight/G6__base__P9_sim_v13i__r0
++ overtaking scenes,sim_v13i rl_00050,G7__base,SUCCESS,p9_sim_v13i_spot50/straight/G7__base__P9_sim_v13i__r0
++ overtaking scenes,sim_v13i rl_00050,G6__D3,SUCCESS,p9_sim_v13i_spot50/straight/G6__D3__P9_sim_v13i__r0
++ overtaking scenes,sim_v13i rl_00050,G7__D3,SUCCESS,p9_sim_v13i_spot50/straight/G7__D3__P9_sim_v13i__r0
++ overtaking scenes,sim_v13i rl_00050,G8__base,SUCCESS,p9_sim_v13i_spot50/straight/G8__base__P9_sim_v13i__r0
++ RL w/o guide (final),sim_v13h rl_00300,"Bmat__variant=B,dwell_s=22",SUCCESS,"p9_sim_v13h_spot300/bus_stop/Bmat__variant=B,dwell_s=22__P9_sim_v13h__r0"
++ RL w/o guide (final),sim_v13h rl_00300,"Bmat__variant=D,ttc=3",SUCCESS,"p9_sim_v13h_spot300/bus_stop/Bmat__variant=D,ttc=3__P9_sim_v13h__r0"
++ RL w/o guide (final),sim_v13h rl_00300,"Bmat__variant=D,ttc=5",SUCCESS,"p9_sim_v13h_spot300/bus_stop/Bmat__variant=D,ttc=5__P9_sim_v13h__r0"
++ RL w/o guide (final),sim_v13h rl_00300,"Bmat__variant=Bonc,dwell_s=22,dt=-6",SUCCESS,"p9_sim_v13h_spot300/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-6__P9_sim_v13h__r0"
++ RL w/o guide (final),sim_v13h rl_00300,"Bmat__variant=Bonc,dwell_s=22,dt=-3",SUCCESS,"p9_sim_v13h_spot300/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-3__P9_sim_v13h__r0"
++ RL w/o guide (final),sim_v13h rl_00300,G6__base,SUCCESS,p9_sim_v13h_spot300/straight/G6__base__P9_sim_v13h__r0
++ RL w/o guide (final),sim_v13h rl_00300,G7__base,SUCCESS,p9_sim_v13h_spot300/straight/G7__base__P9_sim_v13h__r0
++ RL w/o guide (final),sim_v13h rl_00300,G6__D3,SUCCESS,p9_sim_v13h_spot300/straight/G6__D3__P9_sim_v13h__r0
++ RL w/o guide (final),sim_v13h rl_00300,G7__D3,SUCCESS,p9_sim_v13h_spot300/straight/G7__D3__P9_sim_v13h__r0
++ RL w/o guide (final),sim_v13h rl_00300,G8__base,SUCCESS,p9_sim_v13h_spot300/straight/G8__base__P9_sim_v13h__r0
+Sampling planner (expert),d09c0b4,"Bmat__variant=B,dwell_s=22",SUCCESS,"final_v2_20261204/bus_stop/Bmat__variant=B,dwell_s=22__A0v2__r0"
+Sampling planner (expert),d09c0b4,"Bmat__variant=D,ttc=3",SUCCESS,"final_v2_20261204/bus_stop/Bmat__variant=D,ttc=3__A0v2__r0"
+Sampling planner (expert),d09c0b4,"Bmat__variant=D,ttc=5",SUCCESS,"final_v2_20261204/bus_stop/Bmat__variant=D,ttc=5__A0v2__r0__x1"
+Sampling planner (expert),d09c0b4,"Bmat__variant=Bonc,dwell_s=22,dt=-6",SUCCESS,"final_v2_20261204/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-6__A0v2__r0"
+Sampling planner (expert),d09c0b4,"Bmat__variant=Bonc,dwell_s=22,dt=-3",SUCCESS,"final_v2_20261204/bus_stop/Bmat__variant=Bonc,dwell_s=22,dt=-3__A0v2__r0"
+Sampling planner (expert),d09c0b4,G6__base,SUCCESS,final_v2_20261204/straight/G6__base__A0v2__r0
+Sampling planner (expert),d09c0b4,G7__base,SUCCESS,final_v2_20261204/straight/G7__base__A0v2__r0
+Sampling planner (expert),d09c0b4,G6__D3,SUCCESS,final_v2_20261204/straight/G6__D3__A0v2__r0
+Sampling planner (expert),d09c0b4,G7__D3,SUCCESS,final_v2_20261204/straight/G7__D3__A0v2__r0
+Sampling planner (expert),d09c0b4,G8__base,SUCCESS,final_v2_20261204/straight/G8__base__A0v2__r0
