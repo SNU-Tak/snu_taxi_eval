@@ -11,7 +11,10 @@ mkdir -p "$(dirname "$LOG")"
 ARGS=()
 for a in "$@"; do ARGS+=("$(abspath "$a")"); done
 HERE=$(cd "$(dirname "$0")" && pwd)
-source /opt/ros/humble/setup.bash
+# ROS 2: keep an environment that is already active (ROS_DISTRO set, e.g. the RoboStack conda env of
+# SNU-Tak/snu_tak_reproduce); only otherwise source the system install. Sourcing /opt/ros on top of a conda ROS
+# mixes two builds of the message libraries and every node dies on import (undefined symbol).
+if [ -z "${ROS_DISTRO:-}" ] && [ -f /opt/ros/humble/setup.bash ]; then source /opt/ros/humble/setup.bash; fi
 source "$HERE/../../../install/setup.bash"     # workspace install (repo is src/snu_taxi_eval)
 export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=${SNU_TAXI_EVAL_DOMAIN:-77}   # override when another stack uses 77
 cd /tmp
